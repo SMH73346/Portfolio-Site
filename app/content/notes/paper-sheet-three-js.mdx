@@ -1,0 +1,124 @@
+---
+title: Building a paper *sheet* in Three.js for my portfolio hero
+standfirst: How the sheet at the top of this site works. One plane, bent on the CPU, with its shading baked into vertex colours, and a 3D start-up that waits until the visitor does something.
+summary: One plane bent on the CPU, shading baked into vertex colours, and a 3D start-up that waits for the visitor.
+topics: [front-end]
+draft: true
+---
+
+The hero of this site has a sheet of paper in it. On desktop its corner curls toward the pointer; on a phone it breathes slowly. When you scroll, it flattens, turns and lands exactly on the About card below, and then the 3D switches itself off.
+
+This note is how it's built, with excerpts of the real code and the numbers I measured on the way.
+
+## One canvas, React Three Fiber
+
+The scene runs on React Three Fiber (R3F). There is one canvas for the whole site. It isn't R3F's `<Canvas>` component: I create the WebGL2 context myself and start R3F with `createRoot` on it, mounted outside the page routes so it survives navigation. Scenes swap inside it; nothing ever makes a second context.
+
+`createRoot` doesn't register the whole Three.js namespace, which keeps the bundle small. The catch is that every element used in JSX has to be registered by hand with `extend`. The boot loads Three.js and R3F as separate chunks, one per task, so no single task evaluates the lot:
+
+```ts title="app/three/lib/chunks.ts"
+// Entry points for boot.ts's one-chunk-per-task imports. Re-exporting single
+// names (instead of `import("three")`, a whole-namespace import) keeps three
+// tree-shaken; importing this module still evaluates the whole shared chunk.
+export { WebGLRenderer } from "three"
+```
+
+After the spike the 3D chunks came to 185.9 kB gzip, against a 250 kB budget I'd set myself (source: `SPIKE-SIGNOFF.md`).
+
+## Bending the paper on the CPU
+
+The sheet is a single `PlaneGeometry`, 22 × 30 segments, at a 3:4 ratio. Two effects move its vertices: a corner curl toward the bottom-right corner, and a gentle bend across the sheet. Both weights are computed once per vertex, so each frame is a multiply and an add:
+
+```ts title="app/three/scenes/FolioScene.tsx"
+const c = clamp(((u + (1 - v)) / 2 - (1 - CURL_R)) / CURL_R)
+CURL_W[iy * COLS + ix] = c * c
+BEND_W[iy * COLS + ix] = Math.sin(u * Math.PI)
+```
+
+```ts title="app/three/scenes/FolioScene.tsx"
+for (let j = 0; j < z.length; j++) {
+  const lift = curl * CURL_W[j]!
+  const i = j * 3
+  pos[i] = base[i]! - lift * 0.1
+  pos[i + 1] = base[i + 1]! + lift * 0.1
+  z[j] = pos[i + 2] = lift * 0.5 + bend * BEND_W[j]!
+}
+```
+
+If neither the curl nor the bend has changed since the last frame, the function returns early and nothing is uploaded.
+
+## Shading without lights
+
+I don't write GLSL yet, so I wanted to avoid a custom shader. I also wanted the flat sheet to show the exact paper colour from my CSS, so the swap from the static stand-in to the 3D would have no colour shift. A lit material can't promise that.
+
+So the material is unlit (`MeshBasicMaterial`), the geometry has no normals at all, and the shading is baked into vertex colours. For each vertex I take the slope of the surface from its neighbours on the grid, turn it into a normal, and compare that with a fixed light direction. A flat sheet comes out at exactly 1, which is the untouched texture colour:
+
+```ts title="app/three/scenes/FolioScene.tsx"
+const dzdx = (z[iy * COLS + right]! - z[iy * COLS + left]!) / ((right - left) * DX)
+const dzdy = (z[up * COLS + ix]! - z[down * COLS + ix]!) / ((down - up) * DY)
+// n ∝ (-dz/dx, -dz/dy, 1); flat sheet (n·L = lz) → 1: exact paper colour
+const d = (-dzdx * lx - dzdy * ly + lz) / Math.sqrt(dzdx * dzdx + dzdy * dzdy + 1)
+const shade = clamp(1 + (d - lz) * 0.9, 0.78, 1)
+```
+
+When I measured it, this cost 0.24 ms per frame for four sheets (the design had four at the time; the site now has one).
+
+<Callout>No lights, no normals, no custom shader. The flat sheet is pixel-for-pixel the same colour as the HTML card it lands on.</Callout>
+
+The colours themselves come from the CSS tokens. A small helper paints the token into a 1 × 1 canvas and reads the pixel back, which lets the browser do the OKLCH → sRGB conversion:
+
+```ts title="app/three/lib/tokenColor.ts"
+const value = getComputedStyle(document.documentElement).getPropertyValue(token).trim()
+ctx.fillStyle = value
+ctx.fillRect(0, 0, 1, 1)
+const [r = 0, g = 0, b = 0] = ctx.getImageData(0, 0, 1, 1).data
+return new Color().setRGB(r / 255, g / 255, b / 255, SRGBColorSpace)
+```
+
+## Starting the 3D only when you ask for it
+
+My first version loaded the 3D at the first idle moment after the page loaded. Lighthouse didn't like that: compiling the chunk, creating the WebGL context, mounting R3F and linking the first program put about half a second of blocking work into the load window.
+
+Now the start is gated on intent. The page loads, then it waits for the first pointer move, wheel, scroll, touch or key (or 4 seconds), then for an idle moment. Until then, and permanently with reduced motion, Save-Data or no WebGL2, an SVG version of the sheet sits in the same place. The swap is a crossfade in place, so nothing shifts.
+
+<Table caption="Lighthouse mobile, median of 3 runs, production build on a local HTTP/2 + brotli server (source: SPIKE-REPORT.md)">
+
+| Build | Performance | LCP | CLS | TBT |
+| --- | --- | --- | --- | --- |
+| 3D at first idle after load | 82 | 2.30 s | 0.001 | 579 ms |
+| 3D gated on intent | 96 | 2.26 s | 0.000 | 83 ms |
+| No 3D at all (for comparison) | 97 | 2.25 s | 0.001 | 23 ms |
+
+</Table>
+
+Those are lab numbers on my laptop, not a real host.
+
+I also tested it on a real phone: a vivo V2022 (Snapdragon 665, Chrome 155), 20 cold-cache visits per build plus a baseline with no 3D, with taps and flicks during the 3D start-up (source: `SPIKE-SIGNOFF.md`):
+
+- LCP median 496–524 ms, against 492–520 ms with no 3D. All 3D work started after LCP in 39 of 40 visits; the 40th had no LCP entry (a hidden tab).
+- Tap input delay during start-up: p90 99–101 ms, max 169 ms.
+- Touch to first scroll on screen: p90 118–166 ms.
+- 2.2–2.5% of frames dropped while scrolling during start-up, against 5.0% on the page with no 3D.
+
+The start-up itself is split into steps (compile, draw textures, upload them, one invisible render) and each step ends by yielding to the main thread, so none of them blocks a tap for long. If it isn't done within 8 seconds of visible time, it gives up and the SVG sheet stays.
+
+## Handing off to the About card
+
+The first build had four sheets that rested behind the cards further down the page. They never really stopped: the canvas redrew on every scroll through that section, and the edges of the sheets peeked into the gutters. That was the point where I cut the 3D down to the hero and one handoff.
+
+Now there is one sheet. Scroll progress drives it linearly from the hero to the About card's exact position: it flattens, turns, reshapes to the card, and its print fades to plain paper. Once it lies on the card, the HTML card fades in over it and the scene hides the canvas and sets R3F's frameloop to `"never"`. Nothing renders behind the page content. Scroll back up and it comes back.
+
+The handoff is computed from the card's DOM rect, so the HTML layout decides where the sheet lands at every screen size. On desktop, GPU time in the hero went from 5.3–6.6 ms to 2.0–2.4 ms per frame, with 0 frames rendered after the handoff (source: `DECISIONS.md`, D23).
+
+## Without the 3D
+
+The site doesn't need the 3D to work. With reduced motion, no WebGL, Save-Data or JavaScript off, the SVG stand-in is the hero sheet, and the About card is simply there with no handoff. The stand-in is drawn from the same layout numbers as the 3D texture, so the two match.
+
+## What I'd do again
+
+All of it:
+
+- Bend on the CPU and bake the shading, until a design really needs lighting.
+- Gate the 3D on intent, not on idle.
+- Give the 3D a clear end, and switch the canvas off once it's reached.
+- Make the no-WebGL version look finished on its own.

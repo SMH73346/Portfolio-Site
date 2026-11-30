@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#D9D7D1;font-family:Inter,system-ui,sans-serif;color:#141414}a{color:#141414}a:hover{color:#141414;text-decoration-thickness:2px}*{box-sizing:border-box}summary::-webkit-details-marker{display:none}@media (prefers-reduced-motion:reduce){*{transition:none!important}}</style>
+</helmet>
+<section style="padding:96px;display:flex;flex-direction:column;gap:96px;width:max-content">
+  <div style="display:flex;flex-direction:column;gap:12px;max-width:1100px">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;color:#4A4843">FOLIO — RISO EDITORIAL · NOTES (BLOG) · 1440 + 375</div>
+    <div style="font-family:'Instrument Serif',serif;font-size:56px;line-height:1.05">Notes — practical build <span style="font-style:italic">notes</span></div>
+    <div style="font-size:16px;line-height:1.55;color:#3A3833;max-width:860px;text-wrap:pretty">Built from FOLIO, the case study and Certificates. It reuses the same tokens, the Instrument Serif / Inter / JetBrains Mono type, paper sheets with hard paper-shade shadows, the swatch chips and the /work filter chips. These parts are live: the Motion toggle (the heading prints in and rows rise), the topic filters, the code copy button and the collapsible “On this page”. Summaries and body copy are placeholders marked [DRAFT]. Dates and reading times stay as [DATE] and [n].</div>
+    <div style="display:flex;gap:24px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:12px;color:#4A4843;padding-top:6px">
+      <a href="#notes-index" style="color:#141414">1 · /notes index</a><a href="#notes-post" style="color:#141414">2 · /notes/:slug</a><a href="#notes-home" style="color:#141414">3 · Home, nav, footer</a><a href="#notes-motion" style="color:#141414">Motion</a><a href="#notes-spec" style="color:#141414">Spec + changes</a>
+    </div>
+  </div>
+
+  <div id="notes-index" style="display:flex;flex-direction:column;gap:24px">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#4A4843">1 — /NOTES INDEX · 3 NOTES (LAUNCH MINIMUM)</div>
+      <div style="display:grid;grid-template-columns:repeat(2,560px);gap:20px">
+        <div style="background:#FBFAF5;box-shadow:6px 8px 0 #E2DFD4;padding:18px 20px;display:flex;flex-direction:column;gap:6px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">HEADING OPTION A · DEFAULT</span><span style="font-family:'Instrument Serif',serif;font-size:34px;line-height:1">Notes from the <span style="font-style:italic">build</span></span><span style="font-size:14px;line-height:1.5;color:#3A3833">Practical write-ups from front-end, WordPress and Shopify work: what I tried, what broke, and what I’d do again.</span></div>
+        <div style="background:#FBFAF5;box-shadow:6px 8px 0 #E2DFD4;padding:18px 20px;display:flex;flex-direction:column;gap:6px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">HEADING OPTION B · SWITCH IN TWEAKS</span><span style="font-family:'Instrument Serif',serif;font-size:34px;line-height:1">Working <span style="font-style:italic">notes</span></span><span style="font-size:14px;line-height:1.5;color:#3A3833">How I solve real problems on client and personal builds, written up while they’re fresh.</span></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:48px;align-items:flex-start">
+      <div data-screen-label="Notes index 1440 · 3 notes" style="flex:none;width:1440px;background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18);padding:40px 64px 96px;display:flex;flex-direction:column;gap:64px">
+        <header style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #141414;padding-bottom:16px">
+          <a href="#" style="font-family:'Instrument Serif',serif;font-size:28px;text-decoration:none" style-focus="outline:2px solid #141414;outline-offset:4px">Folio<span style="font-style:italic">/</span>SMH</a>
+          <nav aria-label="Main" style="display:flex;gap:32px;align-items:center;font-size:15px;font-weight:500">
+            <a href="#" style="text-decoration:none" style-focus="outline:2px solid #141414;outline-offset:4px">Story</a>
+            <a href="#" style="text-decoration:none" style-focus="outline:2px solid #141414;outline-offset:4px">Work</a>
+            <a href="#notes-index" aria-current="page" style="text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px" style-focus="outline:2px solid #141414;outline-offset:4px">Notes</a>
+            <a href="#" style="text-decoration:none" style-focus="outline:2px solid #141414;outline-offset:4px">Contact</a>
+            <button onClick="{{ toggleMotion }}" aria-pressed="{{ motionOn }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;background:transparent;border:1px solid #141414;border-radius:999px;padding:8px 14px;color:#141414;cursor:pointer;min-height:36px" style-focus="outline:2px solid #141414;outline-offset:3px">{{ motionLabel }}</button>
+          </nav>
+        </header>
+        <div style="display:flex;flex-direction:column;gap:24px;border-bottom:1px solid #141414;padding-bottom:24px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:40px">
+            <h1 aria-label="{{ headTxt }}" style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:120px;line-height:.92;letter-spacing:-.02em;display:flex;flex-wrap:wrap;column-gap:.24em">
+              <sc-for list="{{ words }}" as="w" hint-placeholder-count="4"><span aria-hidden="true" style="display:inline-block;font-style:{{ w.fs }};opacity:{{ w.o }};transform:{{ w.tf }};transition:{{ w.tr }}">{{ w.w }}</span></sc-for>
+            </h1>
+            <button onClick="{{ replay }}" style="flex:none;font-family:'JetBrains Mono',monospace;font-size:11px;background:transparent;border:1px dashed #6E6B64;color:#4A4843;padding:6px 10px;cursor:pointer" style-focus="outline:2px solid #141414;outline-offset:3px">↻ replay entrance (design aid)</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:48px">
+            <p style="margin:0;max-width:640px;font-size:19px;line-height:1.55;text-wrap:pretty">{{ intro }}</p>
+            <div style="display:flex;gap:24px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px"><span style="color:#6E6B64;letter-spacing:.06em">3 NOTES · NEWEST FIRST</span><a href="#rss" style="text-underline-offset:3px;padding:6px 0" style-focus="outline:2px solid #141414;outline-offset:3px">RSS feed ↗</a></div>
+          </div>
+          <sc-if value="{{ show3 }}" hint-placeholder-val="{{ false }}">
+            <div role="group" aria-label="Filter by topic" style="display:flex;gap:8px;flex-wrap:wrap">
+              <sc-for list="{{ ch3 }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="display:flex;gap:8px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em;padding:0 14px;height:40px;border:1px solid #141414;border-radius:999px;background:{{ c.bg }};color:{{ c.fg }};cursor:pointer" style-focus="outline:2px solid #141414;outline-offset:3px"><span style="width:10px;height:10px;background:{{ c.dc }};border:1px solid {{ c.dbd }}"></span>{{ c.label }}</button></sc-for>
+            </div>
+          </sc-if>
+        </div>
+        <ol style="list-style:none;margin:-40px 0 0;padding:0;display:flex;flex-direction:column;border-bottom:1px solid #141414">
+          <sc-for list="{{ rows3 }}" as="p" hint-placeholder-count="3">
+            <li style="position:relative;display:grid;grid-template-columns:200px minmax(0,1fr) 240px;gap:40px;align-items:baseline;padding:32px 0;border-top:1px solid #D6D1C4;opacity:{{ p.o }};transform:{{ p.tf }};transition:{{ p.tr }}">
+              <div style="display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64"><span>{{ p.date }}</span><span>{{ p.rt }}</span></div>
+              <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+                <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:40px;line-height:1.05;text-wrap:pretty"><a href="#notes-post" style="text-decoration:none;background-image:linear-gradient(#141414,#141414);background-repeat:no-repeat;background-position:0 100%;background-size:0% 2px;transition:{{ ulT }}" style-hover="background-size:100% 2px" style-focus="outline:2px solid #141414;outline-offset:4px" style-after="content:'';position:absolute;inset:0">{{ p.t }}</a></h2>
+                <p style="margin:0;max-width:640px;font-size:16px;line-height:1.55;color:#3A3833;text-wrap:pretty">{{ p.sum }}</p>
+              </div>
+              <div style="display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap"><sc-for list="{{ p.chips }}" as="k" hint-placeholder-count="1"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;background:{{ k.bg }};border:1px solid {{ k.bd }};color:#141414;padding:1px 6px">{{ k.l }}</span></sc-for></div>
+            </li>
+          </sc-for>
+        </ol>
+      </div>
+
+      <div data-screen-label="Notes index 375 · 3 notes" style="flex:none;width:375px;background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18);padding:20px 20px 56px;display:flex;flex-direction:column;gap:32px">
+        <header style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #141414;padding-bottom:10px">
+          <a href="#" style="font-family:'Instrument Serif',serif;font-size:24px;text-decoration:none;min-height:44px;display:flex;align-items:center">Folio<span style="font-style:italic">/</span>SMH</a>
+          <div style="display:flex;gap:8px"><button onClick="{{ toggleMotion }}" aria-pressed="{{ motionOn }}" style="font-family:'JetBrains Mono',monospace;font-size:11px;background:transparent;border:1px solid #141414;border-radius:999px;padding:0 12px;height:44px;color:#141414">{{ motionShort }}</button><button aria-label="Menu" aria-expanded="false" style="width:44px;height:44px;border:0;background:#141414;color:#F2EFE6;font-family:'JetBrains Mono',monospace;font-size:10px">MENU</button></div>
+        </header>
+        <div style="display:flex;flex-direction:column;gap:14px;border-bottom:1px solid #141414;padding-bottom:16px">
+          <h1 aria-label="{{ headTxt }}" style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:56px;line-height:.95;letter-spacing:-.01em;display:flex;flex-wrap:wrap;column-gap:.24em">
+            <sc-for list="{{ words }}" as="w" hint-placeholder-count="4"><span aria-hidden="true" style="display:inline-block;font-style:{{ w.fs }};opacity:{{ w.o }};transform:{{ w.tf }};transition:{{ w.tr }}">{{ w.w }}</span></sc-for>
+          </h1>
+          <p style="margin:0;font-size:16px;line-height:1.5;text-wrap:pretty">{{ intro }}</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px"><span style="color:#6E6B64">3 NOTES · NEWEST FIRST</span><a href="#rss" style="min-height:44px;display:flex;align-items:center;text-underline-offset:3px;font-size:12px">RSS feed ↗</a></div>
+          <sc-if value="{{ show3 }}" hint-placeholder-val="{{ false }}">
+            <div role="group" aria-label="Filter by topic" style="display:flex;gap:6px;flex-wrap:wrap">
+              <sc-for list="{{ mch3 }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="display:flex;gap:6px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;padding:0 12px;height:44px;border:1px solid #141414;border-radius:999px;background:{{ c.bg }};color:{{ c.fg }}"><span style="width:9px;height:9px;background:{{ c.dc }};border:1px solid {{ c.dbd }}"></span>{{ c.label }}</button></sc-for>
+            </div>
+          </sc-if>
+        </div>
+        <ol style="list-style:none;margin:-16px 0 0;padding:0;display:flex;flex-direction:column;border-bottom:1px solid #141414">
+          <sc-for list="{{ mrows3 }}" as="p" hint-placeholder-count="3">
+            <li style="position:relative;display:flex;flex-direction:column;gap:8px;padding:20px 0;border-top:1px solid #D6D1C4;opacity:{{ p.o }};transform:{{ p.tf }};transition:{{ p.tr }}">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><sc-for list="{{ p.chips }}" as="k" hint-placeholder-count="1"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.04em;background:{{ k.bg }};border:1px solid {{ k.bd }};color:#141414;padding:1px 5px">{{ k.l }}</span></sc-for><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">{{ p.date }} · {{ p.rt }}</span></div>
+              <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:26px;line-height:1.1"><a href="#notes-post" style="text-decoration:none" style-focus="outline:2px solid #141414;outline-offset:3px" style-after="content:'';position:absolute;inset:0">{{ p.t }}</a></h2>
+              <p style="margin:0;font-size:15px;line-height:1.5;color:#3A3833">{{ p.sum }}</p>
+            </li>
+          </sc-for>
+        </ol>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:40px">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#4A4843">1 — /NOTES INDEX · SCALED TO 12 NOTES · the topic filter switches on at 8+ notes (Tweaks → Topic filter)</div>
+      <div style="max-width:1100px;font-size:15px;line-height:1.55;color:#3A3833;text-wrap:pretty"><strong style="font-weight:600">Why a ruled list, not cards:</strong> build-note titles are long, and readers choose by title, so each title gets the full measure. A list looks finished with 3 notes and grows to 12 without changing layout. Cards look thin at 3 and turn into a wall at 12. It also matches the site’s Index, so Notes reads as part of the same site. <strong style="font-weight:600">Filter:</strong> with 3 notes, each topic matches one note, so it’s left out. At 8+ notes, the /work chips return as-is, showing only topics that have notes.</div>
+    </div>
+    <div style="display:flex;gap:48px;align-items:flex-start">
+      <div data-screen-label="Notes index 1440 · 12 notes" style="flex:none;width:1440px;background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18);padding:40px 64px 96px;display:flex;flex-direction:column;gap:64px">
+        <header style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #141414;padding-bottom:16px">
+          <a href="#" style="font-family:'Instrument Serif',serif;font-size:28px;text-decoration:none">Folio<span style="font-style:italic">/</span>SMH</a>
+          <nav aria-label="Main" style="display:flex;gap:32px;align-items:center;font-size:15px;font-weight:500"><a href="#" style="text-decoration:none">Story</a><a href="#" style="text-decoration:none">Work</a><a href="#notes-index" aria-current="page" style="text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px">Notes</a><a href="#" style="text-decoration:none">Contact</a><button onClick="{{ toggleMotion }}" aria-pressed="{{ motionOn }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;background:transparent;border:1px solid #141414;border-radius:999px;padding:8px 14px;color:#141414;cursor:pointer">{{ motionLabel }}</button></nav>
+        </header>
+        <div style="display:flex;flex-direction:column;gap:24px;border-bottom:1px solid #141414;padding-bottom:24px">
+          <sc-if value="{{ hA }}" hint-placeholder-val="{{ true }}"><h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:120px;line-height:.92;letter-spacing:-.02em">Notes from the <span style="font-style:italic">build</span></h1></sc-if>
+          <sc-if value="{{ hB }}" hint-placeholder-val="{{ false }}"><h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:120px;line-height:.92;letter-spacing:-.02em">Working <span style="font-style:italic">notes</span></h1></sc-if>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:48px">
+            <p style="margin:0;max-width:640px;font-size:19px;line-height:1.55;text-wrap:pretty">{{ intro }}</p>
+            <div style="display:flex;gap:24px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px"><span style="color:#6E6B64;letter-spacing:.06em">{{ n12 }} NOTES · NEWEST FIRST</span><a href="#rss" style="text-underline-offset:3px;padding:6px 0">RSS feed ↗</a></div>
+          </div>
+          <sc-if value="{{ show12 }}" hint-placeholder-val="{{ true }}">
+            <div role="group" aria-label="Filter by topic" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64;margin-right:6px">TOPIC</span>
+              <sc-for list="{{ ch12 }}" as="c" hint-placeholder-count="5"><button onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="display:flex;gap:8px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em;padding:0 14px;height:40px;border:1px solid #141414;border-radius:999px;background:{{ c.bg }};color:{{ c.fg }};cursor:pointer" style-focus="outline:2px solid #141414;outline-offset:3px"><span style="width:10px;height:10px;background:{{ c.dc }};border:1px solid {{ c.dbd }}"></span>{{ c.label }}</button></sc-for>
+            </div>
+          </sc-if>
+        </div>
+        <ol style="list-style:none;margin:-40px 0 0;padding:0;display:flex;flex-direction:column;border-bottom:1px solid #141414">
+          <sc-for list="{{ rows12 }}" as="p" hint-placeholder-count="12">
+            <li style="position:relative;display:grid;grid-template-columns:200px minmax(0,1fr) 240px;gap:40px;align-items:baseline;padding:28px 0;border-top:1px solid #D6D1C4">
+              <div style="display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64"><span>{{ p.date }}</span><span>{{ p.rt }}</span></div>
+              <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+                <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:36px;line-height:1.05;text-wrap:pretty"><a href="#notes-post" style="text-decoration:none;background-image:linear-gradient(#141414,#141414);background-repeat:no-repeat;background-position:0 100%;background-size:0% 2px;transition:{{ ulT }}" style-hover="background-size:100% 2px" style-focus="outline:2px solid #141414;outline-offset:4px" style-after="content:'';position:absolute;inset:0">{{ p.t }}</a></h2>
+                <p style="margin:0;max-width:640px;font-size:16px;line-height:1.55;color:#3A3833">{{ p.sum }}</p>
+              </div>
+              <div style="display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap"><sc-for list="{{ p.chips }}" as="k" hint-placeholder-count="1"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;background:{{ k.bg }};border:1px solid {{ k.bd }};color:#141414;padding:1px 6px">{{ k.l }}</span></sc-for></div>
+            </li>
+          </sc-for>
+        </ol>
+      </div>
+
+      <div data-screen-label="Notes index 375 · 12 notes" style="flex:none;width:375px;background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18);padding:20px 20px 56px;display:flex;flex-direction:column;gap:32px">
+        <header style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #141414;padding-bottom:10px">
+          <a href="#" style="font-family:'Instrument Serif',serif;font-size:24px;text-decoration:none;min-height:44px;display:flex;align-items:center">Folio<span style="font-style:italic">/</span>SMH</a>
+          <div style="display:flex;gap:8px"><button onClick="{{ toggleMotion }}" aria-pressed="{{ motionOn }}" style="font-family:'JetBrains Mono',monospace;font-size:11px;background:transparent;border:1px solid #141414;border-radius:999px;padding:0 12px;height:44px;color:#141414">{{ motionShort }}</button><button aria-label="Menu" aria-expanded="false" style="width:44px;height:44px;border:0;background:#141414;color:#F2EFE6;font-family:'JetBrains Mono',monospace;font-size:10px">MENU</button></div>
+        </header>
+        <div style="display:flex;flex-direction:column;gap:14px;border-bottom:1px solid #141414;padding-bottom:16px">
+          <sc-if value="{{ hA }}" hint-placeholder-val="{{ true }}"><h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:56px;line-height:.95">Notes from the <span style="font-style:italic">build</span></h1></sc-if>
+          <sc-if value="{{ hB }}" hint-placeholder-val="{{ false }}"><h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:56px;line-height:.95">Working <span style="font-style:italic">notes</span></h1></sc-if>
+          <p style="margin:0;font-size:16px;line-height:1.5">{{ intro }}</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px"><span style="color:#6E6B64">{{ mn12 }} NOTES</span><a href="#rss" style="min-height:44px;display:flex;align-items:center;font-size:12px">RSS feed ↗</a></div>
+          <sc-if value="{{ show12 }}" hint-placeholder-val="{{ true }}">
+            <div role="group" aria-label="Filter by topic" style="display:flex;gap:6px;flex-wrap:wrap">
+              <sc-for list="{{ mch12 }}" as="c" hint-placeholder-count="5"><button onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="display:flex;gap:6px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;padding:0 12px;height:44px;border:1px solid #141414;border-radius:999px;background:{{ c.bg }};color:{{ c.fg }}" style-focus="outline:2px solid #141414;outline-offset:3px"><span style="width:9px;height:9px;background:{{ c.dc }};border:1px solid {{ c.dbd }}"></span>{{ c.label }}</button></sc-for>
+            </div>
+          </sc-if>
+        </div>
+        <ol style="list-style:none;margin:-16px 0 0;padding:0;display:flex;flex-direction:column;border-bottom:1px solid #141414">
+          <sc-for list="{{ mrows12 }}" as="p" hint-placeholder-count="12">
+            <li style="position:relative;display:flex;flex-direction:column;gap:8px;padding:18px 0;border-top:1px solid #D6D1C4">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><sc-for list="{{ p.chips }}" as="k" hint-placeholder-count="1"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.04em;background:{{ k.bg }};border:1px solid {{ k.bd }};color:#141414;padding:1px 5px">{{ k.l }}</span></sc-for><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">{{ p.date }} · {{ p.rt }}</span></div>
+              <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:24px;line-height:1.1"><a href="#notes-post" style="text-decoration:none" style-focus="outline:2px solid #141414;outline-offset:3px" style-after="content:'';position:absolute;inset:0">{{ p.t }}</a></h2>
+              <p style="margin:0;font-size:15px;line-height:1.5;color:#3A3833">{{ p.sum }}</p>
+            </li>
+          </sc-for>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div id="notes-post" style="display:flex;flex-direction:column;gap:24px">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#4A4843">2 — /NOTES/:SLUG · POST PAGE · On this page: sticky side column at 1440, collapsed at 375 · code copy is live</div>
+    <div style="display:flex;gap:48px;align-items:flex-start">
+      <article data-screen-label="Note post 1440" style="flex:none;width:1440px;background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18);padding:40px 64px 80px;display:flex;flex-direction:column">
+        <header style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #141414;padding-bottom:16px">
+          <a href="#" style="font-family:'Instrument Serif',serif;font-size:28px;text-decoration:none">Folio<span style="font-style:italic">/</span>SMH</a>
+          <nav aria-label="Main" style="display:flex;gap:32px;align-items:center;font-size:15px;font-weight:500"><a href="#" style="text-decoration:none">Story</a><a href="#" style="text-decoration:none">Work</a><a href="#notes-index" aria-current="page" style="text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px">Notes</a><a href="#" style="text-decoration:none">Contact</a><button onClick="{{ toggleMotion }}" aria-pressed="{{ motionOn }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;background:transparent;border:1px solid #141414;border-radius:999px;padding:8px 14px;color:#141414;cursor:pointer">{{ motionLabel }}</button></nav>
+        </header>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #D6D1C4">
+          <a href="#notes-index" style="font-size:15px;font-weight:500;text-decoration:none;background-image:linear-gradient(#141414,#141414);background-repeat:no-repeat;background-position:0 100%;background-size:0% 2px;transition:{{ ulT }};padding:4px 0" style-hover="background-size:100% 2px" style-focus="outline:2px solid #141414;outline-offset:4px">← All notes</a>
+          <a href="#rss" style="font-family:'JetBrains Mono',monospace;font-size:12px;text-underline-offset:3px" style-focus="outline:2px solid #141414;outline-offset:3px">RSS feed ↗</a>
+        </div>
+        <div style="display:grid;grid-template-columns:240px minmax(0,1fr);gap:64px;padding:64px 0 48px">
+          <div></div>
+          <div style="display:flex;flex-direction:column;gap:24px">
+            <div style="display:flex;gap:12px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64"><span style="background:#B8FF60;color:#141414;padding:2px 8px">FRONT-END</span><span>[DATE]</span><span aria-hidden="true">·</span><span>[n] min read</span></div>
+            <h1 style="margin:0;max-width:1000px;font-family:'Instrument Serif',serif;font-weight:400;font-size:96px;line-height:.95;letter-spacing:-.02em;text-wrap:pretty">Building a <span style="font-style:italic">paper sheet</span> in Three.js for my portfolio hero</h1>
+            <p style="margin:0;max-width:820px;font-family:'Instrument Serif',serif;font-size:28px;line-height:1.3;text-wrap:pretty">[DRAFT] Standfirst: the one-paragraph version. What the hero needed to do, why a sheet of paper, and what this note covers.</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:240px minmax(0,680px) minmax(0,1fr);gap:64px;border-top:1px solid #141414;padding-top:48px">
+          <sc-if value="{{ toc }}" hint-placeholder-val="{{ true }}">
+            <nav aria-label="On this page" style="position:sticky;top:32px;align-self:start;display:flex;flex-direction:column;gap:10px">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">ON THIS PAGE</span>
+              <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid #141414">
+                <sc-for list="{{ tocItems }}" as="o" hint-placeholder-count="5"><li style="border-bottom:1px solid #D6D1C4"><a href="{{ o.href }}" aria-current="{{ o.cur }}" style="min-height:40px;display:flex;gap:10px;align-items:center;font-size:14px;line-height:1.35;text-decoration:none;color:#141414;font-weight:{{ o.fw }};padding:8px 0" style-hover="text-decoration:underline;text-underline-offset:3px" style-focus="outline:2px solid #141414;outline-offset:2px"><span style="flex:none;width:8px;height:8px;background:{{ o.sw }};border:1px solid {{ o.swb }}"></span>{{ o.t }}</a></li></sc-for>
+              </ol>
+            </nav>
+          </sc-if>
+          <sc-if value="{{ noToc }}" hint-placeholder-val="{{ false }}"><div></div></sc-if>
+          <div style="display:flex;flex-direction:column;gap:24px;font-size:18px;line-height:1.7">
+            <p style="margin:0;text-wrap:pretty">[DRAFT] Opening paragraph. Set the problem up in plain terms: the hero needed something with depth that still loaded fast. Mention the stack once, inline, like <code style="font-family:'JetBrains Mono',monospace;font-size:.85em;background:#E9E6DC;padding:1px 5px">three@0.16x</code>, and say who this is for.</p>
+            <h2 id="s-why" style="margin:32px 0 -8px;font-family:'Instrument Serif',serif;font-weight:400;font-size:40px;line-height:1.1">Why a paper sheet</h2>
+            <p style="margin:0;text-wrap:pretty">[DRAFT] The reasoning, in the order the decisions were made. Keep paragraphs to one idea each; this column holds about 70 characters per line at 18px, which is the comfortable range for long reading.</p>
+            <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+              <li style="display:grid;grid-template-columns:22px minmax(0,1fr)"><span aria-hidden="true" style="width:7px;height:7px;background:#141414;margin-top:12px"></span><span>[DRAFT] It ties the hero to the print-publication idea of the site.</span></li>
+              <li style="display:grid;grid-template-columns:22px minmax(0,1fr)"><span aria-hidden="true" style="width:7px;height:7px;background:#141414;margin-top:12px"></span><span>[DRAFT] One mesh and one material keep the scene light.</span></li>
+              <li style="display:grid;grid-template-columns:22px minmax(0,1fr)"><span aria-hidden="true" style="width:7px;height:7px;background:#141414;margin-top:12px"></span><span>[DRAFT] It has an obvious still fallback for reduced motion.</span></li>
+            </ul>
+            <h2 id="s-scene" style="margin:32px 0 -8px;font-family:'Instrument Serif',serif;font-weight:400;font-size:40px;line-height:1.1">Setting up the scene</h2>
+            <p style="margin:0;text-wrap:pretty">[DRAFT] Introduce the code before showing it, so a reader knows what to look for. Read <a href="#" style="text-underline-offset:3px" style-focus="outline:2px solid #141414;outline-offset:2px">the Three.js docs on BufferGeometry</a> for the full API.</p>
+            <figure role="group" aria-label="Code example: hero-sheet.js" style="position:relative;margin:16px 0;background:#E9E6DC;display:flex;flex-direction:column">
+              <figcaption style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 6px 6px 16px;border-bottom:1px solid #D6D1C4">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#141414">hero-sheet.js</span>
+                <span style="display:flex;gap:12px;align-items:center"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4A4843">JS · [DRAFT]</span><button onClick="{{ copy }}" aria-label="Copy code from hero-sheet.js" style="font-family:'JetBrains Mono',monospace;font-size:12px;height:36px;padding:0 12px;border:1px solid #141414;background:#FBFAF5;color:#141414;cursor:pointer" style-hover="background:#141414;color:#FBFAF5" style-focus="outline:2px solid #141414;outline-offset:2px">{{ copyLabel }}</button></span>
+              </figcaption>
+              <pre tabIndex="0" aria-label="hero-sheet.js source" style="margin:0;padding:20px 16px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.6;color:#141414;tab-size:2" style-focus="outline:2px solid #141414;outline-offset:-2px"><code>{{ code }}</code></pre>
+              <span role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{{ copyStatus }}</span>
+            </figure>
+            <h3 id="s-light" style="margin:8px 0 -12px;font-size:20px;font-weight:600;line-height:1.35">Lighting the paper</h3>
+            <p style="margin:0;text-wrap:pretty">[DRAFT] A shorter sub-point under the scene section. h3 is Inter semibold so it reads as a step inside the h2, not a new chapter.</p>
+            <figure style="margin:16px -328px 16px 0;display:flex;flex-direction:column;gap:12px">
+              <div style="aspect-ratio:16/8;background:#FBFAF5;box-shadow:10px 14px 0 #E2DFD4;padding:16px;display:flex"><div role="img" aria-label="[DRAFT] Wireframe of the sheet mesh before the corner is lifted" style="flex:1;background:repeating-linear-gradient(135deg,#E9E6DC 0 12px,#F2EFE6 12px 24px);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:13px;color:#4A4843">[ screenshot — mesh wireframe ]</div></div>
+              <figcaption style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#6E6B64">Fig. 1 — [DRAFT] The sheet’s mesh before the corner is lifted.</figcaption>
+            </figure>
+            <h2 id="s-fold" style="margin:32px 0 -8px;font-family:'Instrument Serif',serif;font-weight:400;font-size:40px;line-height:1.1">Folding the geometry</h2>
+            <p style="margin:0;text-wrap:pretty">[DRAFT] Walk through the vertex loop from the code block above. Refer to variables by name, such as <code style="font-family:'JetBrains Mono',monospace;font-size:.85em;background:#E9E6DC;padding:1px 5px">computeVertexNormals()</code>, rather than re-pasting code.</p>
+            <figure style="margin:16px -120px 16px 0;border-top:2px solid #141414;border-bottom:2px solid #141414;padding:28px 0"><blockquote style="margin:0;font-family:'Instrument Serif',serif;font-size:44px;line-height:1.1;text-wrap:pretty">“[DRAFT] One line worth pulling out of the note — <span style="font-style:italic">the idea to remember</span>.”</blockquote></figure>
+            <p style="margin:0;text-wrap:pretty">[DRAFT] Continue after the quote. Pull quotes repeat a line from the body; they don’t add new claims.</p>
+            <h2 id="s-perf" style="margin:32px 0 -8px;font-family:'Instrument Serif',serif;font-weight:400;font-size:40px;line-height:1.1">Performance on phones</h2>
+            <p style="margin:0;text-wrap:pretty">[DRAFT] The trade-offs considered. A table is the right tool when the reader compares options across the same columns.</p>
+            <div role="region" aria-labelledby="tbl-d" tabIndex="0" style="margin:16px 0 0;overflow-x:auto" style-focus="outline:2px solid #141414;outline-offset:4px">
+              <table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.5">
+                <caption id="tbl-d" style="caption-side:top;text-align:left;font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64;padding-bottom:10px">Table 1 — [DRAFT] Options weighed for the hero</caption>
+                <thead><tr style="border-top:2px solid #141414;border-bottom:1px solid #141414"><th scope="col" style="text-align:left;padding:10px 16px 10px 0;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.06em">APPROACH</th><th scope="col" style="text-align:left;padding:10px 16px 10px 0;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.06em">WHAT IT GIVES</th><th scope="col" style="text-align:left;padding:10px 0;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.06em">COST</th></tr></thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid #D6D1C4"><th scope="row" style="text-align:left;font-weight:500;padding:12px 16px 12px 0;vertical-align:top">Video loop</th><td style="padding:12px 16px 12px 0;vertical-align:top">[DRAFT]</td><td style="padding:12px 0;vertical-align:top">[DRAFT]</td></tr>
+                  <tr style="border-bottom:1px solid #D6D1C4"><th scope="row" style="text-align:left;font-weight:500;padding:12px 16px 12px 0;vertical-align:top">CSS 3D transforms</th><td style="padding:12px 16px 12px 0;vertical-align:top">[DRAFT]</td><td style="padding:12px 0;vertical-align:top">[DRAFT]</td></tr>
+                  <tr style="border-bottom:1px solid #141414"><th scope="row" style="text-align:left;font-weight:500;padding:12px 16px 12px 0;vertical-align:top">Three.js mesh</th><td style="padding:12px 16px 12px 0;vertical-align:top">[DRAFT]</td><td style="padding:12px 0;vertical-align:top">[DRAFT]</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <aside aria-label="Worth knowing" style="margin:16px 0;background:#FBFAF5;border:1px solid #141414;box-shadow:6px 8px 0 #E2DFD4;padding:20px 24px;display:flex;flex-direction:column;gap:10px">
+              <span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;background:#B8FF60;color:#141414;padding:2px 8px">WORTH KNOWING</span>
+              <p style="margin:0;font-size:16px;line-height:1.6">[DRAFT] A side note the reader shouldn’t miss, such as the reduced-motion fallback that shows a still image of the sheet instead of the WebGL scene.</p>
+            </aside>
+            <h2 id="s-next" style="margin:32px 0 -8px;font-family:'Instrument Serif',serif;font-weight:400;font-size:40px;line-height:1.1">What I’d change</h2>
+            <p style="margin:0;text-wrap:pretty">[DRAFT] Close with what you’d do differently. This honest last section is what hiring managers look for.</p>
+          </div>
+          <div></div>
+        </div>
+        <footer style="margin-top:96px;display:flex;flex-direction:column">
+          <nav aria-label="More notes" style="display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #141414">
+            <a href="#" style="text-decoration:none;padding:28px 24px 28px 0;display:flex;flex-direction:column;gap:6px;border-right:1px solid #141414" style-focus="outline:2px solid #141414;outline-offset:-2px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64">← PREVIOUS · PROCESS</span><span style="font-family:'Instrument Serif',serif;font-size:40px;line-height:1.05;text-wrap:pretty">Bringing a dead ASP.NET site back from old backups</span></a>
+            <a href="#" style="text-decoration:none;padding:28px 0 28px 24px;display:flex;flex-direction:column;gap:6px;align-items:flex-end;text-align:right" style-focus="outline:2px solid #141414;outline-offset:-2px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64">NEXT · FRONT-END →</span><span style="font-family:'Instrument Serif',serif;font-size:40px;line-height:1.05;text-wrap:pretty">From single-tenant to multi-tenant on Supabase</span></a>
+          </nav>
+          <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #141414;padding-top:18px;font-size:16px">
+            <span style="color:#3A3833">Hiring, or have a project in mind?</span>
+            <a href="#contact" style="font-weight:500;text-underline-offset:4px;padding:6px 0" style-focus="outline:2px solid #141414;outline-offset:4px">Work with me →</a>
+          </div>
+        </footer>
+      </article>
+
+      <article data-screen-label="Note post 375" style="flex:none;width:375px;background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18);padding:20px 20px 40px;display:flex;flex-direction:column;gap:24px">
+        <header style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #141414;padding-bottom:10px">
+          <a href="#" style="font-family:'Instrument Serif',serif;font-size:24px;text-decoration:none;min-height:44px;display:flex;align-items:center">Folio<span style="font-style:italic">/</span>SMH</a>
+          <div style="display:flex;gap:8px"><button onClick="{{ toggleMotion }}" aria-pressed="{{ motionOn }}" style="font-family:'JetBrains Mono',monospace;font-size:11px;background:transparent;border:1px solid #141414;border-radius:999px;padding:0 12px;height:44px;color:#141414">{{ motionShort }}</button><button aria-label="Menu" aria-expanded="false" style="width:44px;height:44px;border:0;background:#141414;color:#F2EFE6;font-family:'JetBrains Mono',monospace;font-size:10px">MENU</button></div>
+        </header>
+        <a href="#notes-index" style="margin-top:-16px;align-self:flex-start;font-size:15px;font-weight:500;text-decoration:none;min-height:44px;display:flex;align-items:center" style-focus="outline:2px solid #141414;outline-offset:2px">← All notes</a>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-top:-8px">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64"><span style="background:#B8FF60;color:#141414;padding:2px 6px">FRONT-END</span><span>[DATE] · [n] min read</span></div>
+          <h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:44px;line-height:.98;letter-spacing:-.01em">Building a <span style="font-style:italic">paper sheet</span> in Three.js for my portfolio hero</h1>
+          <p style="margin:0;font-family:'Instrument Serif',serif;font-size:21px;line-height:1.3">[DRAFT] Standfirst: the one-paragraph version. What the hero needed to do, why a sheet of paper, and what this note covers.</p>
+        </div>
+        <sc-if value="{{ toc }}" hint-placeholder-val="{{ true }}">
+          <details style="border-top:1px solid #141414;border-bottom:1px solid #141414">
+            <summary style="min-height:48px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;list-style:none" style-focus="outline:2px solid #141414;outline-offset:2px">ON THIS PAGE · 5 SECTIONS<span aria-hidden="true" style="font-size:16px">+</span></summary>
+            <ol style="list-style:none;margin:0 0 8px;padding:0;border-top:1px solid #D6D1C4">
+              <sc-for list="{{ tocItems }}" as="o" hint-placeholder-count="5"><li style="border-bottom:1px solid #D6D1C4"><a href="{{ o.mhref }}" style="min-height:44px;display:flex;align-items:center;font-size:15px;text-decoration:none">{{ o.t }}</a></li></sc-for>
+            </ol>
+          </details>
+        </sc-if>
+        <div style="display:flex;flex-direction:column;gap:20px;font-size:16px;line-height:1.65">
+          <p style="margin:0">[DRAFT] Opening paragraph. Set the problem up in plain terms: the hero needed something with depth that still loaded fast. Mention the stack once, inline, like <code style="font-family:'JetBrains Mono',monospace;font-size:.85em;background:#E9E6DC;padding:1px 5px">three@0.16x</code>, and say who this is for.</p>
+          <h2 id="s-why-m" style="margin:24px 0 -8px;font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;line-height:1.1">Why a paper sheet</h2>
+          <p style="margin:0">[DRAFT] The reasoning, in the order the decisions were made. Keep paragraphs to one idea each.</p>
+          <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+            <li style="display:grid;grid-template-columns:20px minmax(0,1fr)"><span aria-hidden="true" style="width:6px;height:6px;background:#141414;margin-top:11px"></span><span>[DRAFT] It ties the hero to the print-publication idea of the site.</span></li>
+            <li style="display:grid;grid-template-columns:20px minmax(0,1fr)"><span aria-hidden="true" style="width:6px;height:6px;background:#141414;margin-top:11px"></span><span>[DRAFT] One mesh and one material keep the scene light.</span></li>
+            <li style="display:grid;grid-template-columns:20px minmax(0,1fr)"><span aria-hidden="true" style="width:6px;height:6px;background:#141414;margin-top:11px"></span><span>[DRAFT] It has an obvious still fallback for reduced motion.</span></li>
+          </ul>
+          <h2 id="s-scene-m" style="margin:24px 0 -8px;font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;line-height:1.1">Setting up the scene</h2>
+          <p style="margin:0">[DRAFT] Introduce the code before showing it. Read <a href="#" style="text-underline-offset:3px">the Three.js docs on BufferGeometry</a> for the full API.</p>
+          <figure role="group" aria-label="Code example: hero-sheet.js" style="position:relative;margin:8px -20px;background:#E9E6DC;display:flex;flex-direction:column">
+            <figcaption style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 0 0 20px;border-bottom:1px solid #D6D1C4">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#141414">hero-sheet.js</span>
+              <button onClick="{{ copy }}" aria-label="Copy code from hero-sheet.js" style="font-family:'JetBrains Mono',monospace;font-size:12px;height:44px;padding:0 16px;border:0;border-left:1px solid #D6D1C4;background:transparent;color:#141414" style-focus="outline:2px solid #141414;outline-offset:-2px">{{ copyLabel }}</button>
+            </figcaption>
+            <pre tabIndex="0" aria-label="hero-sheet.js source, scrolls sideways" style="margin:0;padding:16px 20px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;color:#141414;tab-size:2" style-focus="outline:2px solid #141414;outline-offset:-2px"><code>{{ code }}</code></pre>
+          </figure>
+          <h3 id="s-light-m" style="margin:8px 0 -10px;font-size:18px;font-weight:600;line-height:1.35">Lighting the paper</h3>
+          <p style="margin:0">[DRAFT] A shorter sub-point under the scene section.</p>
+          <figure style="margin:8px 0;display:flex;flex-direction:column;gap:10px">
+            <div style="aspect-ratio:4/3;background:#FBFAF5;box-shadow:6px 8px 0 #E2DFD4;padding:10px;display:flex"><div role="img" aria-label="[DRAFT] Wireframe of the sheet mesh before the corner is lifted" style="flex:1;background:repeating-linear-gradient(135deg,#E9E6DC 0 10px,#F2EFE6 10px 20px);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#4A4843">[ screenshot ]</div></div>
+            <figcaption style="font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.5;color:#6E6B64">Fig. 1 — [DRAFT] The sheet’s mesh before the corner is lifted.</figcaption>
+          </figure>
+          <h2 id="s-fold-m" style="margin:24px 0 -8px;font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;line-height:1.1">Folding the geometry</h2>
+          <p style="margin:0">[DRAFT] Walk through the vertex loop, calling out <code style="font-family:'JetBrains Mono',monospace;font-size:.85em;background:#E9E6DC;padding:1px 5px">computeVertexNormals()</code> by name.</p>
+          <figure style="margin:8px 0;border-top:2px solid #141414;border-bottom:2px solid #141414;padding:16px 0"><blockquote style="margin:0;font-family:'Instrument Serif',serif;font-size:28px;line-height:1.15">“[DRAFT] One line worth pulling out of the note — <span style="font-style:italic">the idea to remember</span>.”</blockquote></figure>
+          <h2 id="s-perf-m" style="margin:24px 0 -8px;font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;line-height:1.1">Performance on phones</h2>
+          <p style="margin:0">[DRAFT] The trade-offs considered.</p>
+          <div role="region" aria-labelledby="tbl-m" tabIndex="0" style="margin:0 -20px;padding:0 20px;overflow-x:auto" style-focus="outline:2px solid #141414;outline-offset:-2px">
+            <table style="min-width:480px;width:100%;border-collapse:collapse;font-size:14px;line-height:1.5">
+              <caption id="tbl-m" style="caption-side:top;text-align:left;font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64;padding-bottom:8px">Table 1 — [DRAFT] Options weighed · scroll sideways →</caption>
+              <thead><tr style="border-top:2px solid #141414;border-bottom:1px solid #141414"><th scope="col" style="text-align:left;padding:10px 12px 10px 0;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.06em">APPROACH</th><th scope="col" style="text-align:left;padding:10px 12px 10px 0;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.06em">WHAT IT GIVES</th><th scope="col" style="text-align:left;padding:10px 0;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.06em">COST</th></tr></thead>
+              <tbody>
+                <tr style="border-bottom:1px solid #D6D1C4"><th scope="row" style="text-align:left;font-weight:500;padding:10px 12px 10px 0;vertical-align:top">Video loop</th><td style="padding:10px 12px 10px 0">[DRAFT]</td><td style="padding:10px 0">[DRAFT]</td></tr>
+                <tr style="border-bottom:1px solid #D6D1C4"><th scope="row" style="text-align:left;font-weight:500;padding:10px 12px 10px 0;vertical-align:top">CSS 3D transforms</th><td style="padding:10px 12px 10px 0">[DRAFT]</td><td style="padding:10px 0">[DRAFT]</td></tr>
+                <tr style="border-bottom:1px solid #141414"><th scope="row" style="text-align:left;font-weight:500;padding:10px 12px 10px 0;vertical-align:top">Three.js mesh</th><td style="padding:10px 12px 10px 0">[DRAFT]</td><td style="padding:10px 0">[DRAFT]</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <aside aria-label="Worth knowing" style="background:#FBFAF5;border:1px solid #141414;box-shadow:6px 8px 0 #E2DFD4;padding:16px;display:flex;flex-direction:column;gap:8px">
+            <span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;background:#B8FF60;color:#141414;padding:2px 6px">WORTH KNOWING</span>
+            <p style="margin:0;font-size:15px;line-height:1.6">[DRAFT] A side note the reader shouldn’t miss.</p>
+          </aside>
+          <h2 id="s-next-m" style="margin:24px 0 -8px;font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;line-height:1.1">What I’d change</h2>
+          <p style="margin:0">[DRAFT] Close with what you’d do differently.</p>
+        </div>
+        <nav aria-label="More notes" style="margin-top:24px;display:flex;flex-direction:column;border-top:2px solid #141414">
+          <a href="#" style="text-decoration:none;padding:14px 0;border-bottom:1px solid #D6D1C4;display:flex;flex-direction:column;gap:4px"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6E6B64">← PREVIOUS · PROCESS</span><span style="font-family:'Instrument Serif',serif;font-size:24px;line-height:1.1">Bringing a dead ASP.NET site back from old backups</span></a>
+          <a href="#" style="text-decoration:none;padding:14px 0;border-bottom:1px solid #141414;display:flex;flex-direction:column;gap:4px"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6E6B64">NEXT · FRONT-END →</span><span style="font-family:'Instrument Serif',serif;font-size:24px;line-height:1.1">From single-tenant to multi-tenant on Supabase</span></a>
+        </nav>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;margin-top:-8px"><span style="color:#3A3833">Hiring, or a project?</span><a href="#contact" style="font-weight:500;min-height:44px;display:flex;align-items:center;text-underline-offset:4px">Work with me →</a></div>
+      </article>
+    </div>
+  </div>
+
+  <div id="notes-home" style="display:flex;flex-direction:column;gap:24px">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#4A4843">3 — HOME ENTRY POINT (SHIPS LATER) · header nav · Latest notes between Certificates and Contact · footer</div>
+    <div style="display:flex;gap:48px;align-items:flex-start">
+      <div data-screen-label="Home latest notes 1440" style="flex:none;width:1440px;background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18);padding:40px 64px 48px;display:flex;flex-direction:column;gap:56px">
+        <header style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #141414;padding-bottom:16px">
+          <a href="#" style="font-family:'Instrument Serif',serif;font-size:28px;text-decoration:none">Folio<span style="font-style:italic">/</span>SMH</a>
+          <nav aria-label="Main" style="display:flex;gap:32px;align-items:center;font-size:15px;font-weight:500"><a href="#" style="text-decoration:none">Story</a><a href="#" style="text-decoration:none">Work</a><a href="#notes-index" style="text-decoration:none;outline:2px solid #141414;outline-offset:4px">Notes</a><a href="#" style="text-decoration:none">Contact</a><button onClick="{{ toggleMotion }}" aria-pressed="{{ motionOn }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;background:transparent;border:1px solid #141414;border-radius:999px;padding:8px 14px;color:#141414;cursor:pointer">{{ motionLabel }}</button></nav>
+        </header>
+        <div style="margin-top:-36px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#4A4843">↑ Nav order: Story · Work · Notes · Contact. Notes goes before Contact so Contact stays last. Shown with keyboard focus on Notes.</div>
+        <div style="display:flex;flex-direction:column;gap:10px;opacity:.55" aria-hidden="true">
+          <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px"><div style="height:70px;background:#FBFAF5;box-shadow:0 12px 28px rgba(20,20,20,.08)"></div><div style="height:70px;background:#FBFAF5;box-shadow:0 12px 28px rgba(20,20,20,.08)"></div><div style="height:70px;background:#FBFAF5;box-shadow:0 12px 28px rgba(20,20,20,.08)"></div><div style="height:70px;background:#FBFAF5;box-shadow:0 12px 28px rgba(20,20,20,.08)"></div></div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4A4843">↑ end of Certificates &amp; learning</span>
+        </div>
+        <section aria-labelledby="ln-d" style="display:flex;flex-direction:column;gap:32px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #141414;padding-bottom:14px">
+            <h2 id="ln-d" style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:72px;line-height:1">Latest <span style="font-style:italic">notes</span></h2>
+            <a href="#notes-index" style="font-family:'JetBrains Mono',monospace;font-size:13px;text-decoration:none;background-image:linear-gradient(#141414,#141414);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;transition:{{ ulT }};padding:6px 0" style-hover="background-size:100% 1px" style-focus="outline:2px solid #141414;outline-offset:3px">All notes →</a>
+          </div>
+          <ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px">
+            <sc-for list="{{ latest }}" as="p" hint-placeholder-count="3">
+              <li style="position:relative;display:flex;flex-direction:column;gap:12px;border-top:1px solid #141414;padding-top:16px">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><sc-for list="{{ p.chips }}" as="k" hint-placeholder-count="1"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;background:{{ k.bg }};border:1px solid {{ k.bd }};color:#141414;padding:1px 6px">{{ k.l }}</span></sc-for><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64">{{ p.date }}</span></div>
+                <h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;line-height:1.08;text-wrap:pretty"><a href="#notes-post" style="text-decoration:none;background-image:linear-gradient(#141414,#141414);background-repeat:no-repeat;background-position:0 100%;background-size:0% 2px;transition:{{ ulT }}" style-hover="background-size:100% 2px" style-focus="outline:2px solid #141414;outline-offset:4px" style-after="content:'';position:absolute;inset:0">{{ p.t }}</a></h3>
+                <p style="margin:0;font-size:15px;line-height:1.55;color:#3A3833;text-wrap:pretty">{{ p.sum }}</p>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64">{{ p.rt }}</span>
+              </li>
+            </sc-for>
+          </ol>
+        </section>
+        <div style="display:flex;flex-direction:column;gap:10px;opacity:.55" aria-hidden="true">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4A4843">↓ Contact</span>
+          <div style="height:90px;background:#FBFAF5;box-shadow:14px 20px 0 #E2DFD4;padding:24px 40px;overflow:hidden;font-family:'Instrument Serif',serif;font-size:72px;line-height:1">Let's build something <span style="font-style:italic">properly</span>.</div>
+        </div>
+        <footer style="margin-top:24px;border-top:2px solid #141414;padding-top:24px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:64px;align-items:start">
+          <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'Instrument Serif',serif;font-size:28px">Folio<span style="font-style:italic">/</span>SMH</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64">Syed Muhammad Hussain · Web developer</span></div>
+          <nav aria-label="Footer" style="display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:500"><a href="#" style="text-decoration:none;padding:2px 0">Story</a><a href="#" style="text-decoration:none;padding:2px 0">Work</a><a href="#notes-index" style="text-decoration:none;padding:2px 0">Notes</a><a href="#" style="text-decoration:none;padding:2px 0">Contact</a></nav>
+          <div style="display:flex;flex-direction:column;gap:6px;font-family:'JetBrains Mono',monospace;font-size:13px"><a href="#rss" style="padding:2px 0">Notes RSS ↗</a><a href="https://www.linkedin.com/in/smh12/" style="padding:2px 0">linkedin.com/in/smh12 ↗</a><a href="https://github.com/SMH73346" style="padding:2px 0">github.com/SMH73346 ↗</a></div>
+        </footer>
+      </div>
+
+      <div style="flex:none;width:375px;display:flex;flex-direction:column;gap:32px">
+        <div data-screen-label="Home menu open 375" style="background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18);padding:20px;display:flex;flex-direction:column;gap:16px">
+          <header style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #141414;padding-bottom:10px">
+            <span style="font-family:'Instrument Serif',serif;font-size:24px;min-height:44px;display:flex;align-items:center">Folio<span style="font-style:italic">/</span>SMH</span>
+            <div style="display:flex;gap:8px"><button onClick="{{ toggleMotion }}" aria-pressed="{{ motionOn }}" style="font-family:'JetBrains Mono',monospace;font-size:11px;background:transparent;border:1px solid #141414;border-radius:999px;padding:0 12px;height:44px;color:#141414">{{ motionShort }}</button><button aria-label="Close menu" aria-expanded="true" style="width:44px;height:44px;border:0;background:#141414;color:#F2EFE6;font-family:'JetBrains Mono',monospace;font-size:10px">CLOSE</button></div>
+          </header>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">MENU OPEN</span>
+          <nav aria-label="Main" style="display:flex;flex-direction:column;border-top:1px solid #141414;background:#FBFAF5;box-shadow:6px 8px 0 #E2DFD4">
+            <a href="#" style="text-decoration:none;font-family:'Instrument Serif',serif;font-size:36px;min-height:60px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid #D6D1C4">Story</a>
+            <a href="#" style="text-decoration:none;font-family:'Instrument Serif',serif;font-size:36px;min-height:60px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid #D6D1C4">Work</a>
+            <a href="#notes-index" style="text-decoration:none;font-family:'Instrument Serif',serif;font-size:36px;min-height:60px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid #D6D1C4">Notes</a>
+            <a href="#" style="text-decoration:none;font-family:'Instrument Serif',serif;font-size:36px;min-height:60px;display:flex;align-items:center;padding:0 16px">Contact</a>
+          </nav>
+        </div>
+        <div data-screen-label="Home latest notes 375" style="background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18);padding:24px 20px;display:flex;flex-direction:column;gap:28px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4A4843;opacity:.7">↑ end of Certificates &amp; learning</span>
+          <section aria-labelledby="ln-m" style="display:flex;flex-direction:column;gap:4px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #141414;padding-bottom:8px">
+              <h2 id="ln-m" style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:40px;line-height:1">Latest <span style="font-style:italic">notes</span></h2>
+              <a href="#notes-index" style="font-family:'JetBrains Mono',monospace;font-size:12px;min-height:44px;display:flex;align-items:center">All notes →</a>
+            </div>
+            <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
+              <sc-for list="{{ latest }}" as="p" hint-placeholder-count="3">
+                <li style="position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 0;border-bottom:1px solid #D6D1C4">
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><sc-for list="{{ p.chips }}" as="k" hint-placeholder-count="1"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;background:{{ k.bg }};border:1px solid {{ k.bd }};color:#141414;padding:1px 5px">{{ k.l }}</span></sc-for><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">{{ p.date }} · {{ p.rt }}</span></div>
+                  <h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:23px;line-height:1.1"><a href="#notes-post" style="text-decoration:none" style-after="content:'';position:absolute;inset:0">{{ p.t }}</a></h3>
+                </li>
+              </sc-for>
+            </ol>
+          </section>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4A4843;opacity:.7">↓ Contact</span>
+          <footer style="border-top:2px solid #141414;padding-top:16px;display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Instrument Serif',serif;font-size:24px">Folio<span style="font-style:italic">/</span>SMH</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">Syed Muhammad Hussain · Web developer</span></div>
+            <nav aria-label="Footer" style="display:grid;grid-template-columns:1fr 1fr;font-size:15px;font-weight:500"><a href="#" style="text-decoration:none;min-height:44px;display:flex;align-items:center">Story</a><a href="#" style="text-decoration:none;min-height:44px;display:flex;align-items:center">Work</a><a href="#notes-index" style="text-decoration:none;min-height:44px;display:flex;align-items:center">Notes</a><a href="#" style="text-decoration:none;min-height:44px;display:flex;align-items:center">Contact</a></nav>
+            <div style="display:flex;flex-direction:column;font-family:'JetBrains Mono',monospace;font-size:12px;border-top:1px solid #D6D1C4"><a href="#rss" style="min-height:44px;display:flex;align-items:center">Notes RSS ↗</a><a href="https://www.linkedin.com/in/smh12/" style="min-height:44px;display:flex;align-items:center">linkedin.com/in/smh12 ↗</a><a href="https://github.com/SMH73346" style="min-height:44px;display:flex;align-items:center">github.com/SMH73346 ↗</a></div>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="notes-motion" style="display:flex;flex-direction:column;gap:20px">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#4A4843">MOTION · the same language as the site · transform + opacity only · plays once per page view</div>
+    <div style="display:flex;gap:20px">
+      <div style="flex:none;width:340px;display:flex;flex-direction:column;gap:10px"><div style="height:180px;background:#F2EFE6;border:1px solid #141414;position:relative;padding:44px 20px 20px"><span style="position:absolute;left:12px;top:10px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">K1 · 0–280 ms</span><span style="font-family:'Instrument Serif',serif;font-size:44px;line-height:1;display:inline-block;transform:translate(2px,-3px)">Notes</span><span style="font-family:'Instrument Serif',serif;font-size:44px;line-height:1;opacity:.25"> from</span></div><div style="font-size:14px;line-height:1.45">Heading prints in word by word, 70 ms apart. Each word fades in and settles from a 2–3px offset, the same riso pass as the Contact headline.</div></div>
+      <div style="flex:none;width:340px;display:flex;flex-direction:column;gap:10px"><div style="height:180px;background:#F2EFE6;border:1px solid #141414;position:relative;padding:44px 20px 20px"><span style="position:absolute;left:12px;top:10px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">K2 · 300 ms</span><span style="font-family:'Instrument Serif',serif;font-size:44px;line-height:1">Notes from the <span style="font-style:italic">build</span></span></div><div style="font-size:14px;line-height:1.45">Heading complete and crisp. The intro and RSS link are already in place; they don’t animate.</div></div>
+      <div style="flex:none;width:340px;display:flex;flex-direction:column;gap:10px"><div style="height:180px;background:#F2EFE6;border:1px solid #141414;position:relative;padding:44px 20px 20px;display:flex;flex-direction:column;gap:14px"><span style="position:absolute;left:12px;top:10px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">K3 · 300–740 ms</span><div style="height:2px;background:#141414"></div><div style="height:14px;width:80%;background:#141414"></div><div style="height:14px;width:70%;background:#141414;opacity:.55;transform:translateY(6px)"></div><div style="height:14px;width:75%;background:#141414;opacity:.15;transform:translateY(12px)"></div></div><div style="font-size:14px;line-height:1.45">List rows rise in once: up 12px plus a fade, 320 ms ease-out, 60 ms apart. Only rows that start in the viewport animate.</div></div>
+      <div style="flex:none;width:340px;display:flex;flex-direction:column;gap:10px"><div style="height:180px;background:#F2EFE6;border:1px solid #141414;position:relative;padding:44px 20px 20px;display:flex;flex-direction:column;gap:14px"><span style="position:absolute;left:12px;top:10px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">HOVER · 240 ms</span><span style="font-family:'Instrument Serif',serif;font-size:30px;line-height:1.1;align-self:flex-start;background-image:linear-gradient(#141414,#141414);background-repeat:no-repeat;background-position:0 100%;background-size:62% 2px">Building a paper sheet</span><a href="#" style="align-self:flex-start;font-family:'Instrument Serif',serif;font-size:22px;text-decoration:none;background-image:linear-gradient(#141414,#141414);background-repeat:no-repeat;background-position:0 100%;background-size:0% 2px;transition:{{ ulT }}" style-hover="background-size:100% 2px">Hover me (live)</a></div><div style="font-size:14px;line-height:1.45">Title and nav links draw a 2px underline from left to right on hover. Body links stay underlined at rest and thicken to 2px.</div></div>
+      <div style="flex:none;width:340px;display:flex;flex-direction:column;gap:10px"><div style="height:180px;background:#141414;color:#F2EFE6;border:1px solid #141414;position:relative;padding:44px 20px 20px;display:flex;flex-direction:column;gap:10px"><span style="position:absolute;left:12px;top:10px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#D6D1C4">REDUCED MOTION</span><span style="font-family:'Instrument Serif',serif;font-size:36px;line-height:1">Notes from the <span style="font-style:italic">build</span></span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.6;color:#D6D1C4">Everything renders at rest on first paint. Underlines switch instantly. Nothing hides content while waiting to animate.</span></div><div style="font-size:14px;line-height:1.45">Triggered by the OS setting or the site’s Motion toggle; try “Motion: Off” in any frame above. The post body never animates.</div></div>
+    </div>
+  </div>
+
+  <div id="notes-spec" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;width:1863px">
+    <div style="background:#FBFAF5;box-shadow:10px 14px 0 #E2DFD4;padding:40px;display:flex;flex-direction:column;gap:28px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #141414;padding-bottom:12px"><span style="font-family:'Instrument Serif',serif;font-size:44px;line-height:1">Post <span style="font-style:italic">spec</span></span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64">1440 / 375</span></div>
+      <div style="display:flex;flex-direction:column">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64;padding-bottom:8px">TYPE SCALE</span>
+        <sc-for list="{{ scale }}" as="s" hint-placeholder-count="10"><div style="display:grid;grid-template-columns:150px minmax(0,1fr) 170px 140px;gap:16px;align-items:baseline;padding:9px 0;border-top:1px solid #D6D1C4;font-size:14px;line-height:1.45"><span style="font-weight:500">{{ s.r }}</span><span style="color:#3A3833">{{ s.f }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px">{{ s.d }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px">{{ s.m }}</span></div></sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;font-size:14px;line-height:1.55">
+        <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid #141414;padding-top:10px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">MEASURE</span><span>The body column is at most 680px, about 70 characters of Inter at 18px. The standfirst is at most 820px. The pull quote may run 120px past the column, and wide figures span the body plus the right column (1008px). At 375 the column is 335px, about 40 characters; that's the viewport limit, so no further narrowing.</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid #141414;padding-top:10px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">SPACING</span><span>Paragraphs are 24px apart (20px on mobile). Space above / below each heading: h2 56 / 16 (44 / 12 on mobile), h3 32 / 12. Code, figures, tables, callouts and quotes get 40px above and below. Header to body 48px, body to footer 96px. Index rows have 32px vertical padding (28px at 12 notes, 20px on mobile).</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid #141414;padding-top:10px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">CODE BLOCK</span><span>Paper-shade #E9E6DC background with no border or shadow. A filename bar sits on top (mono 12, ink, 1px #D6D1C4 rule) with a Copy button: 36px tall on desktop, a full 44px strip on mobile. It shows “Copied ✓” for 2s and announces it through a status region. Code is mono 14/1.6 (13 on mobile), ink only with no syntax colours, 2-space tabs. The &lt;pre&gt; is focusable and scrolls sideways inside itself, and goes edge to edge on mobile. Caption grey isn’t used on the shade background.</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid #141414;padding-top:10px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">TABLE</span><span>Real &lt;table&gt; with a &lt;caption&gt; and scope on header cells (col and row). A 2px ink rule above the mono 11 header row, 1px ink under it, #D6D1C4 between rows and 1px ink to close. Body text is 15px (14 on mobile) and the first column is 500 weight. It sits in a focusable, labelled region that scrolls on its own on mobile, with a 480px minimum width.</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid #141414;padding-top:10px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">CALLOUT · FIGURE · QUOTE</span><span>Callout: a raised sheet with a 1px ink border, the hard shadow 6px 8px 0 #E2DFD4, and a lime label chip with ink text. Figure: a raised sheet with the shadow 10px 14px 0 #E2DFD4, and a mono 12 #6E6B64 caption on paper. Quote: the case study’s “My role” quote unchanged, 2px ink rules top and bottom and serif 44 (28 on mobile).</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid #141414;padding-top:10px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">LINKS · FOCUS · A11Y</span><span>Body links are underlined at rest (1px, 3px offset) and go to 2px on hover. Titles and nav links draw a 2px underline on hover. Focus is a 2px ink outline at 2–4px offset everywhere. Every phone target is at least 44px, and each index row is one link. Heading order: h1 title, h2 sections, h3 subsections. On the index, each note title is an h2.</span></div>
+      </div>
+    </div>
+    <div style="background:#FBFAF5;box-shadow:10px 14px 0 #E2DFD4;padding:40px;display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #141414;padding-bottom:12px"><span style="font-family:'Instrument Serif',serif;font-size:44px;line-height:1">Changed from the <span style="font-style:italic">case study</span></span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64">what · why</span></div>
+      <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
+        <sc-for list="{{ changes }}" as="c" hint-placeholder-count="10"><li style="display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid #D6D1C4;font-size:14px;line-height:1.55"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64">{{ c.n }}</span><span><strong style="font-weight:600">{{ c.w }}</strong> {{ c.y }}</span></li></sc-for>
+      </ol>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;heading&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Notes from the build&quot;,&quot;Working notes&quot;],&quot;default&quot;:&quot;Notes from the build&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Notes&quot;},&quot;filter&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Auto (8+ notes)&quot;,&quot;Always&quot;,&quot;Never&quot;],&quot;default&quot;:&quot;Auto (8+ notes)&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Notes&quot;},&quot;toc&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Post page&quot;}}">
+const CODE = `import * as THREE from 'three';
+
+// [DRAFT] 32 × 32 segments so the corner can bend smoothly
+const geometry = new THREE.PlaneGeometry(3, 4.2, 32, 32);
+const material = new THREE.MeshStandardMaterial({ color: 0xfbfaf5, roughness: 0.9, side: THREE.DoubleSide });
+const sheet = new THREE.Mesh(geometry, material);
+
+// Lift the bottom-right corner along the diagonal
+const pos = geometry.attributes.position;
+for (let i = 0; i < pos.count; i++) {
+  const d = Math.max(0, pos.getX(i) - pos.getY(i) - 1.2);
+  pos.setZ(i, d * d * 0.35);
+}
+geometry.computeVertexNormals();`;
+const TOP = { fe: ['FRONT-END', '#B8FF60'], wp: ['WORDPRESS', '#7FE7FF'], sh: ['SHOPIFY', '#FFB86B'], be: ['BACK-END', null], pr: ['PROCESS', null] };
+const chip = k => ({ l: TOP[k][0], bg: TOP[k][1] || 'transparent', bd: TOP[k][1] || '#141414' });
+const REAL = [
+  { t: 'Building a paper sheet in Three.js for my portfolio hero', ks: ['fe'], sum: '[DRAFT] How the folded-paper hero is built: geometry, lighting, and a still fallback for reduced motion.' },
+  { t: 'From single-tenant to multi-tenant on Supabase: a tenant ID on every table', ks: ['fe', 'be'], sum: '[DRAFT] Converting a live app in place: rehearsing on a copy, adding tenant_id, backfilling, then row-level security.' },
+  { t: 'Bringing a dead ASP.NET site back from old backups', ks: ['pr'], sum: '[DRAFT] Piecing a downed site back together from what the backups actually held, then relaunching it.' }
+];
+const FUTURE = [['wp'], ['sh'], ['fe'], ['wp'], ['pr'], ['sh'], ['wp'], ['fe'], ['sh']].map(ks => ({ t: '[DRAFT: future note title]', ks, sum: '[DRAFT] One-line summary.' }));
+const FKEYS = [['all', 'All notes', '#141414', '#141414'], ['fe', 'Front-End', '#B8FF60', '#141414'], ['wp', 'WordPress', '#7FE7FF', '#141414'], ['sh', 'Shopify', '#FFB86B', '#141414'], ['ot', 'Other', 'transparent', '#141414']];
+const match = (f, ks) => f === 'all' || (f === 'ot' ? ks.some(k => k === 'be' || k === 'pr') : ks.includes(f));
+
+class Component extends DCLogic {
+  state = { motion: true, p: false, f3: 'all', m3: 'all', f12: 'all', m12: 'all', copied: false };
+  componentDidMount() {
+    const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (rm) this.setState({ motion: false, p: true });
+    else this.t = setTimeout(() => this.setState({ p: true }), 400);
+  }
+  componentWillUnmount() { clearTimeout(this.t); clearTimeout(this.c); }
+  replay = () => { clearTimeout(this.t); this.setState({ p: false }); this.t = setTimeout(() => this.setState({ p: true }), 120); };
+  copy = () => {
+    try { navigator.clipboard && navigator.clipboard.writeText(CODE).catch(() => {}); } catch (e) {}
+    clearTimeout(this.c); this.setState({ copied: true }); this.c = setTimeout(() => this.setState({ copied: false }), 2000);
+  };
+  renderVals() {
+    const m = this.state.motion, p = this.state.p || !m;
+    const hB = (this.props.heading ?? 'Notes from the build') === 'Working notes';
+    const toc = this.props.toc ?? true;
+    const fmode = this.props.filter ?? 'Auto (8+ notes)';
+    const words = (hB ? [['Working', 0], ['notes', 1]] : [['Notes', 0], ['from', 0], ['the', 0], ['build', 1]]).map(([w, it], i) => ({
+      w, fs: it ? 'italic' : 'normal', o: p ? 1 : 0, tf: p ? 'none' : 'translate(2px,-3px)',
+      tr: m ? `opacity 180ms ease-out ${i * 70}ms, transform 240ms cubic-bezier(.2,.8,.2,1) ${i * 70}ms` : 'none'
+    }));
+    const row = (x, i, anim) => ({ ...x, chips: x.ks.map(chip), date: '[DATE]', rt: '[n] min read',
+      o: !anim || p ? 1 : 0, tf: !anim || p ? 'none' : 'translateY(12px)', tr: anim && m ? `opacity 320ms ease-out ${300 + i * 60}ms, transform 320ms cubic-bezier(.2,.8,.2,1) ${300 + i * 60}ms` : 'none' });
+    const all12 = [...REAL, ...FUTURE];
+    const chips = (list, key, mob) => FKEYS.filter(([k]) => k === 'all' || list.some(x => match(k, x.ks))).map(([k, label, dc, dbd]) => {
+      const on = this.state[key] === k;
+      return { label, dc: on && k === 'all' ? '#F2EFE6' : dc, dbd: on && k !== 'all' ? '#F2EFE6' : dbd, bg: on ? '#141414' : 'transparent', fg: on ? '#F2EFE6' : '#141414', pressed: on ? 'true' : 'false', pick: () => this.setState({ [key]: k }) };
+    });
+    const filt = (list, key, show) => list.filter(x => !show || match(this.state[key], x.ks));
+    const show3 = fmode === 'Always', show12 = fmode !== 'Never';
+    const r12 = filt(all12, 'f12', show12), mr12 = filt(all12, 'm12', show12);
+    const tocT = ['Why a paper sheet', 'Setting up the scene', 'Folding the geometry', 'Performance on phones', 'What I’d change'], tocI = ['s-why', 's-scene', 's-fold', 's-perf', 's-next'];
+    return {
+      motionOn: m ? 'true' : 'false', motionLabel: m ? 'Motion: On' : 'Motion: Off', motionShort: m ? 'MOTION ON' : 'MOTION OFF',
+      toggleMotion: () => this.setState(s => ({ motion: !s.motion, p: true })), replay: this.replay,
+      hA: !hB, hB, headTxt: hB ? 'Working notes' : 'Notes from the build', words,
+      intro: hB ? 'How I solve real problems on client and personal builds, written up while they’re fresh.' : 'Practical write-ups from front-end, WordPress and Shopify work: what I tried, what broke, and what I’d do again.',
+      ulT: m ? 'background-size 240ms ease-out' : 'none',
+      show3, show12, ch3: chips(REAL, 'f3'), mch3: chips(REAL, 'm3'), ch12: chips(all12, 'f12'), mch12: chips(all12, 'm12'),
+      rows3: filt(REAL, 'f3', show3).map((x, i) => row(x, i, true)), mrows3: filt(REAL, 'm3', show3).map((x, i) => row(x, i, true)),
+      rows12: r12.map((x, i) => row(x, i, false)), mrows12: mr12.map((x, i) => row(x, i, false)), n12: r12.length, mn12: mr12.length,
+      latest: REAL.map((x, i) => row(x, i, false)),
+      toc, noToc: !toc,
+      tocItems: tocT.map((t, i) => ({ t, href: '#' + tocI[i], mhref: '#' + tocI[i] + '-m', cur: i === 0 ? 'true' : 'false', fw: i === 0 ? 500 : 400, sw: i === 0 ? '#B8FF60' : 'transparent', swb: i === 0 ? '#141414' : '#D6D1C4' })),
+      code: CODE, copy: this.copy, copyLabel: this.state.copied ? 'Copied ✓' : 'Copy', copyStatus: this.state.copied ? 'Code copied to clipboard' : '',
+      scale: [
+        { r: 'Index title (h1)', f: 'Instrument Serif 400, −2%', d: '120 / 0.92', m: '56 / 0.95' },
+        { r: 'Post title (h1)', f: 'Instrument Serif 400, −2%, one italic phrase', d: '96 / 0.95', m: '44 / 0.98' },
+        { r: 'Standfirst', f: 'Instrument Serif 400', d: '28 / 1.3', m: '21 / 1.3' },
+        { r: 'h2', f: 'Instrument Serif 400', d: '40 / 1.1', m: '30 / 1.1' },
+        { r: 'h3', f: 'Inter 600', d: '20 / 1.35', m: '18 / 1.35' },
+        { r: 'Body', f: 'Inter 400, ink', d: '18 / 1.7', m: '16 / 1.65' },
+        { r: 'Pull quote', f: 'Instrument Serif 400', d: '44 / 1.1', m: '28 / 1.15' },
+        { r: 'Code / inline', f: 'JetBrains Mono · inline 0.85em on #E9E6DC', d: '14 / 1.6', m: '13 / 1.6' },
+        { r: 'Meta · caption', f: 'JetBrains Mono, #6E6B64 on paper / raised only', d: '12', m: '11' },
+        { r: 'Index row title', f: 'Instrument Serif 400 · summary Inter 16', d: '40 (36 at 12)', m: '26 (24 at 12)' }
+      ],
+      changes: [
+        { w: 'Section labels → real headings.', y: 'The case study’s mono “01 · OVERVIEW” labels become serif h2s plus Inter h3s. Posts need structure readers can scan and screen readers can jump through, and numbered labels break the no-publication-labels rule.' },
+        { w: 'Dropped publication labels.', y: '“FOLIO/SMH · FEATURE A · pp. 12–19” and “ISSUE 01” are gone on Notes. Only chips, date and reading time remain. I’d remove them site-wide for consistency.' },
+        { w: 'Left gutter → “On this page”.', y: 'The case study’s empty 120px gutter grows to a 240px sticky contents column. Build notes are long and readers jump to the part they need. It’s collapsed on mobile.' },
+        { w: 'Right meta aside removed.', y: 'Stack / role / timeline don’t apply to a note. The meta line moves into the header, and the freed right column takes the pull-quote overhang and wide figures.' },
+        { w: 'No drop cap, no hero screenshot.', y: 'The standfirst opens the post. A drop cap on a short practical note reads as decoration, and images belong in the text with captions.' },
+        { w: 'Measure 700 → 680px.', y: 'This keeps the body at about 70 characters at 18px. Size and leading (18/1.7, 16/1.65 on mobile) are unchanged.' },
+        { w: 'New blocks from existing tokens.', y: 'Code block, inline code, callout and table use paper-shade #E9E6DC, the hard shadow, ink rules and the lime chip. No new colours. Code is ink only, because syntax colours would add a palette.' },
+        { w: 'Prev / next labelled by topic.', y: 'Same component, with the topic in place of the project type. Titles drop to 40px because note titles run longer than client names.' },
+        { w: '“Work with me” link added.', y: 'A small text link to Contact under prev/next, for readers who arrive from search and never see the home page.' },
+        { w: 'Index uses list rows, not covers.', y: 'Notes have no screenshots, so the Index row pattern carries the page. Hover draws the title underline instead of lifting a cover.' }
+      ].map((c, i) => ({ ...c, n: String(i + 1).padStart(2, '0') }))
+    };
+  }
+}
+</script>
+</body>
+</html>

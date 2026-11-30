@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#D9D7D1;font-family:Inter,system-ui,sans-serif;color:#141414}a{color:#141414}a:hover{color:#141414;text-decoration-thickness:2px}*{box-sizing:border-box}@media (prefers-reduced-motion:reduce){*{transition:none!important}}</style>
+</helmet>
+<section style="padding:96px;display:flex;flex-direction:column;gap:72px;width:max-content">
+  <div style="display:flex;flex-direction:column;gap:12px;max-width:1100px">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;color:#4A4843">TURN 1 · CERTIFICATES SECTION · 3 DIRECTIONS · 1440 + 375 · AFTER INDEX, BEFORE CONTACT</div>
+    <div style="font-family:'Instrument Serif',serif;font-size:56px;line-height:1.05">Certificates &amp; <span style="font-style:italic">learning</span>, three ways</div>
+    <div style="font-size:16px;line-height:1.55;color:#3A3833;max-width:820px;text-wrap:pretty">Uses only FOLIO tokens: paper #F2EFE6, sheet #FBFAF5, ink, Instrument Serif, JetBrains Mono, and the WORDPRESS cyan chip. The Python group uses the existing outlined chip. Click any certificate image to open the live dialog, which traps focus and closes with Esc. Placeholders stand in for the certificate exports, and every year stays as [VERIFY: year].</div>
+  </div>
+
+  <div id="1a" style="display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;background:#141414;color:#FBFAF5;padding:5px 10px">1a</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#4A4843">DIRECTION 1 · GRID OF PAPER CARDS · motion: cards fade in and rise 12px, 60ms apart, 320ms ease-out, once</span>
+    </div>
+    <div style="display:flex;gap:48px;align-items:flex-start">
+      <div data-screen-label="1a Grid desktop" style="flex:none;width:1440px;background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18);padding:96px 64px;display:flex;flex-direction:column;gap:56px">
+        <header style="display:flex;flex-direction:column;gap:16px;border-bottom:1px solid #141414;padding-bottom:20px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;color:#6E6B64">CERTIFICATES</span>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:48px">
+            <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:72px;line-height:1">Certificates &amp; <span style="font-style:italic">learning</span></h2>
+            <p style="margin:0;max-width:400px;font-size:16px;line-height:1.55;color:#3A3833;text-wrap:pretty">Course certificates from Coursera, Google and Cisco. Each one links to the issuer’s own record.</p>
+          </div>
+        </header>
+        <div style="display:flex;flex-direction:column;gap:24px">
+          <div style="display:flex;align-items:baseline;gap:16px"><h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:40px;line-height:1">Web</h3><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;color:#6E6B64">COURSERA PROJECT NETWORK</span></div>
+          <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px">
+            <sc-for list="{{ web }}" as="c" hint-placeholder-count="4">
+              <article style="background:#FBFAF5;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(20,20,20,.08),0 12px 28px rgba(20,20,20,.08);transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 2px 4px rgba(20,20,20,.1),0 20px 40px rgba(20,20,20,.14)">
+                <button onClick="{{ c.open }}" aria-label="View larger: {{ c.alt }}" style="display:block;width:100%;aspect-ratio:1.3;background:#E9E6DC;border:0;padding:14px;cursor:zoom-in" style-focus="outline:2px solid #141414;outline-offset:3px">
+                  <div style="width:100%;height:100%;background:#FBFAF5;box-shadow:0 1px 3px rgba(20,20,20,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px">
+                    <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:#6E6B64">CERTIFICATE IMAGE</span>
+                    <span style="width:46%;height:1px;background:#D6D1C4"></span><span style="width:30%;height:1px;background:#D6D1C4"></span>
+                  </div>
+                </button>
+                <div style="display:flex;flex-direction:column;gap:10px;padding:18px 20px 16px;border-top:1px solid #D6D1C4;flex:1">
+                  <h4 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:25px;line-height:1.1;text-wrap:pretty">{{ c.t }}</h4>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.5;color:#6E6B64">{{ c.iss }} · {{ c.yr }}</div>
+                  <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid #D6D1C4">
+                    <span style="font-family:'JetBrains Mono',monospace;font-size:11px;background:#7FE7FF;padding:2px 6px">WORDPRESS</span>
+                    <a href="{{ c.url }}" target="_blank" rel="noopener" aria-label="Verify {{ c.t }} (opens in new tab)" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;text-underline-offset:3px;padding:6px 0" style-focus="outline:2px solid #141414;outline-offset:3px">Verify ↗</a>
+                  </div>
+                </div>
+              </article>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;padding-top:8px">
+          <h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;line-height:1;color:#3A3833">Also learning — <span style="font-style:italic">Python</span> &amp; automation</h3>
+          <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start">
+            <article style="background:#FBFAF5;border:1px solid #D6D1C4;display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;padding:20px;transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-2px);box-shadow:0 12px 28px rgba(20,20,20,.08)">
+              <button onClick="{{ google.open }}" aria-label="View larger: {{ google.alt }}" style="display:block;width:100%;aspect-ratio:1.3;background:#E9E6DC;border:0;padding:10px;cursor:zoom-in" style-focus="outline:2px solid #141414;outline-offset:3px">
+                <div style="width:100%;height:100%;background:#FBFAF5;box-shadow:0 1px 3px rgba(20,20,20,.14);display:flex;align-items:center;justify-content:center"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:#6E6B64">CERTIFICATE IMAGE</span></div>
+              </button>
+              <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;border:1px solid #141414;padding:1px 6px">PYTHON</span><a href="{{ google.url }}" target="_blank" rel="noopener" aria-label="Verify {{ google.t }} (opens in new tab)" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;text-underline-offset:3px;padding:6px 0" style-focus="outline:2px solid #141414;outline-offset:3px">Verify ↗</a></div>
+                <h4 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:22px;line-height:1.15">{{ google.t }}</h4>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.5;color:#4A4843">{{ google.kind }} · {{ google.iss }} · {{ google.yr }}</div>
+                <ol style="list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px">
+                  <sc-for list="{{ courses }}" as="co" hint-placeholder-count="6">
+                    <li style="display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:7px 0;border-top:1px solid #D6D1C4"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6E6B64">{{ co.n }}</span><span style="font-size:13px;line-height:1.4;color:#3A3833">{{ co.t }}</span><a href="{{ co.url }}" target="_blank" rel="noopener" aria-label="Verify {{ co.t }} (opens in new tab)" style="font-family:'JetBrains Mono',monospace;font-size:11px;text-underline-offset:3px;white-space:nowrap" style-focus="outline:2px solid #141414;outline-offset:2px">Verify ↗</a></li>
+                  </sc-for>
+                </ol>
+              </div>
+            </article>
+            <article style="background:#FBFAF5;border:1px solid #D6D1C4;display:flex;flex-direction:column;gap:14px;padding:20px;transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-2px);box-shadow:0 12px 28px rgba(20,20,20,.08)">
+              <button onClick="{{ pcap.open }}" aria-label="View larger: {{ pcap.alt }}" style="display:block;width:100%;aspect-ratio:1.3;background:#E9E6DC;border:0;padding:10px;cursor:zoom-in" style-focus="outline:2px solid #141414;outline-offset:3px">
+                <div style="width:100%;height:100%;background:#FBFAF5;box-shadow:0 1px 3px rgba(20,20,20,.14);display:flex;align-items:center;justify-content:center"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:#6E6B64">CERTIFICATE IMAGE</span></div>
+              </button>
+              <h4 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:22px;line-height:1.15">{{ pcap.t }}</h4>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.5;color:#4A4843">{{ pcap.iss }} · {{ pcap.yr }}</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid #D6D1C4"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;border:1px solid #141414;padding:1px 6px">PYTHON</span><a href="{{ pcap.url }}" target="_blank" rel="noopener" aria-label="Verify {{ pcap.t }} (opens in new tab)" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;text-underline-offset:3px;padding:6px 0" style-focus="outline:2px solid #141414;outline-offset:3px">Verify ↗</a></div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div data-screen-label="1a Grid mobile" style="flex:none;width:375px;background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18);padding:56px 20px;display:flex;flex-direction:column;gap:36px">
+        <header style="display:flex;flex-direction:column;gap:12px;border-bottom:1px solid #141414;padding-bottom:16px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">CERTIFICATES</span>
+          <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:44px;line-height:1">Certificates &amp; <span style="font-style:italic">learning</span></h2>
+          <p style="margin:0;font-size:15px;line-height:1.5;color:#3A3833">Course certificates from Coursera, Google and Cisco. Each one links to the issuer’s own record.</p>
+        </header>
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;align-items:baseline;gap:12px"><h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:32px;line-height:1">Web</h3><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;color:#6E6B64">COURSERA PROJECT NETWORK</span></div>
+          <sc-for list="{{ web }}" as="c" hint-placeholder-count="4">
+            <article style="background:#FBFAF5;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(20,20,20,.08),0 12px 28px rgba(20,20,20,.08)">
+              <button onClick="{{ c.open }}" aria-label="View larger: {{ c.alt }}" style="display:block;width:100%;aspect-ratio:1.3;background:#E9E6DC;border:0;padding:12px;cursor:zoom-in" style-focus="outline:2px solid #141414;outline-offset:3px">
+                <div style="width:100%;height:100%;background:#FBFAF5;box-shadow:0 1px 3px rgba(20,20,20,.14);display:flex;align-items:center;justify-content:center"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:#6E6B64">CERTIFICATE IMAGE</span></div>
+              </button>
+              <div style="display:flex;flex-direction:column;gap:8px;padding:16px;border-top:1px solid #D6D1C4">
+                <h4 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:24px;line-height:1.1">{{ c.t }}</h4>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.5;color:#6E6B64">{{ c.iss }} · {{ c.yr }}</div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid #D6D1C4"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;background:#7FE7FF;padding:2px 6px">WORDPRESS</span><a href="{{ c.url }}" target="_blank" rel="noopener" aria-label="Verify {{ c.t }} (opens in new tab)" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;text-underline-offset:3px;padding:12px 0" style-focus="outline:2px solid #141414;outline-offset:3px">Verify ↗</a></div>
+              </div>
+            </article>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:26px;line-height:1.05;color:#3A3833">Also learning — <span style="font-style:italic">Python</span> &amp; automation</h3>
+          <article style="background:#FBFAF5;border:1px solid #D6D1C4;display:flex;flex-direction:column;gap:10px;padding:16px">
+            <button onClick="{{ google.open }}" aria-label="View larger: {{ google.alt }}" style="display:block;width:100%;aspect-ratio:1.3;background:#E9E6DC;border:0;padding:10px;cursor:zoom-in" style-focus="outline:2px solid #141414;outline-offset:3px"><div style="width:100%;height:100%;background:#FBFAF5;box-shadow:0 1px 3px rgba(20,20,20,.14);display:flex;align-items:center;justify-content:center"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:#6E6B64">CERTIFICATE IMAGE</span></div></button>
+            <h4 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:21px;line-height:1.15">{{ google.t }}</h4>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.5;color:#4A4843">{{ google.kind }} · {{ google.iss }} · {{ google.yr }}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;border:1px solid #141414;padding:1px 6px">PYTHON</span><a href="{{ google.url }}" target="_blank" rel="noopener" aria-label="Verify {{ google.t }} (opens in new tab)" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;text-underline-offset:3px;padding:12px 0" style-focus="outline:2px solid #141414;outline-offset:3px">Verify ↗</a></div>
+            <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
+              <sc-for list="{{ courses }}" as="co" hint-placeholder-count="6">
+                <li style="display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:baseline;border-top:1px solid #D6D1C4"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6E6B64">{{ co.n }}</span><span style="font-size:14px;line-height:1.4;color:#3A3833;padding:10px 0">{{ co.t }}</span><a href="{{ co.url }}" target="_blank" rel="noopener" aria-label="Verify {{ co.t }} (opens in new tab)" style="font-family:'JetBrains Mono',monospace;font-size:11px;text-underline-offset:3px;white-space:nowrap;padding:10px 0" style-focus="outline:2px solid #141414;outline-offset:2px">Verify ↗</a></li>
+              </sc-for>
+            </ol>
+          </article>
+          <article style="background:#FBFAF5;border:1px solid #D6D1C4;display:flex;flex-direction:column;gap:10px;padding:16px">
+            <button onClick="{{ pcap.open }}" aria-label="View larger: {{ pcap.alt }}" style="display:block;width:100%;aspect-ratio:1.3;background:#E9E6DC;border:0;padding:10px;cursor:zoom-in" style-focus="outline:2px solid #141414;outline-offset:3px"><div style="width:100%;height:100%;background:#FBFAF5;box-shadow:0 1px 3px rgba(20,20,20,.14);display:flex;align-items:center;justify-content:center"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:#6E6B64">CERTIFICATE IMAGE</span></div></button>
+            <h4 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:21px;line-height:1.15">{{ pcap.t }}</h4>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.5;color:#4A4843">{{ pcap.iss }} · {{ pcap.yr }}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;border:1px solid #141414;padding:1px 6px">PYTHON</span><a href="{{ pcap.url }}" target="_blank" rel="noopener" aria-label="Verify {{ pcap.t }} (opens in new tab)" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;text-underline-offset:3px;padding:12px 0" style-focus="outline:2px solid #141414;outline-offset:3px">Verify ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#4A4843">TABLET 768: Web becomes 2 × 2; Google and PCAP stack full width, with the course list in one column.</div>
+  </div>
+
+  <div id="1b" style="display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;background:#141414;color:#FBFAF5;padding:5px 10px">1b</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#4A4843">DIRECTION 2 · EDITORIAL LIST WITH THUMBNAILS · motion: each rule draws left to right, then its row fades in, 80ms apart</span>
+    </div>
+    <div style="display:flex;gap:48px;align-items:flex-start">
+      <div data-screen-label="1b List desktop" style="flex:none;width:1440px;background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18);padding:96px 64px;display:flex;flex-direction:column;gap:56px">
+        <header style="display:flex;flex-direction:column;gap:16px;border-bottom:1px solid #141414;padding-bottom:20px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;color:#6E6B64">CERTIFICATES</span>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:48px">
+            <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:72px;line-height:1">Certificates &amp; <span style="font-style:italic">learning</span></h2>
+            <p style="margin:0;max-width:400px;font-size:16px;line-height:1.55;color:#3A3833;text-wrap:pretty">Course certificates from Coursera, Google and Cisco. Each one links to the issuer’s own record.</p>
+          </div>
+        </header>
+        <div style="display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px">
+          <div style="display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:40px;line-height:1">Web</h3><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64;line-height:1.5">COURSERA PROJECT NETWORK</span></div>
+          <div style="display:flex;flex-direction:column;border-bottom:1px solid #141414">
+            <sc-for list="{{ web }}" as="c" hint-placeholder-count="4">
+              <article style="display:grid;grid-template-columns:52px 220px minmax(0,1fr) 130px 110px;gap:28px;align-items:center;padding:20px 0;border-top:1px solid #141414">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64">{{ c.n }}</span>
+                <button onClick="{{ c.open }}" aria-label="View larger: {{ c.alt }}" style="display:block;width:100%;aspect-ratio:1.3;background:#E9E6DC;border:0;padding:8px;cursor:zoom-in;box-shadow:0 6px 14px rgba(20,20,20,.08);transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 14px 28px rgba(20,20,20,.14)" style-focus="outline:2px solid #141414;outline-offset:3px"><div style="width:100%;height:100%;background:#FBFAF5;display:flex;align-items:center;justify-content:center"><span style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.08em;color:#6E6B64">CERTIFICATE</span></div></button>
+                <div style="display:flex;flex-direction:column;gap:8px;min-width:0"><h4 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:32px;line-height:1.05;text-wrap:pretty">{{ c.t }}</h4><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64">{{ c.iss }} · {{ c.yr }}</div></div>
+                <span style="justify-self:start;font-family:'JetBrains Mono',monospace;font-size:11px;background:#7FE7FF;padding:2px 6px">WORDPRESS</span>
+                <a href="{{ c.url }}" target="_blank" rel="noopener" aria-label="Verify {{ c.t }} (opens in new tab)" style="justify-self:end;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;text-underline-offset:3px;padding:8px 0" style-focus="outline:2px solid #141414;outline-offset:3px">Verify ↗</a>
+              </article>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px">
+          <h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:26px;line-height:1.1;color:#3A3833">Also learning — <span style="font-style:italic">Python</span> &amp; automation</h3>
+          <div style="display:flex;flex-direction:column;border-bottom:1px solid #D6D1C4">
+            <article style="display:grid;grid-template-columns:52px 160px minmax(0,1fr) 110px;gap:28px;align-items:start;padding:20px 0;border-top:1px solid #D6D1C4">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64">05</span>
+              <button onClick="{{ google.open }}" aria-label="View larger: {{ google.alt }}" style="display:block;width:100%;aspect-ratio:1.3;background:#E9E6DC;border:0;padding:6px;cursor:zoom-in;transition:transform .2s ease" style-hover="transform:translateY(-2px)" style-focus="outline:2px solid #141414;outline-offset:3px"><div style="width:100%;height:100%;background:#FBFAF5;display:flex;align-items:center;justify-content:center"><span style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.08em;color:#6E6B64">CERTIFICATE</span></div></button>
+              <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+                <div style="display:flex;align-items:center;gap:12px"><h4 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:24px;line-height:1.1">{{ google.t }}</h4><span style="font-family:'JetBrains Mono',monospace;font-size:11px;border:1px solid #141414;padding:1px 6px">PYTHON</span></div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4A4843">{{ google.kind }} · {{ google.iss }} · {{ google.yr }}</div>
+                <ol style="list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px">
+                  <sc-for list="{{ courses }}" as="co" hint-placeholder-count="6">
+                    <li style="display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:7px 0;border-top:1px solid #D6D1C4"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6E6B64">{{ co.n }}</span><span style="font-size:13px;line-height:1.4;color:#3A3833">{{ co.t }}</span><a href="{{ co.url }}" target="_blank" rel="noopener" aria-label="Verify {{ co.t }} (opens in new tab)" style="font-family:'JetBrains Mono',monospace;font-size:11px;text-underline-offset:3px;white-space:nowrap" style-focus="outline:2px solid #141414;outline-offset:2px">Verify ↗</a></li>
+                  </sc-for>
+                </ol>
+              </div>
+              <a href="{{ google.url }}" target="_blank" rel="noopener" aria-label="Verify {{ google.t }} (opens in new tab)" style="justify-self:end;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;text-underline-offset:3px;padding:6px 0" style-focus="outline:2px solid #141414;outline-offset:3px">Verify ↗</a>
+            </article>
+            <article style="display:grid;grid-template-columns:52px 160px minmax(0,1fr) 110px;gap:28px;align-items:center;padding:20px 0;border-top:1px solid #D6D1C4">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64">06</span>
+              <button onClick="{{ pcap.open }}" aria-label="View larger: {{ pcap.alt }}" style="display:block;width:100%;aspect-ratio:1.3;background:#E9E6DC;border:0;padding:6px;cursor:zoom-in;transition:transform .2s ease" style-hover="transform:translateY(-2px)" style-focus="outline:2px solid #141414;outline-offset:3px"><div style="width:100%;height:100%;background:#FBFAF5;display:flex;align-items:center;justify-content:center"><span style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.08em;color:#6E6B64">CERTIFICATE</span></div></button>
+              <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+                <div style="display:flex;align-items:center;gap:12px"><h4 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:24px;line-height:1.1">{{ pcap.t }}</h4><span style="font-family:'JetBrains Mono',monospace;font-size:11px;border:1px solid #141414;padding:1px 6px">PYTHON</span></div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4A4843">{{ pcap.iss }} · {{ pcap.yr }}</div>
+              </div>
+              <a href="{{ pcap.url }}" target="_blank" rel="noopener" aria-label="Verify {{ pcap.t }} (opens in new tab)" style="justify-self:end;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;text-underline-offset:3px;padding:6px 0" style-focus="outline:2px solid #141414;outline-offset:3px">Verify ↗</a>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div data-screen-label="1b List mobile" style="flex:none;width:375px;background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18);padding:56px 20px;display:flex;flex-direction:column;gap:36px">
+        <header style="display:flex;flex-direction:column;gap:12px;border-bottom:1px solid #141414;padding-bottom:16px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">CERTIFICATES</span>
+          <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:44px;line-height:1">Certificates &amp; <span style="font-style:italic">learning</span></h2>
+          <p style="margin:0;font-size:15px;line-height:1.5;color:#3A3833">Course certificates from Coursera, Google and Cisco. Each one links to the issuer’s own record.</p>
+        </header>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:baseline;gap:12px"><h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:32px;line-height:1">Web</h3><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;color:#6E6B64">COURSERA PROJECT NETWORK</span></div>
+          <div style="display:flex;flex-direction:column;border-bottom:1px solid #141414">
+            <sc-for list="{{ web }}" as="c" hint-placeholder-count="4">
+              <article style="display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid #141414">
+                <button onClick="{{ c.open }}" aria-label="View larger: {{ c.alt }}" style="display:block;width:100%;aspect-ratio:1.3;background:#E9E6DC;border:0;padding:5px;cursor:zoom-in" style-focus="outline:2px solid #141414;outline-offset:3px"><div style="width:100%;height:100%;background:#FBFAF5;display:flex;align-items:center;justify-content:center"><span style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.08em;color:#6E6B64">CERT</span></div></button>
+                <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+                  <h4 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:21px;line-height:1.1">{{ c.t }}</h4>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:10px;line-height:1.5;color:#6E6B64">{{ c.iss }} · {{ c.yr }}</div>
+                  <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;background:#7FE7FF;padding:2px 6px">WORDPRESS</span><a href="{{ c.url }}" target="_blank" rel="noopener" aria-label="Verify {{ c.t }} (opens in new tab)" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;text-underline-offset:3px;padding:12px 0" style-focus="outline:2px solid #141414;outline-offset:3px">Verify ↗</a></div>
+                </div>
+              </article>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:24px;line-height:1.1;color:#3A3833">Also learning — <span style="font-style:italic">Python</span> &amp; automation</h3>
+          <article style="display:flex;flex-direction:column;gap:8px;padding:16px 0;border-top:1px solid #D6D1C4">
+            <div style="display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px">
+              <button onClick="{{ google.open }}" aria-label="View larger: {{ google.alt }}" style="display:block;width:100%;aspect-ratio:1.3;background:#E9E6DC;border:0;padding:5px;cursor:zoom-in" style-focus="outline:2px solid #141414;outline-offset:3px"><div style="width:100%;height:100%;background:#FBFAF5;display:flex;align-items:center;justify-content:center"><span style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.08em;color:#6E6B64">CERT</span></div></button>
+              <div style="display:flex;flex-direction:column;gap:6px;min-width:0"><h4 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:19px;line-height:1.15">{{ google.t }}</h4><div style="font-family:'JetBrains Mono',monospace;font-size:10px;line-height:1.5;color:#4A4843">{{ google.kind }} · {{ google.iss }} · {{ google.yr }}</div><a href="{{ google.url }}" target="_blank" rel="noopener" aria-label="Verify {{ google.t }} (opens in new tab)" style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;text-underline-offset:3px;padding:8px 0" style-focus="outline:2px solid #141414;outline-offset:3px">Verify ↗</a></div>
+            </div>
+            <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
+              <sc-for list="{{ courses }}" as="co" hint-placeholder-count="6">
+                <li style="display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:baseline;border-top:1px solid #D6D1C4"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6E6B64">{{ co.n }}</span><span style="font-size:14px;line-height:1.4;color:#3A3833;padding:10px 0">{{ co.t }}</span><a href="{{ co.url }}" target="_blank" rel="noopener" aria-label="Verify {{ co.t }} (opens in new tab)" style="font-family:'JetBrains Mono',monospace;font-size:11px;text-underline-offset:3px;white-space:nowrap;padding:10px 0" style-focus="outline:2px solid #141414;outline-offset:2px">Verify ↗</a></li>
+              </sc-for>
+            </ol>
+          </article>
+          <article style="display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid #D6D1C4;border-bottom:1px solid #D6D1C4">
+            <button onClick="{{ pcap.open }}" aria-label="View larger: {{ pcap.alt }}" style="display:block;width:100%;aspect-ratio:1.3;background:#E9E6DC;border:0;padding:5px;cursor:zoom-in" style-focus="outline:2px solid #141414;outline-offset:3px"><div style="width:100%;height:100%;background:#FBFAF5;display:flex;align-items:center;justify-content:center"><span style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.08em;color:#6E6B64">CERT</span></div></button>
+            <div style="display:flex;flex-direction:column;gap:6px;min-width:0"><h4 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:19px;line-height:1.15">{{ pcap.t }}</h4><div style="font-family:'JetBrains Mono',monospace;font-size:10px;line-height:1.5;color:#4A4843">{{ pcap.iss }} · {{ pcap.yr }}</div><a href="{{ pcap.url }}" target="_blank" rel="noopener" aria-label="Verify {{ pcap.t }} (opens in new tab)" style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;text-underline-offset:3px;padding:8px 0" style-focus="outline:2px solid #141414;outline-offset:3px">Verify ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#4A4843">TABLET 768: the group label moves above the list, rows keep the thumbnail and drop to 2 columns, and the course list goes to 2 columns.</div>
+  </div>
+
+  <div id="1c" style="display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;background:#141414;color:#FBFAF5;padding:5px 10px">1c</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#4A4843">DIRECTION 3 · PAPER SHEETS, SLIGHTLY OVERLAPPING · motion: sheets fade and rise 16px from their resting tilt, 70ms apart · no rotation animation</span>
+    </div>
+    <div style="display:flex;gap:48px;align-items:flex-start">
+      <div data-screen-label="1c Sheets desktop" style="flex:none;width:1440px;background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18);padding:96px 64px;display:flex;flex-direction:column;gap:56px;overflow:hidden">
+        <header style="display:flex;flex-direction:column;gap:16px;border-bottom:1px solid #141414;padding-bottom:20px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;color:#6E6B64">CERTIFICATES</span>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:48px">
+            <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:72px;line-height:1">Certificates &amp; <span style="font-style:italic">learning</span></h2>
+            <p style="margin:0;max-width:400px;font-size:16px;line-height:1.55;color:#3A3833;text-wrap:pretty">Course certificates from Coursera, Google and Cisco. Each one links to the issuer’s own record.</p>
+          </div>
+        </header>
+        <div style="display:flex;flex-direction:column;gap:28px">
+          <div style="display:flex;align-items:baseline;gap:16px"><h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:40px;line-height:1">Web</h3><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;color:#6E6B64">COURSERA PROJECT NETWORK</span></div>
+          <div style="display:flex;padding:12px 24px 24px 0">
+            <sc-for list="{{ web }}" as="c" hint-placeholder-count="4">
+              <article style="flex:1 1 0;min-width:0;margin-right:-18px;position:relative;background:linear-gradient(115deg,#FBFAF5 0%,#F7F5EE 60%,#ECE9DF 100%);box-shadow:10px 14px 24px rgba(20,20,20,.16);padding:20px;display:flex;flex-direction:column;gap:12px;transform:rotate({{ c.rot }}deg) translateY({{ c.dy }}px);transition:transform .25s ease,box-shadow .25s ease" style-hover="transform:rotate(0deg) translateY(-6px);box-shadow:14px 22px 34px rgba(20,20,20,.2);z-index:5">
+                <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64;border-bottom:1px solid #141414;padding-bottom:10px"><span>p. {{ c.n }}</span><span style="background:#7FE7FF;color:#141414;padding:1px 6px">WORDPRESS</span></div>
+                <button onClick="{{ c.open }}" aria-label="View larger: {{ c.alt }}" style="display:block;width:100%;aspect-ratio:1.3;background:#E9E6DC;border:0;padding:10px;cursor:zoom-in" style-focus="outline:2px solid #141414;outline-offset:3px"><div style="width:100%;height:100%;background:#FBFAF5;box-shadow:0 1px 3px rgba(20,20,20,.14);display:flex;align-items:center;justify-content:center"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:#6E6B64">CERTIFICATE IMAGE</span></div></button>
+                <h4 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:24px;line-height:1.1;text-wrap:pretty;min-height:53px">{{ c.t }}</h4>
+                <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-top:1px solid #D6D1C4;padding-top:10px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.5;color:#6E6B64">{{ c.iss }}<br>{{ c.yr }}</span><a href="{{ c.url }}" target="_blank" rel="noopener" aria-label="Verify {{ c.t }} (opens in new tab)" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;text-underline-offset:3px;padding:6px 0;white-space:nowrap" style-focus="outline:2px solid #141414;outline-offset:3px">Verify ↗</a></div>
+              </article>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:24px">
+          <h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;line-height:1;color:#3A3833">Also learning — <span style="font-style:italic">Python</span> &amp; automation</h3>
+          <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0;padding:0 24px 12px 0">
+            <article style="background:#FBFAF5;border:1px solid #D6D1C4;box-shadow:6px 8px 14px rgba(20,20,20,.08);padding:20px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;transform:rotate(-.4deg);position:relative;z-index:1">
+              <button onClick="{{ google.open }}" aria-label="View larger: {{ google.alt }}" style="display:block;width:100%;aspect-ratio:1.3;background:#E9E6DC;border:0;padding:10px;cursor:zoom-in" style-focus="outline:2px solid #141414;outline-offset:3px"><div style="width:100%;height:100%;background:#FBFAF5;display:flex;align-items:center;justify-content:center"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:#6E6B64">CERTIFICATE IMAGE</span></div></button>
+              <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64;border-bottom:1px solid #D6D1C4;padding-bottom:8px"><span>p. 05 · PYTHON</span><a href="{{ google.url }}" target="_blank" rel="noopener" aria-label="Verify {{ google.t }} (opens in new tab)" style="font-size:12px;font-weight:500;color:#141414;text-underline-offset:3px;padding:4px 0" style-focus="outline:2px solid #141414;outline-offset:3px">Verify ↗</a></div>
+                <h4 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:22px;line-height:1.15">{{ google.t }}</h4>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4A4843">{{ google.kind }} · {{ google.iss }} · {{ google.yr }}</div>
+                <ol style="list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px">
+                  <sc-for list="{{ courses }}" as="co" hint-placeholder-count="6">
+                    <li style="display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:7px 0;border-top:1px solid #D6D1C4"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6E6B64">{{ co.n }}</span><span style="font-size:13px;line-height:1.4;color:#3A3833">{{ co.t }}</span><a href="{{ co.url }}" target="_blank" rel="noopener" aria-label="Verify {{ co.t }} (opens in new tab)" style="font-family:'JetBrains Mono',monospace;font-size:11px;text-underline-offset:3px;white-space:nowrap" style-focus="outline:2px solid #141414;outline-offset:2px">Verify ↗</a></li>
+                  </sc-for>
+                </ol>
+              </div>
+            </article>
+            <article style="background:#FBFAF5;border:1px solid #D6D1C4;box-shadow:6px 8px 14px rgba(20,20,20,.08);padding:20px;display:flex;flex-direction:column;gap:10px;transform:rotate(.8deg) translate(-14px,18px);align-self:start">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64;border-bottom:1px solid #D6D1C4;padding-bottom:8px"><span>p. 06 · PYTHON</span><a href="{{ pcap.url }}" target="_blank" rel="noopener" aria-label="Verify {{ pcap.t }} (opens in new tab)" style="font-size:12px;font-weight:500;color:#141414;text-underline-offset:3px;padding:4px 0" style-focus="outline:2px solid #141414;outline-offset:3px">Verify ↗</a></div>
+              <button onClick="{{ pcap.open }}" aria-label="View larger: {{ pcap.alt }}" style="display:block;width:100%;aspect-ratio:1.3;background:#E9E6DC;border:0;padding:10px;cursor:zoom-in" style-focus="outline:2px solid #141414;outline-offset:3px"><div style="width:100%;height:100%;background:#FBFAF5;display:flex;align-items:center;justify-content:center"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:#6E6B64">CERTIFICATE IMAGE</span></div></button>
+              <h4 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:22px;line-height:1.15">{{ pcap.t }}</h4>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.5;color:#4A4843">{{ pcap.iss }} · {{ pcap.yr }}</div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div data-screen-label="1c Sheets mobile" style="flex:none;width:375px;background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18);padding:56px 20px;display:flex;flex-direction:column;gap:36px;overflow:hidden">
+        <header style="display:flex;flex-direction:column;gap:12px;border-bottom:1px solid #141414;padding-bottom:16px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">CERTIFICATES</span>
+          <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:44px;line-height:1">Certificates &amp; <span style="font-style:italic">learning</span></h2>
+          <p style="margin:0;font-size:15px;line-height:1.5;color:#3A3833">Course certificates from Coursera, Google and Cisco. Each one links to the issuer’s own record.</p>
+        </header>
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div style="display:flex;align-items:baseline;gap:12px"><h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:32px;line-height:1">Web</h3><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;color:#6E6B64">COURSERA PROJECT NETWORK</span></div>
+          <sc-for list="{{ web }}" as="c" hint-placeholder-count="4">
+            <article style="background:linear-gradient(115deg,#FBFAF5 0%,#F7F5EE 60%,#ECE9DF 100%);box-shadow:8px 10px 18px rgba(20,20,20,.14);padding:16px;display:flex;flex-direction:column;gap:10px;transform:rotate({{ c.mrot }}deg)">
+              <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10px;color:#6E6B64;border-bottom:1px solid #141414;padding-bottom:8px"><span>p. {{ c.n }}</span><span style="background:#7FE7FF;color:#141414;padding:1px 6px">WORDPRESS</span></div>
+              <button onClick="{{ c.open }}" aria-label="View larger: {{ c.alt }}" style="display:block;width:100%;aspect-ratio:1.3;background:#E9E6DC;border:0;padding:10px;cursor:zoom-in" style-focus="outline:2px solid #141414;outline-offset:3px"><div style="width:100%;height:100%;background:#FBFAF5;display:flex;align-items:center;justify-content:center"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:#6E6B64">CERTIFICATE IMAGE</span></div></button>
+              <h4 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:23px;line-height:1.1">{{ c.t }}</h4>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #D6D1C4;padding-top:6px"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;line-height:1.5;color:#6E6B64">{{ c.iss }} · {{ c.yr }}</span><a href="{{ c.url }}" target="_blank" rel="noopener" aria-label="Verify {{ c.t }} (opens in new tab)" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;text-underline-offset:3px;padding:12px 0;white-space:nowrap" style-focus="outline:2px solid #141414;outline-offset:3px">Verify ↗</a></div>
+            </article>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:26px;line-height:1.05;color:#3A3833">Also learning — <span style="font-style:italic">Python</span> &amp; automation</h3>
+          <article style="background:#FBFAF5;border:1px solid #D6D1C4;padding:16px;display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:10px;color:#6E6B64;border-bottom:1px solid #D6D1C4;padding-bottom:4px"><span>p. 05 · PYTHON</span><a href="{{ google.url }}" target="_blank" rel="noopener" aria-label="Verify {{ google.t }} (opens in new tab)" style="font-size:12px;font-weight:500;color:#141414;text-underline-offset:3px;padding:12px 0" style-focus="outline:2px solid #141414;outline-offset:3px">Verify ↗</a></div>
+            <button onClick="{{ google.open }}" aria-label="View larger: {{ google.alt }}" style="display:block;width:100%;aspect-ratio:1.3;background:#E9E6DC;border:0;padding:10px;cursor:zoom-in" style-focus="outline:2px solid #141414;outline-offset:3px"><div style="width:100%;height:100%;background:#FBFAF5;display:flex;align-items:center;justify-content:center"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:#6E6B64">CERTIFICATE IMAGE</span></div></button>
+            <h4 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:21px;line-height:1.15">{{ google.t }}</h4>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.5;color:#4A4843">{{ google.kind }} · {{ google.iss }} · {{ google.yr }}</div>
+            <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
+              <sc-for list="{{ courses }}" as="co" hint-placeholder-count="6">
+                <li style="display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:baseline;border-top:1px solid #D6D1C4"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6E6B64">{{ co.n }}</span><span style="font-size:14px;line-height:1.4;color:#3A3833;padding:10px 0">{{ co.t }}</span><a href="{{ co.url }}" target="_blank" rel="noopener" aria-label="Verify {{ co.t }} (opens in new tab)" style="font-family:'JetBrains Mono',monospace;font-size:11px;text-underline-offset:3px;white-space:nowrap;padding:10px 0" style-focus="outline:2px solid #141414;outline-offset:2px">Verify ↗</a></li>
+              </sc-for>
+            </ol>
+          </article>
+          <article style="background:#FBFAF5;border:1px solid #D6D1C4;padding:16px;display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:10px;color:#6E6B64;border-bottom:1px solid #D6D1C4;padding-bottom:4px"><span>p. 06 · PYTHON</span><a href="{{ pcap.url }}" target="_blank" rel="noopener" aria-label="Verify {{ pcap.t }} (opens in new tab)" style="font-size:12px;font-weight:500;color:#141414;text-underline-offset:3px;padding:12px 0" style-focus="outline:2px solid #141414;outline-offset:3px">Verify ↗</a></div>
+            <button onClick="{{ pcap.open }}" aria-label="View larger: {{ pcap.alt }}" style="display:block;width:100%;aspect-ratio:1.3;background:#E9E6DC;border:0;padding:10px;cursor:zoom-in" style-focus="outline:2px solid #141414;outline-offset:3px"><div style="width:100%;height:100%;background:#FBFAF5;display:flex;align-items:center;justify-content:center"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:#6E6B64">CERTIFICATE IMAGE</span></div></button>
+            <h4 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:21px;line-height:1.15">{{ pcap.t }}</h4>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.5;color:#4A4843">{{ pcap.iss }} · {{ pcap.yr }}</div>
+          </article>
+        </div>
+      </div>
+    </div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#4A4843">TABLET 768: two columns, no overlap, tilt kept at ±1°. With reduced motion, the sheets render at rest with the same tilt.</div>
+  </div>
+
+  <div id="1d" style="display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;background:#141414;color:#FBFAF5;padding:5px 10px">1d</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#4A4843">OPEN DIALOG STATE · shared by all directions · focus lands on Close; Tab cycles Close → Verify → Close; Esc closes and returns focus to the image</span>
+    </div>
+    <div data-screen-label="1d Dialog open" style="width:1440px;height:900px;position:relative;overflow:hidden;background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18)">
+      <div style="position:absolute;inset:0;padding:96px 64px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-content:start" aria-hidden="true">
+        <div style="grid-column:1 / -1;font-family:'Instrument Serif',serif;font-size:72px;line-height:1;border-bottom:1px solid #141414;padding-bottom:20px;margin-bottom:32px">Certificates &amp; <span style="font-style:italic">learning</span></div>
+        <sc-for list="{{ web }}" as="c" hint-placeholder-count="4"><div style="background:#FBFAF5;height:440px;box-shadow:0 12px 28px rgba(20,20,20,.08)"></div></sc-for>
+      </div>
+      <div style="position:absolute;inset:0;background:rgba(20,20,20,.62)"></div>
+      <div role="dialog" aria-modal="true" aria-labelledby="dlg-static-t" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:880px;background:#FBFAF5;box-shadow:0 30px 60px rgba(0,0,0,.3);display:flex;flex-direction:column">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 12px 12px 24px;border-bottom:1px solid #141414">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;color:#6E6B64">CERTIFICATE · WEB · 01</span>
+          <button style="height:44px;padding:0 16px;font-family:'JetBrains Mono',monospace;font-size:12px;background:transparent;border:1px solid #141414;color:#141414;outline:2px solid #141414;outline-offset:3px;cursor:pointer">Close ✕</button>
+        </div>
+        <div style="background:#E9E6DC;padding:28px">
+          <div style="width:100%;aspect-ratio:1.3;max-height:460px;margin:0 auto;background:#FBFAF5;box-shadow:0 2px 8px rgba(20,20,20,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;color:#6E6B64">CERTIFICATE IMAGE · FULL SIZE</span><span style="font-size:13px;color:#4A4843">alt: “{{ web0.alt }}”</span></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:20px 24px;border-top:1px solid #D6D1C4">
+          <div style="display:flex;flex-direction:column;gap:6px"><h4 id="dlg-static-t" style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:32px;line-height:1.05">{{ web0.t }}</h4><div style="display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64"><span style="background:#7FE7FF;color:#141414;padding:2px 6px;font-size:11px">WORDPRESS</span>{{ web0.iss }} · {{ web0.yr }}</div></div>
+          <a href="#" style="flex:none;text-decoration:none;background:#141414;color:#F2EFE6;font-weight:500;font-size:16px;padding:14px 22px">Verify credential ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="width:1863px;background:#141414;color:#FBFAF5;display:grid;grid-template-columns:360px minmax(0,1fr);gap:48px;padding:40px">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:#A3A3AC">RECOMMENDATION</div>
+      <div style="font-family:'Instrument Serif',serif;font-size:44px;line-height:1"><a href="#1a" style="color:#FBFAF5">1a</a> Grid of paper cards</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;font-size:15px;line-height:1.55;color:#E2DFD4;text-wrap:pretty">
+      <div><span style="color:#FBFAF5">It doesn’t look like the Index above it.</span> <a href="#1b" style="color:#FBFAF5">1b</a> is another ruled table, coming straight after one. Visitors would read it as more of the same list. Cards change the rhythm and show the certificates at a size where they look like real documents.</div>
+      <div><span style="color:#FBFAF5">Recruiters can scan it quickly.</span> Four equal cards with the same frame and the Verify link in the same spot let someone check all four in seconds. The Python group is quieter, with a border instead of a shadow and smaller type, so it reads as secondary while staying AA.</div>
+      <div><span style="color:#FBFAF5">It's the simplest at every size.</span> 4 → 2 → 1 columns with no special cases, and it looks the same with motion off. <a href="#1c" style="color:#FBFAF5">1c</a> has the most charm, but its tilt and overlap hurt alignment and take more upkeep. You could borrow its p. numbers for 1a.</div>
+    </div>
+  </div>
+</section>
+
+<sc-if value="{{ isOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ close }}" style="position:fixed;inset:0;background:rgba(20,20,20,.62);z-index:1000;display:flex;align-items:center;justify-content:center;padding:24px">
+    <div ref="{{ dlgRef }}" onClick="{{ stop }}" onKeyDown="{{ onKey }}" role="dialog" aria-modal="true" aria-labelledby="dlg-live-t" style="width:min(880px,100%);max-height:100%;overflow:auto;background:#FBFAF5;box-shadow:0 30px 60px rgba(0,0,0,.3);display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 12px 12px 24px;border-bottom:1px solid #141414">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;color:#6E6B64">CERTIFICATE · {{ cur.group }}</span>
+        <button ref="{{ closeRef }}" onClick="{{ close }}" style="height:44px;padding:0 16px;font-family:'JetBrains Mono',monospace;font-size:12px;background:transparent;border:1px solid #141414;color:#141414;cursor:pointer" style-focus="outline:2px solid #141414;outline-offset:3px">Close ✕</button>
+      </div>
+      <div style="background:#E9E6DC;padding:24px">
+        <div style="width:100%;aspect-ratio:1.3;max-height:60vh;background:#FBFAF5;box-shadow:0 2px 8px rgba(20,20,20,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;color:#6E6B64">CERTIFICATE IMAGE · FULL SIZE</span><span style="font-size:13px;color:#4A4843">alt: “{{ cur.alt }}”</span></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 24px;padding:20px 24px;border-top:1px solid #D6D1C4">
+        <div style="display:flex;flex-direction:column;gap:6px;min-width:0"><h4 id="dlg-live-t" style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;line-height:1.05">{{ cur.t }}</h4><div style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#6E6B64">{{ cur.iss }} · {{ cur.yr }}</div></div>
+        <a href="{{ cur.url }}" target="_blank" rel="noopener" aria-label="Verify {{ cur.t }} (opens in new tab)" style="flex:none;text-decoration:none;background:#141414;color:#F2EFE6;font-weight:500;font-size:16px;padding:14px 22px" style-focus="outline:2px solid #141414;outline-offset:4px">Verify credential ↗</a>
+      </div>
+    </div>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { open: null };
+  closeRef = React.createRef();
+  dlgRef = React.createRef();
+  focusIn = (n = 0) => { const d = document.querySelector('[role="dialog"][aria-labelledby="dlg-live-t"]'); const b = d && d.querySelector('button'); if (b) b.focus(); else if (n < 20) requestAnimationFrame(() => this.focusIn(n + 1)); };
+  openC = (k, e) => { const t = e && (e.currentTarget || (e.target && e.target.closest && e.target.closest('button'))); this.prev = (t && t.nodeType === 1) ? t : document.activeElement; this.setState({ open: k }, () => requestAnimationFrame(() => this.focusIn())); document.addEventListener('keydown', this.onDoc, true); };
+  closeC = () => { document.removeEventListener('keydown', this.onDoc, true); this.setState({ open: null }, () => { const p = this.prev; if (p && p !== document.body) { p.focus(); requestAnimationFrame(() => { if (document.activeElement !== p) p.focus(); }); } }); };
+  onDoc = e => { if (this.state.open === null) return; const d = document.querySelector('[role="dialog"][aria-labelledby="dlg-live-t"]'); if (e.key === 'Escape') { e.preventDefault(); this.closeC(); return; }
+    if (e.key !== 'Tab' || !d) return; const f = [...d.querySelectorAll('a[href],button')], a = f[0], z = f[f.length - 1];
+    if (!d.contains(document.activeElement)) { e.preventDefault(); a.focus(); }
+    else if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } };
+  componentWillUnmount() { document.removeEventListener('keydown', this.onDoc, true); }
+  onKey = () => {};
+  renderVals() {
+    const Y = '[VERIFY: year]', U = '#verify-url';
+    const alt = (t, i) => `${t} — certificate from ${i}`;
+    const web = ['Build a Full Website using WordPress', 'Build a free website with WordPress', 'Increase SEO Traffic with WordPress', 'Use WordPress to Create a Blog for your Business']
+      .map((t, i) => ({ k: i, n: '0' + (i + 1), t, iss: 'Coursera Project Network', yr: Y, url: U, group: 'WEB · 0' + (i + 1), alt: alt(t, 'Coursera Project Network'),
+        rot: [-1.6, 1.2, -.8, 1.8][i], dy: [0, 14, 4, 18][i], mrot: [-.8, .7, -.5, .9][i] }));
+    const google = { k: 4, t: 'Google IT Automation with Python', kind: 'Professional Certificate', iss: 'Google · Coursera', yr: Y, url: U, group: 'PYTHON & AUTOMATION', alt: alt('Google IT Automation with Python', 'Google · Coursera') };
+    const pcap = { k: 5, t: 'PCAP: Programming Essentials in Python', iss: 'Cisco Networking Academy with OpenEDG Python Institute', yr: Y, url: U, group: 'PYTHON & AUTOMATION', alt: alt('PCAP: Programming Essentials in Python', 'Cisco Networking Academy with OpenEDG Python Institute') };
+    const all = [...web, google, pcap];
+    all.forEach(c => { c.open = e => this.openC(c.k, e); });
+    const courses = ['Crash Course on Python', 'Using Python to Interact with the Operating System', 'Introduction to Git and GitHub', 'Troubleshooting and Debugging Techniques', 'Configuration Management and the Cloud', 'Automating Real-World Tasks with Python']
+      .map((t, i) => ({ n: i + 1, t, url: U }));
+    const o = this.state.open;
+    return { web, web0: web[0], google, pcap, courses, isOpen: o !== null, cur: o !== null ? all[o] : web[0],
+      close: this.closeC, stop: e => e.stopPropagation(), onKey: this.onKey, closeRef: this.closeRef, dlgRef: this.dlgRef };
+  }
+}
+</script>
+</body>
+</html>

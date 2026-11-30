@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
+<style>body{margin:0;background:#D9D7D1;font-family:Inter,system-ui,sans-serif;color:#141414}a{color:#141414}a:hover{color:#141414;text-decoration-thickness:2px}*{box-sizing:border-box}</style>
+</helmet>
+<section style="padding:96px 96px 0;display:flex;flex-direction:column;gap:32px;width:2152px">
+  <div style="display:flex;flex-direction:column;gap:12px;max-width:1200px">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;color:#4A4843">TURN 4 · REDESIGN · FLAT OVERLAPPING STROKES · 3 DIRECTIONS</div>
+    <div style="font-family:'Instrument Serif',serif;font-size:64px;line-height:1.02">SMH, rebuilt from flat ribbons</div>
+    <div style="font-size:17px;line-height:1.55;color:#3A3833;max-width:960px;text-wrap:pretty">Every stroke has one weight and fully rounded ends. Each stroke carries its own gradient, running from its start to its end and blended in OKLCH. Depth comes only from overlap: verticals sit at the back, and bars and V arms lie on top with a hard edge. There are no bevels, outlines or shadows. In the one-colour version, a gap in the paper keeps each fold visible.</div>
+  </div>
+  <div style="display:flex;gap:20px;align-items:flex-start;width:1960px">
+    <sc-for list="{{ dirs4 }}" as="d" hint-placeholder-count="3">
+      <div id="{{ d.id }}" data-screen-label="{{ d.id }} {{ d.name }}" style="width:640px;background:#FBFAF5;border:1px solid #141414;display:flex;flex-direction:column">
+        <div style="padding:24px 28px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid #141414">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;background:#141414;color:#FBFAF5;padding:5px 10px">{{ d.id }}</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:#4A4843">{{ d.dir }}</div>
+          </div>
+          <div style="font-family:'Instrument Serif',serif;font-size:36px;line-height:1">{{ d.name }}</div>
+          <div style="font-size:14px;line-height:1.5;color:#3A3833;text-wrap:pretty;min-height:63px">{{ d.note }}</div>
+        </div>
+        <div style="background:#F2EFE6;border-bottom:1px solid #D6D1C4;display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;gap:16px;padding:36px 28px;min-width:0;overflow:hidden">{{ d.lockM }}{{ d.lockN }}</div>
+          <div style="padding:10px 28px;border-top:1px solid #D6D1C4;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">LOCKUP · ON PAPER #F2EFE6</div>
+        </div>
+        <div style="background:#F2EFE6;border-bottom:1px solid #D6D1C4;display:flex;align-items:center;justify-content:center;height:250px;padding:40px">{{ d.big }}</div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid #D6D1C4">
+          <div style="display:flex;flex-direction:column;gap:14px;padding:20px 28px;border-right:1px solid #D6D1C4">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">64PX</div>{{ d.m64 }}
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;padding:20px 28px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">32PX</div>{{ d.m32 }}
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;padding:20px 28px;border-bottom:1px solid #D6D1C4">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">FAVICON · 1:1</div>
+          <div style="display:flex;align-items:flex-end;gap:16px">
+            <div style="display:flex;flex-direction:column;gap:6px;align-items:center"><div style="width:48px;height:48px;background:#F2EFE6;display:flex;align-items:center;justify-content:center">{{ d.f16 }}</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6E6B64">S · 16</div></div>
+            <div style="display:flex;flex-direction:column;gap:6px;align-items:center"><div style="width:48px;height:48px;background:#F2EFE6;display:flex;align-items:center;justify-content:center">{{ d.f32 }}</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6E6B64">S · 32</div></div>
+            <div style="display:flex;flex-direction:column;gap:6px;align-items:center"><div style="width:48px;height:48px;background:#F2EFE6;display:flex;align-items:center;justify-content:center">{{ d.fFull }}</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6E6B64">SMH · 32</div></div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid #141414">
+          <div style="display:flex;flex-direction:column;gap:16px;padding:20px 28px;border-right:1px solid #D6D1C4;background:#FBFAF5">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">ONE COLOUR · INK</div>{{ d.mono }}
+          </div>
+          <div style="display:flex;flex-direction:column;gap:16px;padding:20px 28px;background:#141414">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#A3A3AC">ON INK #141414</div>{{ d.onInk }}
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;padding:16px 28px;flex-wrap:wrap">
+          <button onClick="{{ d.dlC }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;padding:8px 12px;background:transparent;border:1px solid #141414;color:#141414;cursor:pointer;white-space:nowrap" style-hover="background:#141414;color:#FBFAF5">↓ SVG colour</button>
+          <button onClick="{{ d.dlM }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;padding:8px 12px;background:transparent;border:1px solid #141414;color:#141414;cursor:pointer;white-space:nowrap" style-hover="background:#141414;color:#FBFAF5">↓ SVG one colour</button>
+          <button onClick="{{ d.dlS }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;padding:8px 12px;background:transparent;border:1px solid #141414;color:#141414;cursor:pointer;white-space:nowrap" style-hover="background:#141414;color:#FBFAF5">↓ SVG favicon S</button>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="width:1960px;background:#141414;color:#FBFAF5;display:grid;grid-template-columns:360px minmax(0,1fr);gap:48px;padding:40px">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:#A3A3AC">RECOMMENDATION</div>
+      <div style="font-family:'Instrument Serif',serif;font-size:44px;line-height:1"><a href="#4a" style="color:#FBFAF5">4a</a> Tight overlaps</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;font-size:15px;line-height:1.55;color:#E2DFD4;text-wrap:pretty">
+      <div><span style="color:#FBFAF5">At 32px, 4a stays open.</span> Strokes render at 6.4px, the S counters at 6.4px and the gaps between letters at 4.5px, so each fold and each letter still reads. 4b’s tails eat into its gaps (about 3.5px). In 4c the S’s top bar sits less than 1px from the shared leg, so the two merge.</div>
+      <div><span style="color:#FBFAF5">It sits right next to the wordmark.</span> At 2.4:1, 4a is closest to the serif’s cap rhythm and takes the least room in the header. 4b is 3.8:1 and fights the name for width. 4c is the most ownable idea but reads as one glyph more than as S·M·H.</div>
+      <div><span style="color:#FBFAF5">It keeps its folds in one colour.</span> The paper gaps keep the folds clean in print. For favicons, use the S alone: at 16px a full SMH is only 6px tall. The 40° V and the short legs keep the M from reading as a standalone envelope.</div>
+    </div>
+  </div>
+</section>
+<section style="padding:96px 96px 0;display:flex;flex-direction:column;gap:32px;width:2152px">
+  <div style="display:flex;flex-direction:column;gap:12px;max-width:1200px">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;color:#4A4843">TURN 3 · DEVELOPING <a href="#2a">2A</a> · GRADIENT BLEND FINISH</div>
+    <div style="font-family:'Instrument Serif',serif;font-size:64px;line-height:1.02">3a — Blended SMH</div>
+    <div style="font-size:17px;line-height:1.55;color:#3A3833;max-width:960px;text-wrap:pretty">Same pleated strip and proportions as 2a, finished like a modern app icon. Folds are rounded instead of sharp. The connectors share one continuous gradient running across the whole mark, so S, M and H blend into each other. Each upright shades from light at the top to deep at the base, and a soft shadow lifts it off the connector it sits on. Colours come only from the FOLIO riso palette.</div>
+  </div>
+  <div id="3a" data-screen-label="3a Blended SMH" style="width:1960px;background:#FBFAF5;border:1px solid #141414;display:flex;flex-direction:column">
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) 640px;border-bottom:1px solid #141414;min-height:520px">
+      <div style="background:#F2EFE6;border-right:1px solid #141414;display:grid;grid-template-rows:minmax(0,1fr) auto">
+        <div id="blend-hero" style="display:flex;align-items:center;justify-content:center;padding:64px">{{ g3.hero }}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 24px;border-top:1px solid #D6D1C4;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">
+          <div style="white-space:nowrap">BLENDED MARK · {{ g3.label }} · ON PAPER</div>
+          <button onClick="{{ g3.dl }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;padding:8px 12px;background:transparent;border:1px solid #141414;color:#141414;cursor:pointer;white-space:nowrap" style-hover="background:#141414;color:#FBFAF5">↓ SVG blended</button>
+        </div>
+      </div>
+      <div style="background:#141414;display:grid;grid-template-rows:minmax(0,1fr) auto">
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:48px;padding:48px">
+          {{ g3.heroInk }}
+          <div style="display:flex;align-items:center;gap:20px">{{ g3.revMark }}{{ g3.revName }}</div>
+        </div>
+        <div style="padding:12px 24px;border-top:1px solid #4A4843;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#A3A3AC">REVERSED · ON INK</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))">
+      <div style="background:#F2EFE6;border-right:1px solid #D6D1C4;display:grid;grid-template-rows:minmax(0,1fr) auto">
+        <div style="display:flex;align-items:center;gap:28px;padding:48px 48px;min-width:0;overflow:hidden">{{ g3.lockMark }}{{ g3.lockName }}</div>
+        <div style="padding:12px 24px;border-top:1px solid #D6D1C4;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">PRIMARY LOCKUP</div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:24px;border-right:1px solid #D6D1C4">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">HEADER · 28PX · 1:1</div>
+        <div style="display:flex;align-items:center;gap:10px">{{ g3.h28m }}{{ g3.h28n }}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:24px;border-right:1px solid #D6D1C4">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">SMALL · 16 / 32</div>
+        <div style="display:flex;align-items:center;gap:16px">{{ g3.s16 }}{{ g3.s32 }}</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6E6B64;line-height:1.5">one-colour fallback stays 2a flat</div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:24px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">AVATAR · 96PX</div>
+        <div style="display:flex;gap:16px">
+          <div style="width:96px;height:96px;border-radius:50%;background:#F2EFE6;border:1px solid #D6D1C4;display:flex;align-items:center;justify-content:center">{{ g3.av }}</div>
+          <div style="width:96px;height:96px;border-radius:50%;background:#141414;display:flex;align-items:center;justify-content:center">{{ g3.avI }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section style="padding:96px 96px 0;display:flex;flex-direction:column;gap:32px;width:2152px">
+  <div style="display:flex;flex-direction:column;gap:12px;max-width:1200px">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;color:#4A4843">TURN 2 · DEVELOPING <a href="#1f">1F</a> CONCERTINA → FOLDED SMH</div>
+    <div style="font-family:'Instrument Serif',serif;font-size:64px;line-height:1.02">2a — Folded SMH</div>
+    <div style="font-size:17px;line-height:1.55;color:#3A3833;max-width:960px;text-wrap:pretty">All three letters are now one pleated strip, using the same rule as 1f: uprights face you in amber, connectors turn away in ink. M and H share a stem, which makes it a ligature, not three typed letters. Depth comes from paper-edge thickness, shadows cast between panels and onto the page, and a light catch on each top fold.</div>
+  </div>
+  <div id="2a" data-screen-label="2a Folded SMH" style="width:1960px;background:#FBFAF5;border:1px solid #141414;display:flex;flex-direction:column">
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) 640px;border-bottom:1px solid #141414;min-height:520px">
+      <div style="background:#F2EFE6;border-right:1px solid #141414;display:grid;grid-template-rows:minmax(0,1fr) auto">
+        <div id="fold-hero" style="display:flex;align-items:center;justify-content:center;padding:64px">{{ f2.hero }}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 24px;border-top:1px solid #D6D1C4;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">
+          <div style="white-space:nowrap">DIMENSIONAL MARK · HERO, AVATAR, PRINT · ON PAPER</div>
+          <div style="display:flex;gap:8px">
+            <button onClick="{{ f2.dl3d }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;padding:8px 12px;background:transparent;border:1px solid #141414;color:#141414;cursor:pointer;white-space:nowrap" style-hover="background:#141414;color:#FBFAF5">↓ SVG dimensional</button>
+            <button onClick="{{ f2.dlFlat }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;padding:8px 12px;background:transparent;border:1px solid #141414;color:#141414;cursor:pointer;white-space:nowrap" style-hover="background:#141414;color:#FBFAF5">↓ SVG one colour</button>
+          </div>
+        </div>
+      </div>
+      <div style="background:#141414;display:grid;grid-template-rows:minmax(0,1fr) auto">
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:48px;padding:48px">
+          {{ f2.heroInk }}
+          <div style="display:flex;align-items:center;gap:20px">{{ f2.revMark }}{{ f2.revName }}</div>
+        </div>
+        <div style="padding:12px 24px;border-top:1px solid #4A4843;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#A3A3AC">REVERSED · ON INK</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) 1000px;border-bottom:1px solid #141414">
+      <div style="background:#F2EFE6;border-right:1px solid #141414;display:grid;grid-template-rows:minmax(0,1fr) auto">
+        <div style="display:flex;align-items:center;gap:32px;padding:56px 64px">{{ f2.lockMark }}{{ f2.lockName }}</div>
+        <div style="padding:12px 24px;border-top:1px solid #D6D1C4;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">PRIMARY LOCKUP · DIMENSIONAL MARK + OUTLINED ITALIC NAME</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr))">
+        <div style="display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:32px;border-right:1px solid #D6D1C4;background:#F2EFE6">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">FLAT · COLOUR</div>{{ f2.flatC }}
+        </div>
+        <div style="display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:32px;border-right:1px solid #D6D1C4;background:#F2EFE6">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">FLAT · ONE COLOUR</div>{{ f2.flatP }}
+        </div>
+        <div style="display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:32px;background:#141414">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#A3A3AC">FLAT · PAPER ON INK</div>{{ f2.flatI }}
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));border-bottom:1px solid #141414">
+      <div style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:24px;border-right:1px solid #D6D1C4">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">HEADER · 28PX TALL · 1:1</div>
+        <div style="display:flex;align-items:center;gap:10px">{{ f2.h28m }}{{ f2.h28n }}</div>
+        <div style="display:flex;align-items:center;gap:8px;background:#E2DFD4;padding:8px 12px;border-radius:8px 8px 0 0;align-self:flex-start;width:240px"><div style="flex:none">{{ f2.f16 }}</div><div style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Syed Muhammad Hussain</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:24px;border-right:1px solid #D6D1C4">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">FAVICON · FLAT · 16 / 32</div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;gap:16px">{{ f2.f16 }}{{ f2.f16m }}</div>
+          <div style="display:flex;align-items:center;gap:16px">{{ f2.f32 }}{{ f2.d32 }}</div>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6E6B64;line-height:1.5">16 colour · 16 one colour<br>32 flat · 32 dimensional</div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:24px;border-right:1px solid #D6D1C4">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">AVATAR · 96PX</div>
+        <div style="display:flex;gap:16px">
+          <div style="width:96px;height:96px;border-radius:50%;background:#F2EFE6;border:1px solid #D6D1C4;display:flex;align-items:center;justify-content:center">{{ f2.av }}</div>
+          <div style="width:96px;height:96px;border-radius:50%;background:#141414;display:flex;align-items:center;justify-content:center">{{ f2.avI }}</div>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6E6B64">paper · ink</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;padding:24px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">TRADE-OFFS</div>
+        <div style="font-size:14px;line-height:1.5;text-wrap:pretty">Shading and shadows need room: use the dimensional mark at 28px and up. Favicons and one-colour uses fall back to the flat version, where paper gaps mark the folds. The 2.6:1 shape sits small in a round avatar.</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:40px;padding:40px;background:#E9E6DC;align-items:flex-start">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#4A4843">IN CONTEXT · SITE HEADER · 1440</div>
+        <div style="width:1440px;height:88px;background:#F2EFE6;border-bottom:1px solid #141414;display:flex;align-items:center;justify-content:space-between;padding:0 48px">
+          <div style="display:flex;align-items:center;gap:10px">{{ f2.h28m }}{{ f2.h28n }}</div>
+          <div style="display:flex;align-items:center;gap:32px">
+            <div style="display:flex;gap:28px;font-size:15px"><div>Story</div><div>Work</div><div>Contact</div></div>
+            <div style="display:flex;align-items:center;gap:8px;border:1px solid #141414;border-radius:999px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;white-space:nowrap"><div style="width:8px;height:8px;border-radius:50%;background:#B8FF60;border:1px solid #141414"></div>MOTION: ON</div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#4A4843">390</div>
+        <div style="width:390px;background:#F2EFE6;border-bottom:1px solid #141414;display:flex;flex-direction:column;gap:14px;padding:16px 20px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:30px">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0">{{ f2.c390m }}{{ f2.c390n }}</div>
+            <div style="display:flex;align-items:center;gap:6px;border:1px solid #141414;border-radius:999px;padding:5px 10px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;flex:none;white-space:nowrap"><div style="width:7px;height:7px;border-radius:50%;background:#B8FF60;border:1px solid #141414"></div>MOTION: ON</div>
+          </div>
+          <div style="display:flex;gap:20px;font-size:14px"><div>Story</div><div>Work</div><div>Contact</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section style="padding:96px;display:flex;flex-direction:column;gap:64px;width:2152px">
+  <div style="display:flex;flex-direction:column;gap:12px;max-width:1200px">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;color:#4A4843">TURN 1 · LOGO SYSTEM · 8 VARIANTS · 4 DIRECTIONS · NO PICK YET</div>
+    <div style="font-family:'Instrument Serif',serif;font-size:64px;line-height:1.02">Syed Muhammad Hussain — logo comparison board</div>
+    <div style="font-size:17px;line-height:1.55;color:#3A3833;max-width:900px;text-wrap:pretty">Every logo on this board is outlined vector — type converted to paths, no installed font needed. Each card has the same layout: notes, large marks, reversed, real-size tests, then the FOLIO header at 1440 and 390. The SVG buttons export the one-colour version in currentColor.</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64">{{ status }}</div>
+  </div>
+
+  <div style="background:#FBFAF5;border:1px solid #141414;display:flex;flex-direction:column">
+    <div style="display:grid;grid-template-columns:72px 320px minmax(0,1fr) 64px 80px 112px 96px;align-items:end;gap:24px;padding:16px 32px;border-bottom:1px solid #141414;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:#6E6B64">
+      <div>ID</div><div>VARIANT</div><div>HEADER · 28PX · ONE COLOUR</div><div>16</div><div>32</div><div>64</div><div>REVERSED</div>
+    </div>
+    <sc-for list="{{ variants }}" as="v" hint-placeholder-count="8">
+      <div style="display:grid;grid-template-columns:72px 320px minmax(0,1fr) 64px 80px 112px 96px;align-items:center;gap:24px;padding:16px 32px;border-bottom:1px solid #D6D1C4;min-height:96px">
+        <a href="#{{ v.id }}" style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;background:#141414;color:#FBFAF5;padding:6px 10px;justify-self:start;text-decoration:none">{{ v.id }}</a>
+        <div style="display:flex;flex-direction:column;gap:2px"><div style="font-family:'Instrument Serif',serif;font-size:24px">{{ v.name }}</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64;letter-spacing:.06em">{{ v.dir }}</div></div>
+        <div style="min-width:0">{{ v.e.g28 }}</div>
+        <div>{{ v.e.g16 }}</div>
+        <div>{{ v.e.g32 }}</div>
+        <div>{{ v.e.g64 }}</div>
+        <div style="background:#141414;width:64px;height:64px;display:flex;align-items:center;justify-content:center">{{ v.e.g32i }}</div>
+      </div>
+    </sc-for>
+  </div>
+
+  <sc-for list="{{ variants }}" as="v" hint-placeholder-count="2">
+    <div id="{{ v.id }}" data-screen-label="{{ v.id }} {{ v.name }}" style="width:1960px;background:#FBFAF5;border:1px solid #141414;display:flex;flex-direction:column">
+      <div style="display:grid;grid-template-columns:380px minmax(0,1fr) 300px 300px;border-bottom:1px solid #141414;min-height:380px">
+        <div style="padding:32px;display:flex;flex-direction:column;gap:20px;border-right:1px solid #141414">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:500;background:#141414;color:#FBFAF5;padding:6px 12px">{{ v.id }}</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;color:#4A4843">{{ v.dir }}</div>
+          </div>
+          <div style="font-family:'Instrument Serif',serif;font-size:44px;line-height:1">{{ v.name }}</div>
+          <div style="display:flex;flex-direction:column;gap:6px"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:#6E6B64">IDEA</div><div style="font-size:15px;line-height:1.5;text-wrap:pretty">{{ v.idea }}</div></div>
+          <div style="display:flex;flex-direction:column;gap:6px"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:#6E6B64">WEAKNESS</div><div style="font-size:15px;line-height:1.5;text-wrap:pretty">{{ v.weak }}</div></div>
+          <div style="display:flex;gap:8px;margin-top:auto">
+            <button onClick="{{ v.dlWm }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;padding:8px 12px;background:transparent;border:1px solid #141414;color:#141414;cursor:pointer;white-space:nowrap" style-hover="background:#141414;color:#FBFAF5">↓ SVG wordmark</button>
+            <button onClick="{{ v.dlMark }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;padding:8px 12px;background:transparent;border:1px solid #141414;color:#141414;cursor:pointer;white-space:nowrap" style-hover="background:#141414;color:#FBFAF5">↓ SVG mark</button>
+          </div>
+        </div>
+        <div style="background:#F2EFE6;border-right:1px solid #141414;display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0">
+          <div style="display:flex;flex-direction:column;justify-content:center;gap:40px;padding:40px 48px;min-width:0">
+            <div style="min-width:0">{{ v.e.wmBig }}</div>
+            <div style="min-width:0">{{ v.e.wmMono }}</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:12px 24px;border-top:1px solid #D6D1C4;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64"><div>PRIMARY WORDMARK · {{ v.colourLabel }} / ONE COLOUR</div><div style="white-space:nowrap">INK ON PAPER</div></div>
+        </div>
+        <div style="background:#F2EFE6;border-right:1px solid #141414;display:grid;grid-template-rows:minmax(0,1fr) auto">
+          <div style="display:flex;align-items:center;justify-content:center">{{ v.e.markBig }}</div>
+          <div style="padding:12px 24px;border-top:1px solid #D6D1C4;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">COMPACT MARK · {{ v.colourLabel }}</div>
+        </div>
+        <div style="background:#F2EFE6;display:grid;grid-template-rows:minmax(0,1fr) auto">
+          <div style="display:flex;align-items:center;justify-content:center">{{ v.e.markMono }}</div>
+          <div style="padding:12px 24px;border-top:1px solid #D6D1C4;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">COMPACT MARK · ONE COLOUR</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) 1080px;border-bottom:1px solid #141414">
+        <div style="background:#141414;display:flex;align-items:center;gap:48px;padding:40px 48px;min-width:0">
+          <div style="flex:none">{{ v.e.revMark }}</div>
+          <div style="min-width:0;flex:1">{{ v.e.revWm }}</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));">
+          <div style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:24px;border-right:1px solid #D6D1C4;grid-column:span 2">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">HEADER · 28PX TALL · 1:1</div>
+            <div style="min-width:0">{{ v.e.hdr28 }}</div>
+            <div style="display:flex;align-items:center;gap:8px;background:#E2DFD4;padding:8px 12px;border-radius:8px 8px 0 0;align-self:flex-start;width:240px">{{ v.e.tab16 }}<div style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Syed Muhammad Hussain</div></div>
+          </div>
+          <div style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:24px;border-right:1px solid #D6D1C4">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">FAVICON · 16 / 32 · 1:1</div>
+            <div style="display:grid;grid-template-columns:repeat(2,48px);gap:12px">
+              <div style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:#F2EFE6">{{ v.e.f16 }}</div>
+              <div style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:#141414">{{ v.e.f16i }}</div>
+              <div style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:#F2EFE6">{{ v.e.f32 }}</div>
+              <div style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:#F2EFE6">{{ v.e.f32c }}</div>
+            </div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6E6B64;line-height:1.5">16 paper · 16 ink<br>32 one colour · 32 colour</div>
+          </div>
+          <div style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:24px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#6E6B64">AVATAR · 96PX</div>
+            <div style="display:flex;gap:16px;flex-wrap:wrap">{{ v.e.avC }}{{ v.e.avM }}</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6E6B64">riso fill · ink ground</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:40px;padding:40px;background:#E9E6DC;align-items:flex-start">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#4A4843">IN CONTEXT · SITE HEADER · 1440</div>
+          <div style="width:1440px;height:88px;background:#F2EFE6;border-bottom:1px solid #141414;display:flex;align-items:center;justify-content:space-between;padding:0 48px">
+            <div style="min-width:0">{{ v.e.ctx1440 }}</div>
+            <div style="display:flex;align-items:center;gap:32px">
+              <div style="display:flex;gap:28px;font-size:15px"><div>Story</div><div>Work</div><div>Contact</div></div>
+              <div style="display:flex;align-items:center;gap:8px;border:1px solid #141414;border-radius:999px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;white-space:nowrap"><div style="width:8px;height:8px;border-radius:50%;background:#B8FF60;border:1px solid #141414"></div>MOTION: ON</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#4A4843">390</div>
+          <div style="width:390px;background:#F2EFE6;border-bottom:1px solid #141414;display:flex;flex-direction:column;gap:14px;padding:16px 20px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:30px">
+              <div style="min-width:0">{{ v.e.ctx390 }}</div>
+              <div style="display:flex;align-items:center;gap:6px;border:1px solid #141414;border-radius:999px;padding:5px 10px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;flex:none;white-space:nowrap"><div style="width:7px;height:7px;border-radius:50%;background:#B8FF60;border:1px solid #141414"></div>MOTION: ON</div>
+            </div>
+            <div style="display:flex;gap:20px;font-size:14px"><div>Story</div><div>Work</div><div>Contact</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-for>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;blend&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Amber → Lime → Cyan&quot;,&quot;Amber only&quot;,&quot;Lime → Cyan&quot;],&quot;default&quot;:&quot;Amber → Lime → Cyan&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;3a Blended SMH&quot;},&quot;depth&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:1,&quot;step&quot;:0.05,&quot;default&quot;:0.7,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;3a Blended SMH&quot;},&quot;round&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:8,&quot;step&quot;:0.5,&quot;default&quot;:4,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;3a Blended SMH&quot;}}">
+const COL = { paper: '#F2EFE6', ink: '#141414', lime: '#B8FF60', cyan: '#7FE7FF', amber: '#FFB86B' };
+const FS = (f, v) => [`https://cdn.jsdelivr.net/fontsource/fonts/${f}@latest/latin-${v}.ttf`, `https://cdn.jsdelivr.net/fontsource/fonts/${f}@latest/latin-${v}.woff`];
+const GH = p => `https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/${p}`;
+const SRC = {
+  s: [...FS('instrument-serif', '400-normal'), GH('instrumentserif/InstrumentSerif-Regular.ttf')],
+  i: [...FS('instrument-serif', '400-italic'), GH('instrumentserif/InstrumentSerif-Italic.ttf')],
+  m: [...FS('jetbrains-mono', '500-normal'), GH('jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf')]
+};
+const META = [
+  { id: '1a', dir: 'A · EDITORIAL TYPESETTING', name: 'Roman & Italic', riso: 'lime',
+    idea: 'Set like a byline: “Syed Muhammad” in italic steps back, “Hussain” in roman carries the weight. The mark threads the italic S through the roman H — a ligature, not typed initials.',
+    weak: 'Pure type, so it is the most “just a font” option; the italic/roman contrast is subtle at 28px, and the S–H interlace muddies at 16px.' },
+  { id: '1b', dir: 'A · EDITORIAL TYPESETTING', name: 'Index Entry', riso: 'cyan',
+    idea: 'Catalogued like a bibliography: surname in serif, given names in mono caps. The mark is “H,” — the index entry cut to its first letter and comma. Not plain initials.',
+    weak: 'Surname-first order can read as formal or confusing to clients, and anyone who misses the reference may see the comma as a typo.' },
+  { id: '1c', dir: 'B · PRINTER’S MARK', name: 'Seal', riso: 'amber',
+    idea: 'A round colophon stamp holding a serif H, set beside the name like a publisher’s device. Works as sticker, avatar and favicon without changes.',
+    weak: 'A letter in a disc is the most familiar pattern on the board: safe and legible, but the least ownable.' },
+  { id: '1d', dir: 'B · PRINTER’S MARK', name: 'Stacked Imprint', riso: 'cyan',
+    idea: 'An octagonal imprint block: S M small over a rule, H large below. The stack makes it a monogram that can’t be read as the typed “SMH”.',
+    weak: 'The small S M row merges into a bar at 16px (favicon reads as H only), and the tracked-caps wordmark gets small at 390px.' },
+  { id: '1e', dir: 'C · PAPER & FOLD', name: 'Dog-ear', riso: 'lime',
+    idea: 'The hero’s paper sheet reduced to one folded corner. No letters, so it holds up from 16px to a poster and ties straight to the site.',
+    weak: 'Close to the universal “document” icon, so it only belongs to you once the name sits beside it.' },
+  { id: '1f', dir: 'C · PAPER & FOLD', name: 'Concertina M', riso: 'amber',
+    idea: 'An M built from four folded panels, like a sheet pleated into an accordion: paper and initial in one shape.',
+    weak: 'It reads as “M” mostly once you know; at 16px the gaps close into a zigzag. It also points to Muhammad, not the surname.' },
+  { id: '1g', dir: 'D · RISO OVERPRINT', name: 'Two-pass S/H', riso: 'amber',
+    idea: 'S printed in amber, H in ink, overlapping like two riso passes. In one colour the overlap knocks out, so the two letters stay separate.',
+    weak: 'Instrument Serif hairlines fade at 16px, and the knocked-out one-colour version looks busier than the colour one.' },
+  { id: '1h', dir: 'D · RISO OVERPRINT', name: 'Misregistered H', riso: 'cyan',
+    idea: 'An H split across two passes that landed out of register. The misregistration is the mark, and the heavy strokes stay solid at 16px.',
+    weak: 'Geometric, not serif, so it drifts from the editorial type; in one colour it is simply an H with a jog.' }
+];
+
+const r2 = n => Math.round(n * 100) / 100;
+const poly = p => [{ type: 'M', x: p[0][0], y: p[0][1] }, ...p.slice(1).map(q => ({ type: 'L', x: q[0], y: q[1] })), { type: 'Z' }];
+const rect = (x, y, w, h) => poly([[x, y], [x + w, y], [x + w, y + h], [x, y + h]]);
+const circ = (cx, cy, r) => { const k = r * 0.5523; return [
+  { type: 'M', x: cx + r, y: cy },
+  { type: 'C', x1: cx + r, y1: cy + k, x2: cx + k, y2: cy + r, x: cx, y: cy + r },
+  { type: 'C', x1: cx - k, y1: cy + r, x2: cx - r, y2: cy + k, x: cx - r, y: cy },
+  { type: 'C', x1: cx - r, y1: cy - k, x2: cx - k, y2: cy - r, x: cx, y: cy - r },
+  { type: 'C', x1: cx + k, y1: cy - r, x2: cx + r, y2: cy - k, x: cx + r, y: cy }, { type: 'Z' }]; };
+const tf = (c, s, dx, dy) => c.map(o => { const n = { type: o.type }; ['x', 'x1', 'x2'].forEach(k => { if (k in o) n[k] = o[k] * s + dx; }); ['y', 'y1', 'y2'].forEach(k => { if (k in o) n[k] = o[k] * s + dy; }); return n; });
+const bb = c => { const p = new opentype.Path(); p.commands = c; return p.getBoundingBox(); };
+const toD = c => c.map(o => o.type === 'Z' ? 'Z' : o.type === 'C' ? `C${r2(o.x1)} ${r2(o.y1)} ${r2(o.x2)} ${r2(o.y2)} ${r2(o.x)} ${r2(o.y)}` : o.type === 'Q' ? `Q${r2(o.x1)} ${r2(o.y1)} ${r2(o.x)} ${r2(o.y)}` : `${o.type}${r2(o.x)} ${r2(o.y)}`).join('');
+
+function build(F) {
+  const cap = f => { const o = f.tables.os2; if (o && o.sCapHeight) return o.sCapHeight / f.unitsPerEm; return f.charToGlyph('H').getBoundingBox().y2 / f.unitsPerEm; };
+  const txt = (f, str, size, x = 0, y = 0, tr = 0) => {
+    const g = f.stringToGlyphs(str), sc = size / f.unitsPerEm; let cx = x, c = [];
+    g.forEach((gl, i) => { c = c.concat(gl.getPath(cx, y, size).commands); cx += gl.advanceWidth * sc; if (i < g.length - 1) cx += f.getKerningValue(gl, g[i + 1]) * sc + tr * size; });
+    return { c, w: cx - x };
+  };
+  const fitG = (f, str, ch, cx, cy) => { const t = txt(f, str, ch / cap(f)); const b = bb(t.c); return tf(t.c, 1, cx - (b.x1 + b.x2) / 2, cy - (b.y1 + b.y2) / 2); };
+  const fitH = (c, h, cx, cy) => { const b = bb(c), k = h / (b.y2 - b.y1), c2 = tf(c, k, 0, 0), b2 = bb(c2); return tf(c2, 1, cx - (b2.x1 + b2.x2) / 2, cy - (b2.y1 + b2.y2) / 2); };
+  const capS = cap(F.s) * 100;
+  const name = (f, str, tr) => txt(f, str || 'Syed Muhammad Hussain', 100, 0, 0, tr || 0).c;
+  const lock = (mark, mh, gap, text) => {
+    const k = mh / 100, dy = -capS / 2 - mh / 2;
+    return [...mark.map(p => ({ ...p, c: tf(p.c, k, 0, dy), sw: p.sw ? p.sw * k : 0 })), ...text.map(p => ({ ...p, c: tf(p.c, 1, mh + gap, 0) }))];
+  };
+  const M = {}, W = {};
+  { // 1a
+    const H = fitG(F.s, 'H', 60, 58, 50), S = fitG(F.i, 'S', 74, 42, 51);
+    M['1a'] = [{ c: H, role: 'fg', sw: 3 }, { c: S, role: 'bg', sw: 13 }, { c: S, role: 'fg', sw: 3 }];
+    const t1 = txt(F.i, 'Syed Muhammad', 100), t2 = txt(F.s, 'Hussain', 100, t1.w + 24);
+    W['1a'] = [{ c: t1.c, role: 'fg' }, { c: t2.c, role: 'fg' }];
+  }
+  { // 1b
+    const h = txt(F.s, 'H', 100), cm = txt(F.s, ',', 150, h.w + 2);
+    M['1b'] = [{ c: fitH([...h.c, ...cm.c], 70, 50, 52), role: 'fg', sw: 3.5 }];
+    const t1 = txt(F.s, 'Hussain,', 100), t2 = txt(F.m, 'SYED MUHAMMAD', 30, t1.w + 26, 0, 0.12);
+    W['1b'] = [{ c: t1.c, role: 'fg' }, { c: t2.c, role: 'fg' }];
+  }
+  { // 1c
+    M['1c'] = [{ c: circ(50, 50, 47), role: 'riso' }, { c: fitG(F.s, 'H', 50, 50, 50.5), role: 'knock', sw: 3.5 }];
+    W['1c'] = lock(M['1c'], 104, 28, [{ c: name(F.s), role: 'fg' }]);
+  }
+  { // 1d
+    M['1d'] = [{ c: poly([[20, 4], [80, 4], [96, 20], [96, 80], [80, 96], [20, 96], [4, 80], [4, 20]]), role: 'riso' },
+      { c: fitG(F.s, 'S  M', 17, 50, 26), role: 'knock', sw: 1.6 },
+      { c: rect(28, 39, 44, 3.5), role: 'knock' },
+      { c: fitG(F.s, 'H', 36, 50, 66), role: 'knock', sw: 2.6 }];
+    W['1d'] = lock(M['1d'], 108, 30, [{ c: tf(name(F.s, 'SYED MUHAMMAD HUSSAIN', 0.14), 0.8, 0, -capS * 0.1), role: 'fg' }]);
+  }
+  { // 1e
+    M['1e'] = [{ c: poly([[16, 6], [54, 6], [84, 36], [84, 94], [16, 94]]), role: 'riso' },
+      { c: poly([[54, 6], [84, 36], [54, 36]]), role: 'bg', sw: 8 },
+      { c: poly([[54, 6], [84, 36], [54, 36]]), role: 'fg' }];
+    W['1e'] = lock(M['1e'], 104, 26, [{ c: name(F.s), role: 'fg' }]);
+  }
+  { // 1f
+    M['1f'] = [{ c: poly([[8, 10], [27, 20], [27, 90], [8, 90]]), role: 'fg' },
+      { c: poly([[31, 22], [48, 46], [48, 70], [31, 46]]), role: 'riso' },
+      { c: poly([[52, 46], [69, 22], [69, 46], [52, 70]]), role: 'fg' },
+      { c: poly([[73, 20], [92, 10], [92, 90], [73, 90]]), role: 'riso' }];
+    W['1f'] = lock(M['1f'], 100, 26, [{ c: name(F.i), role: 'fg' }]);
+  }
+  { // 1g
+    const S = fitG(F.s, 'S', 78, 39, 50), H = fitG(F.s, 'H', 76, 61, 50);
+    M['1g'] = [{ c: S, role: 'riso', sw: 2.5, only: 'c' }, { c: H, role: 'fg', sw: 2.5, only: 'c' }, { c: [...S, ...H], role: 'fg', rule: 'evenodd', only: 'm' }];
+    const t1 = txt(F.s, 'Syed Muhammad ', 100), t2 = txt(F.s, 'Hussain', 100, t1.w), b = bb(t2.c);
+    W['1g'] = [{ c: rect(b.x1 - 6, -44, b.x2 - b.x1 + 18, 54), role: 'riso', only: 'c' }, { c: rect(b.x1, 14, b.x2 - b.x1, 7), role: 'fg', only: 'm' }, { c: t1.c, role: 'fg' }, { c: t2.c, role: 'fg' }];
+  }
+  { // 1h
+    M['1h'] = [{ c: rect(8, 8, 24, 78), role: 'riso' }, { c: rect(8, 38, 76, 18), role: 'riso' },
+      { c: rect(68, 14, 24, 78), role: 'fg' }, { c: rect(16, 44, 76, 18), role: 'fg' }];
+    W['1h'] = lock(M['1h'], 100, 28, [{ c: name(F.s, 'syed muhammad hussain'), role: 'fg' }]);
+  }
+  const fin = (parts, fixed) => {
+    const out = parts.map(p => ({ ...p, d: toD(p.c) }));
+    let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity, sw = 0;
+    parts.forEach(p => { const b = bb(p.c); x1 = Math.min(x1, b.x1); y1 = Math.min(y1, b.y1); x2 = Math.max(x2, b.x2); y2 = Math.max(y2, b.y2); if (p.role !== 'bg') sw = Math.max(sw, p.sw || 0); });
+    const pad = sw / 2 + 1;
+    const vb = fixed ? [0, 0, 100, 100] : [x1 - pad, y1 - pad, x2 - x1 + 2 * pad, y2 - y1 + 2 * pad].map(r2);
+    return { parts: out, vb: vb.join(' '), a: vb[2] / vb[3], hasColour: parts.some(p => p.role === 'riso' || p.role === 'knock' || p.only) };
+  };
+  const res = {};
+  META.forEach(m => { res[m.id] = { wm: fin(W[m.id]), mark: fin(M[m.id], true) }; });
+  res._name = fin([{ c: name(F.i), role: 'fg' }]);
+  res._nameR = fin([{ c: name(F.s), role: 'fg' }]);
+  return res;
+}
+
+// Turn 2 · folded SMH. Rule: uprights face the viewer (amber), connectors turn away (ink). M and H share a stem.
+const FOLD = (() => {
+  const S = [
+    { p: [[27, 10], [92, 10], [92, 28], [27, 28]], f: 'v' },
+    { p: [[27, 41], [73, 41], [73, 59], [27, 59]], f: 'v' },
+    { p: [[8, 72], [73, 72], [73, 90], [8, 90]], f: 'v' },
+    { p: [[8, 16], [27, 10], [27, 59], [8, 53]], f: 'front', hi: [0, 1] },
+    { p: [[73, 41], [92, 47], [92, 84], [73, 90]], f: 'front', hi: [0, 1] }];
+  const MH = [
+    { p: [[27, 20], [50, 50], [50, 74], [27, 44]], f: 'v' },
+    { p: [[50, 50], [73, 20], [73, 44], [50, 74]], f: 'h' },
+    { p: [[92, 40], [138, 40], [138, 62], [92, 62]], f: 'v' },
+    { p: [[8, 10], [27, 20], [27, 90], [8, 90]], f: 'front', hi: [0, 1] },
+    { p: [[73, 20], [92, 10], [92, 90], [73, 90]], f: 'front', hi: [0, 1] },
+    { p: [[138, 20], [157, 10], [157, 90], [138, 90]], f: 'front', hi: [0, 1] }];
+  return [...S, ...MH.map(o => ({ ...o, p: o.p.map(([x, y]) => [x + 92, y]) }))];
+})();
+const FOLD_VB = '0 0 257 100';
+const FOLD_FLAT = { vb: FOLD_VB, parts: [
+  ...FOLD.filter(o => o.f === 'front').map(o => ({ d: toD(poly(o.p)), role: 'riso' })),
+  ...FOLD.filter(o => o.f !== 'front').flatMap(o => [{ d: toD(poly(o.p)), role: 'bg', sw: 3.2 }, { d: toD(poly(o.p)), role: 'fg' }])] };
+let UID = 0;
+function fold3d(h, onInk) {
+  const E = React.createElement, id = 'fd' + (++UID), st = (o, c) => E('stop', { offset: o, stopColor: c });
+  const pts = p => p.map(q => q.join(',')).join(' ');
+  const panel = (o, i) => {
+    const front = o.f === 'front', fill = front ? `url(#${id}f)` : o.f === 'h' ? `url(#${id}h)` : `url(#${id}v)`;
+    const kids = [
+      E('polygon', { key: 'e', points: pts(o.p), transform: 'translate(.8 1.6)', fill: front ? '#B26C2B' : '#000' }),
+      E('polygon', { key: 'f', points: pts(o.p), fill })];
+    if (front) kids.push(E('line', { key: 'h', x1: o.p[o.hi[0]][0], y1: o.p[o.hi[0]][1] + .5, x2: o.p[o.hi[1]][0], y2: o.p[o.hi[1]][1] + .5, stroke: '#FFF4E2', strokeWidth: 1.1, strokeLinecap: 'round' }),
+      E('line', { key: 'l', x1: o.p[0][0] + .5, y1: o.p[0][1] + 1, x2: o.p[3][0] + .5, y2: o.p[3][1] - 1, stroke: '#FFE7C7', strokeWidth: .7, opacity: .8 }));
+    else kids.push(E('line', { key: 's', x1: o.p[0][0], y1: o.p[0][1] + .4, x2: o.p[1][0], y2: o.p[1][1] + .4, stroke: '#FFFFFF', strokeOpacity: .22, strokeWidth: .7 }));
+    return E('g', { key: i }, kids);
+  };
+  return E('svg', { viewBox: FOLD_VB, 'aria-hidden': true, style: { height: h, width: 'auto', maxWidth: '100%', display: 'block', overflow: 'visible' } },
+    E('defs', null,
+      E('linearGradient', { id: id + 'f', x1: 0, y1: 0, x2: .35, y2: 1 }, st(0, '#FFDAB0'), st(.42, '#FFB86B'), st(1, '#EE9D4C')),
+      E('linearGradient', { id: id + 'v', x1: 0, y1: 0, x2: 0, y2: 1 }, ...(onInk ? [st(0, '#8A877F'), st(.55, '#5A574F'), st(1, '#3A3833')] : [st(0, '#5A574F'), st(.55, '#2A2926'), st(1, '#121212')])),
+      E('linearGradient', { id: id + 'h', x1: 0, y1: 0, x2: 1, y2: 0 }, ...(onInk ? [st(0, '#3A3833'), st(1, '#8A877F')] : [st(0, '#0C0C0C'), st(1, '#4E4B44')])),
+      E('filter', { id: id + 'g', x: '-10%', y: '-20%', width: '125%', height: '160%' }, E('feDropShadow', { dx: 2.5, dy: 4.5, stdDeviation: 3.2, floodColor: onInk ? '#000' : '#141414', floodOpacity: onInk ? .6 : .24 })),
+      E('filter', { id: id + 'c', x: '-20%', y: '-20%', width: '150%', height: '150%' }, E('feDropShadow', { dx: 1, dy: 1.4, stdDeviation: 1, floodColor: '#141414', floodOpacity: .5 }))),
+    E('g', { filter: `url(#${id}g)` },
+      E('g', null, FOLD.filter(o => o.f !== 'front').map(panel)),
+      E('g', { filter: `url(#${id}c)` }, FOLD.filter(o => o.f === 'front').map(panel))));
+}
+
+// Turn 3 · blended finish over the 2a geometry
+const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => '#' + hx(a).map((v, i) => Math.round(v + (hx(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
+const rampAt = (s, t) => { t = Math.max(0, Math.min(1, t)); const k = t * (s.length - 1), i = Math.min(Math.floor(k), s.length - 2); return mix(s[i], s[i + 1], k - i); };
+const RAMPS = {
+  'Amber → Lime → Cyan': ['#FFB86B', '#FFD36B', '#B8FF60', '#7FE7FF'],
+  'Amber only': ['#FFD3A0', '#FFB86B', '#F59A45'],
+  'Lime → Cyan': ['#B8FF60', '#9CF5A8', '#7FE7FF']
+};
+// 3a geometry: flat-topped stems, M diagonals run from the stem tops to a deep V (per reference)
+const FOLD3 = (() => {
+  const S = [
+    { p: [[27, 10], [92, 10], [92, 28], [27, 28]], f: 'v' },
+    { p: [[27, 41], [73, 41], [73, 59], [27, 59]], f: 'v' },
+    { p: [[8, 72], [73, 72], [73, 90], [8, 90]], f: 'v' },
+    { p: [[8, 10], [27, 10], [27, 59], [8, 59]], f: 'front' },
+    { p: [[73, 41], [92, 41], [92, 90], [73, 90]], f: 'front' }];
+  const MH = [
+    { p: [[27, 10], [50, 46], [50, 76], [27, 40]], f: 'v' },
+    { p: [[50, 46], [73, 10], [73, 40], [50, 76]], f: 'h' },
+    { p: [[92, 40], [138, 40], [138, 62], [92, 62]], f: 'v' },
+    { p: [[8, 10], [27, 10], [27, 90], [8, 90]], f: 'front' },
+    { p: [[73, 10], [92, 10], [92, 90], [73, 90]], f: 'front' },
+    { p: [[138, 10], [157, 10], [157, 90], [138, 90]], f: 'front' }];
+  return [...S, ...MH.map(o => ({ ...o, p: o.p.map(([x, y]) => [x + 92, y]) }))];
+})();
+function blend3d(h, o) {
+  const E = React.createElement, id = 'bl' + (++UID), st = (k, c) => E('stop', { key: k + c, offset: k, stopColor: c });
+  const base = RAMPS[o.blend] || RAMPS['Amber → Lime → Cyan'], d = o.depth, W = 257, ink = '#141414';
+  const ramp = o.onInk ? base : base.map((c, i) => mix(c, '#2E4A3A', i === 0 ? .08 : .24));
+  const pts = p => p.map(q => q.join(',')).join(' ');
+  const fronts = FOLD3.filter(f => f.f === 'front'), conns = FOLD3.filter(f => f.f !== 'front');
+  const fg = fronts.map((f, i) => {
+    const xs = f.p.map(q => q[0]), ys = f.p.map(q => q[1]), hue = rampAt(ramp, (Math.min(...xs) + Math.max(...xs)) / 2 / W);
+    return E('linearGradient', { key: i, id: `${id}u${i}`, gradientUnits: 'userSpaceOnUse', x1: 0, y1: Math.min(...ys), x2: 0, y2: Math.max(...ys) },
+      st(0, mix(hue, '#ffffff', .22)), st(.5, hue), st(1, mix(hue, ink, .1 + .22 * d)));
+  });
+  const cs = ramp.map((c, i) => st(i / (ramp.length - 1), mix(c, '#ffffff', .1)));
+  const shape = (f, fill, k) => E('polygon', { key: k, points: pts(f.p), fill, stroke: fill, strokeWidth: o.round, strokeLinejoin: 'round' });
+  const edge = (f, k) => o.onInk ? null : E('polygon', { key: k, points: pts(f.p), transform: 'translate(0 1.2)', fill: mix(rampAt(ramp, f.p[0][0] / W), ink, .45), stroke: mix(rampAt(ramp, f.p[0][0] / W), ink, .45), strokeWidth: o.round, strokeLinejoin: 'round' });
+  return E('svg', { viewBox: '-4 -4 265 108', 'aria-hidden': true, style: { height: h, width: 'auto', maxWidth: '100%', display: 'block', overflow: 'visible' } },
+    E('defs', null, ...fg,
+      E('linearGradient', { id: id + 'c', gradientUnits: 'userSpaceOnUse', x1: 0, y1: 0, x2: W, y2: 0 }, ...cs),
+      E('linearGradient', { id: id + 'k', x1: 0, y1: 0, x2: 0, y2: 1 }, st(0, '#000'), st(1, '#000')),
+      E('linearGradient', { id: id + 'n', gradientUnits: 'userSpaceOnUse', x1: 0, y1: 10, x2: 0, y2: 90 }, E('stop', { offset: 0, stopColor: ink, stopOpacity: 0 }), E('stop', { offset: 1, stopColor: ink, stopOpacity: .14 * d })),
+      E('filter', { id: id + 'g', x: '-10%', y: '-20%', width: '125%', height: '160%' }, E('feDropShadow', { dx: 0, dy: 3, stdDeviation: 3.5, floodColor: o.onInk ? '#000' : ink, floodOpacity: (o.onInk ? .55 : .2) * d })),
+      E('filter', { id: id + 's', x: '-30%', y: '-20%', width: '160%', height: '150%' }, E('feDropShadow', { dx: 0, dy: .6, stdDeviation: 1.6, floodColor: ink, floodOpacity: .35 * d }))),
+    E('g', { filter: `url(#${id}g)` },
+      E('g', null, conns.map((f, i) => edge(f, 'e' + i)), conns.map((f, i) => shape(f, `url(#${id}c)`, 'c' + i)), conns.map((f, i) => shape(f, `url(#${id}n)`, 'n' + i))),
+      E('g', { filter: `url(#${id}s)` }, fronts.map((f, i) => edge(f, 'fe' + i)), fronts.map((f, i) => shape(f, `url(#${id}u${i})`, 'f' + i)))));
+}
+
+// Turn 4 · flat overlapping strokes, OKLCH gradients along each stroke
+const OK = { A: [.8338, .1249, 66.88], Ad: [.64, .15, 50], L: [.9225, .2009, 130.03], Ld: [.60, .17, 138], C: [.8738, .1021, 214.52], Cd: [.62, .11, 222] };
+function okHex([L, C, h]) {
+  const a = C * Math.cos(h * Math.PI / 180), b = C * Math.sin(h * Math.PI / 180);
+  const l = (L + .3963377774 * a + .2158037573 * b) ** 3, m = (L - .1055613458 * a - .0638541728 * b) ** 3, s = (L - .0894841775 * a - 1.2914855480 * b) ** 3;
+  return '#' + [4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.7076147010 * s]
+    .map(x => { x = Math.max(0, Math.min(1, x)); x = x <= .0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - .055; return Math.round(x * 255).toString(16).padStart(2, '0'); }).join('');
+}
+const okMix = (p, q, t) => { const dh = ((q[2] - p[2] + 540) % 360) - 180; return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + dh * t]; };
+const okStops = (p, q, n = 6) => Array.from({ length: n + 1 }, (_, i) => [r2(i / n), okHex(okMix(p, q, i / n))]);
+const T40 = Math.tan(40 * Math.PI / 180), C40 = Math.cos(40 * Math.PI / 180), S40 = Math.sin(40 * Math.PI / 180);
+const st4 = (a, b, c, z) => ({ a, b, c, z: z ? 1 : 0 });
+const S1 = [st4([10, 10], [10, 50], ['A', 'Ad']), st4([54, 50], [54, 90], ['A', 'Ad']),
+  st4([54, 10], [10, 10], ['A', 'Ad'], 1), st4([10, 50], [54, 50], ['A', 'Ad'], 1), st4([54, 90], [10, 90], ['A', 'Ad'], 1)];
+const D4 = [
+  { id: '4a', dir: 'DIRECTION 1 · COMPACT', name: 'Tight overlaps', w: 20,
+    note: 'One 20-unit stroke weight, overlaps only as deep as a stroke end. A 40° V sits on short M legs. The tightest, most even silhouette.',
+    full: { vb: [0, 0, 244, 100], strokes: [S1[0], S1[1],
+      st4([88, 10], [88, 90], ['L', 'Ld']), st4([156, 10], [156, 90], ['L', 'Ld']), st4([190, 10], [190, 90], ['C', 'Cd']), st4([234, 10], [234, 90], ['C', 'Cd']),
+      S1[2], S1[3], S1[4],
+      st4([88, 10], [122, 10 + 34 * T40], ['A', 'L'], 1), st4([122, 10 + 34 * T40], [156, 10], ['L', 'C'], 1), st4([190, 50], [234, 50], ['C', 'Cd'], 1)] },
+    s: { vb: [-18, 0, 100, 100], strokes: S1 } },
+  { id: '4b', dir: 'DIRECTION 2 · RIBBON', name: 'Wide ribbons', w: 26,
+    note: 'Heavier 26-unit ribbons. Bars and V arms run past the strokes they cross, so every fold shows a tail, like a serif cut from paper.',
+    full: { vb: [0, 0, 382, 100], strokes: [
+      st4([29, 13], [29, 50], ['A', 'Ad']), st4([79, 50], [79, 87], ['A', 'Ad']),
+      st4([151, 24], [151, 87], ['L', 'Ld']), st4([231, 24], [231, 87], ['L', 'Ld']), st4([303, 13], [303, 87], ['C', 'Cd']), st4([353, 13], [353, 87], ['C', 'Cd']),
+      st4([79, 13], [13, 13], ['A', 'Ad'], 1), st4([29, 50], [79, 50], ['A', 'Ad'], 1), st4([95, 87], [29, 87], ['A', 'Ad'], 1),
+      st4([151 - 16 * C40, 24 - 16 * S40], [191, 24 + 40 * T40], ['A', 'L'], 1), st4([191, 24 + 40 * T40], [231 + 16 * C40, 24 - 16 * S40], ['L', 'C'], 1),
+      st4([287, 50], [369, 50], ['C', 'Cd'], 1)] },
+    s: { vb: [0, -4, 108, 108], strokes: [st4([29, 13], [29, 50], ['A', 'Ad']), st4([79, 50], [79, 87], ['A', 'Ad']),
+      st4([79, 13], [13, 13], ['A', 'Ad'], 1), st4([29, 50], [79, 50], ['A', 'Ad'], 1), st4([95, 87], [29, 87], ['A', 'Ad'], 1)] } },
+  { id: '4c', dir: 'DIRECTION 3 · SHARED', name: 'Shared strokes', w: 20,
+    note: 'Ligature build. S’s lower-right vertical runs up to become M’s first leg, and M’s second leg is H’s first. Shared legs blend between the two letters’ colours.',
+    full: { vb: [0, 0, 186, 100], strokes: [
+      st4([10, 10], [10, 50], ['A', 'Ad']), st4([54, 10], [54, 90], ['L', 'Ad']), st4([122, 10], [122, 90], ['L', 'Cd']), st4([176, 10], [176, 90], ['C', 'Cd']),
+      st4([30, 10], [10, 10], ['A', 'Ad'], 1), st4([10, 50], [54, 50], ['A', 'Ad'], 1), st4([54, 90], [10, 90], ['A', 'Ad'], 1),
+      st4([54, 10], [88, 10 + 34 * T40], ['A', 'L'], 1), st4([88, 10 + 34 * T40], [122, 10], ['L', 'C'], 1), st4([122, 50], [176, 50], ['C', 'Cd'], 1)] },
+    s: { vb: [-18, 0, 100, 100], strokes: S1 } }
+];
+let MKID = 0;
+function markStr(D, h, o = {}) {
+  const set = o.part === 's' ? D.s : D.full, id = 'mk' + (++MKID), [x, y, W, H] = set.vb, mono = o.mode === 'm', fg = o.fg || '#141414';
+  let defs = '', body = '';
+  set.strokes.forEach((s, i) => {
+    const P = s.a.map(r2), Q = s.b.map(r2);
+    const ln = (col, sw) => `<line x1="${P[0]}" y1="${P[1]}" x2="${Q[0]}" y2="${Q[1]}" stroke="${col}" stroke-width="${r2(sw)}" stroke-linecap="round"/>`;
+    if (!mono) {
+      defs += `<linearGradient id="${id}g${i}" gradientUnits="userSpaceOnUse" x1="${P[0]}" y1="${P[1]}" x2="${Q[0]}" y2="${Q[1]}">${okStops(OK[s.c[0]], OK[s.c[1]]).map(([of, c]) => `<stop offset="${of}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+      body += ln(`url(#${id}g${i})`, D.w);
+    } else {
+      if (s.z && body) {
+        defs += `<mask id="${id}k${i}" maskUnits="userSpaceOnUse" x="${x - 30}" y="${y - 30}" width="${W + 60}" height="${H + 60}"><rect x="${x - 30}" y="${y - 30}" width="${W + 60}" height="${H + 60}" fill="#fff"/>${ln('#000', D.w * 1.3)}</mask>`;
+        body = `<g mask="url(#${id}k${i})">${body}</g>`;
+      }
+      body += ln(fg, D.w);
+    }
+  });
+  const sz = h ? ` height="${r2(h)}" width="${r2(h * W / H)}"` : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${set.vb.map(r2).join(' ')}"${sz} style="display:block;overflow:visible"><defs>${defs}</defs>${body}</svg>`;
+}
+const markEl = (D, h, o) => React.createElement('span', { style: { display: 'block', lineHeight: 0, flex: 'none' }, dangerouslySetInnerHTML: { __html: markStr(D, h, o) } });
+const dlStr = (str, file) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([str], { type: 'image/svg+xml' })); a.download = file; document.body.appendChild(a); a.click(); a.remove(); };
+
+function paint(shape, fg, bg, riso, colour) {
+  return shape.parts.filter(p => !(p.only === 'c' && !colour) && !(p.only === 'm' && colour)).map(p => {
+    const col = p.role === 'fg' ? fg : p.role === 'bg' ? bg : p.role === 'riso' ? (colour ? riso : fg) : (colour ? fg : bg);
+    return { d: p.d, fill: col, stroke: p.sw ? col : 'none', sw: p.sw || 0, rule: p.rule || 'nonzero' };
+  });
+}
+function svg(shape, list, h, extra) {
+  const E = React.createElement;
+  return E('svg', { viewBox: shape.vb, 'aria-hidden': true, style: { height: h, width: 'auto', maxWidth: '100%', display: 'block', overflow: 'visible', ...(extra || {}) } },
+    list.map((p, i) => E('path', { key: i, d: p.d, fill: p.fill, stroke: p.stroke, strokeWidth: p.sw, strokeLinejoin: 'round', fillRule: p.rule })));
+}
+function avatar(mark, list, ground) {
+  const E = React.createElement;
+  return E('svg', { viewBox: '0 0 100 100', style: { width: 96, height: 96, display: 'block' } },
+    E('circle', { cx: 50, cy: 50, r: 50, fill: ground }),
+    E('g', { transform: 'translate(21 21) scale(.58)' }, list.map((p, i) => E('path', { key: i, d: p.d, fill: p.fill, stroke: p.stroke, strokeWidth: p.sw, strokeLinejoin: 'round', fillRule: p.rule }))));
+}
+function exportSVG(shape, file) {
+  const parts = shape.parts.filter(p => p.only !== 'c');
+  let defs = '', body = '', n = 0;
+  const el = (p, c) => `<path d="${p.d}" fill="${c}"${p.sw ? ` stroke="${c}" stroke-width="${r2(p.sw)}" stroke-linejoin="round"` : ''}${p.rule === 'evenodd' ? ' fill-rule="evenodd"' : ''}/>`;
+  const [x, y, w, h] = shape.vb.split(' ').map(Number);
+  parts.forEach(p => {
+    if (p.role === 'bg') { n++; defs += `<mask id="k${n}" maskUnits="userSpaceOnUse" x="${x - 50}" y="${y - 50}" width="${w + 100}" height="${h + 100}"><rect x="${x - 50}" y="${y - 50}" width="${w + 100}" height="${h + 100}" fill="#fff"/>${el(p, '#000')}</mask>`; body = `<g mask="url(#k${n})">${body}</g>`; }
+    else body += el(p, 'currentColor');
+  });
+  const out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${shape.vb}" fill="currentColor">${defs ? `<defs>${defs}</defs>` : ''}${body}</svg>`;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out], { type: 'image/svg+xml' })); a.download = file; document.body.appendChild(a); a.click(); a.remove();
+}
+
+class Component extends DCLogic {
+  state = { ready: false, err: null };
+  async componentDidMount() {
+    try {
+      await new Promise((res, rej) => { let n = 0; const t = setInterval(() => { if (window.opentype) { clearInterval(t); res(); } else if (++n > 300) { clearInterval(t); rej(new Error('opentype.js failed to load')); } }, 50); });
+      const load = async list => { for (const u of list) { try { const r = await fetch(u); if (!r.ok) continue; return opentype.parse(await r.arrayBuffer()); } catch (e) {} } throw new Error('font load failed'); };
+      const [s, i, m] = await Promise.all([load(SRC.s), load(SRC.i), load(SRC.m)]);
+      this.L = build({ s, i, m });
+      this.setState({ ready: true });
+    } catch (e) { this.setState({ err: String(e) }); }
+  }
+  renderVals() {
+    const { ready, err } = this.state;
+    const variants = META.map(m => {
+      const base = { ...m, e: {}, colourLabel: 'COLOUR', dlWm: () => {}, dlMark: () => {} };
+      if (!ready) return base;
+      const { wm, mark } = this.L[m.id], R = COL[m.riso], P = COL.paper, I = COL.ink;
+      const wC = paint(wm, I, P, R, true), wP = paint(wm, I, P, R, false), wI = paint(wm, P, I, R, false);
+      const mC = paint(mark, I, P, R, true), mP = paint(mark, I, P, R, false), mI = paint(mark, P, I, R, false);
+      const h390 = Math.min(28, 232 / wm.a);
+      return { ...base, colourLabel: wm.hasColour || mark.hasColour ? 'COLOUR' : 'NO COLOUR VERSION',
+        dlWm: () => exportSVG(wm, `smh-${m.id}-wordmark.svg`), dlMark: () => exportSVG(mark, `smh-${m.id}-mark.svg`),
+        e: {
+          g28: svg(wm, wP, 28), g16: svg(mark, mP, 16), g32: svg(mark, mP, 32), g64: svg(mark, mP, 64), g32i: svg(mark, mI, 32),
+          wmBig: svg(wm, wC, 88), wmMono: svg(wm, wP, 44), markBig: svg(mark, mC, 200), markMono: svg(mark, mP, 200),
+          revMark: svg(mark, mI, 120), revWm: svg(wm, wI, 48),
+          hdr28: svg(wm, wP, 28), tab16: svg(mark, mP, 16, { flex: 'none' }),
+          f16: svg(mark, mP, 16), f16i: svg(mark, mI, 16), f32: svg(mark, mP, 32), f32c: svg(mark, mC, 32),
+          avC: avatar(mark, paint(mark, I, R, R, false), R), avM: avatar(mark, mI, I),
+          ctx1440: svg(wm, wC, 28), ctx390: svg(wm, wC, h390)
+        } };
+    });
+    const P = COL.paper, I = COL.ink, A = COL.amber;
+    const nm = ready ? this.L._name : null, name = (h, fg) => nm ? svg(nm, paint(nm, fg || I, P, A, false), h) : null;
+    const fC = paint(FOLD_FLAT, I, P, A, true), fP = paint(FOLD_FLAT, I, P, A, false), fI = paint(FOLD_FLAT, P, I, A, false);
+    const f2 = {
+      hero: fold3d(300), heroInk: fold3d(150, true),
+      lockMark: fold3d(84), lockName: name(56), revName: name(32, P), revMark: fold3d(52, true),
+      flatC: svg(FOLD_FLAT, fC, 72), flatP: svg(FOLD_FLAT, fP, 72), flatI: svg(FOLD_FLAT, fI, 72),
+      h28m: fold3d(28), h28n: name(17), f16: svg(FOLD_FLAT, fC, 16), f16m: svg(FOLD_FLAT, fP, 16), f32: svg(FOLD_FLAT, fC, 32), d32: fold3d(32),
+      av: fold3d(28), avI: fold3d(28, true), c390m: fold3d(22), c390n: name(14),
+      dl3d: () => { const el = document.querySelector('#fold-hero svg'); if (!el) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([el.outerHTML.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"')], { type: 'image/svg+xml' })); a.download = 'smh-2a-folded-dimensional.svg'; document.body.appendChild(a); a.click(); a.remove(); },
+      dlFlat: () => exportSVG(FOLD_FLAT, 'smh-2a-folded-one-colour.svg')
+    };
+    const bo = { blend: this.props.blend ?? 'Amber → Lime → Cyan', depth: this.props.depth ?? 0.7, round: this.props.round ?? 4 };
+    const B = (h, onInk) => blend3d(h, { ...bo, onInk });
+    const nR = ready ? this.L._nameR : null, nameR = (h, fg) => nR ? svg(nR, paint(nR, fg || I, P, A, false), h) : null;
+    const g3 = {
+      label: bo.blend.toUpperCase(), hero: B(300), heroInk: B(150, true), revMark: B(52, true), revName: nameR(32, P),
+      lockMark: B(72), lockName: nameR(44), h28m: B(28), h28n: nameR(17), s16: B(16), s32: B(32), av: B(28), avI: B(28, true),
+      dl: () => { const el = document.querySelector('#blend-hero svg'); if (!el) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([el.outerHTML.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"')], { type: 'image/svg+xml' })); a.download = 'smh-3a-blended.svg'; document.body.appendChild(a); a.click(); a.remove(); }
+    };
+    const dirs4 = D4.map(D => {
+      const ar = D.full.vb[2] / D.full.vb[3];
+      return { id: D.id, dir: D.dir, name: D.name, note: D.note,
+        lockM: markEl(D, 44), lockN: nameR(28), big: markEl(D, Math.min(170, 540 / ar)), m64: markEl(D, 64), m32: markEl(D, 32),
+        f16: markEl(D, 16, { part: 's' }), f32: markEl(D, 32, { part: 's' }), fFull: markEl(D, 32 / ar),
+        mono: markEl(D, 48, { mode: 'm' }), onInk: markEl(D, 48), inkName: nameR(20, P),
+        dlC: () => dlStr(markStr(D), `smh-${D.id}-colour.svg`), dlM: () => dlStr(markStr(D, 0, { mode: 'm', fg: 'currentColor' }).replace('<svg ', '<svg fill="currentColor" '), `smh-${D.id}-one-colour.svg`),
+        dlS: () => dlStr(markStr(D, 0, { part: 's' }), `smh-${D.id}-favicon-s.svg`) };
+    });
+    return { dirs4, g3, f2, variants, status: err ? `Could not outline type: ${err}` : ready ? 'All type outlined to vector paths · exports are one-colour currentColor SVG' : 'Outlining type to vector paths…' };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#D9D7D1;font-family:Inter,system-ui,sans-serif;color:#141414}a{color:#141414}a:hover{color:#141414;text-decoration-thickness:2px}*{box-sizing:border-box}</style>
+</helmet>
+<section style="padding:96px;display:flex;flex-direction:column;gap:120px">
+  <div style="display:flex;flex-direction:column;gap:12px;max-width:1100px">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;color:#4A4843">FOLIO — RISO EDITORIAL · /WORK ARCHIVE · HOME UPDATES · 1440 + 1280 + 375</div>
+    <div style="font-family:'Instrument Serif',serif;font-size:56px;line-height:1.05">Work archive, certificates &amp; new hero</div>
+    <div style="font-size:16px;line-height:1.55;color:#3A3833;max-width:820px;text-wrap:pretty">Built from FOLIO.dc.html. Filters, row hover, the certificate toggle and the hero word rotation are live. Issue, page and feature numbers removed throughout.</div>
+  </div>
+
+  <div id="work" style="display:flex;flex-direction:column;gap:28px">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#4A4843">A — /WORK · FULL ARCHIVE</div>
+    <div style="display:flex;gap:48px;align-items:flex-start;background:#F2EFE6;padding:28px 32px;width:max-content;box-shadow:0 30px 60px rgba(0,0,0,.12)">
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">DEFAULT</span><span style="display:flex;gap:8px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em;padding:0 14px;height:40px;border:1px solid #141414;border-radius:999px"><span style="width:10px;height:10px;background:#7FE7FF;border:1px solid #141414"></span>WordPress</span></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">HOVER</span><span style="display:flex;gap:8px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em;padding:0 14px;height:40px;border:1px solid #141414;border-radius:999px;background:#E2DFD4"><span style="width:10px;height:10px;background:#7FE7FF;border:1px solid #141414"></span>WordPress</span></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">SELECTED</span><span style="display:flex;gap:8px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em;padding:0 14px;height:40px;border:1px solid #141414;border-radius:999px;background:#141414;color:#F2EFE6"><span style="width:10px;height:10px;background:#7FE7FF;border:1px solid #F2EFE6"></span>WordPress</span></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">KEYBOARD FOCUS</span><span style="display:flex;gap:8px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em;padding:0 14px;height:40px;border:1px solid #141414;border-radius:999px;outline:2px solid #141414;outline-offset:3px"><span style="width:10px;height:10px;background:#7FE7FF;border:1px solid #141414"></span>WordPress</span></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">SELECTED + FOCUS</span><span style="display:flex;gap:8px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em;padding:0 14px;height:40px;border:1px solid #141414;border-radius:999px;background:#141414;color:#F2EFE6;outline:2px solid #141414;outline-offset:3px"><span style="width:10px;height:10px;background:#7FE7FF;border:1px solid #F2EFE6"></span>WordPress</span></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">TYPE CHIP · SELECTED</span><span style="display:flex;gap:8px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em;padding:0 14px;height:40px;border:1px solid #141414;border-radius:999px;background:#141414;color:#F2EFE6">Client</span></div>
+      <div style="display:flex;flex-direction:column;gap:12px;max-width:260px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">BEHAVIOUR</span><span style="font-size:14px;line-height:1.5">Discipline is single-select (All resets). Type toggles: click the selected type again to clear. Both combine.</span></div>
+    </div>
+
+    <div style="display:flex;gap:48px;align-items:flex-start;width:max-content">
+      <sc-for list="{{ workFrames }}" as="fr" hint-placeholder-count="3">
+        <div style="flex:none;width:{{ fr.w }}px;display:flex;flex-direction:column;gap:12px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#4A4843">{{ fr.label }}</div>
+          <div data-screen-label="/work desktop" style="background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18);padding:48px 64px 64px;display:flex;flex-direction:column;gap:64px">
+            <nav style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #141414;padding-bottom:16px">
+              <a href="#hero" style="text-decoration:none;font-family:'Instrument Serif',serif;font-size:28px">Folio<span style="font-style:italic">/</span>SMH</a>
+              <div style="display:flex;gap:32px;align-items:center;font-size:15px;font-weight:500">
+                <a href="#work" aria-current="page" style="text-underline-offset:6px;text-decoration-thickness:2px" style-focus="outline:2px solid #141414;outline-offset:4px">Work</a>
+                <a href="#story" style="text-decoration:none" style-focus="outline:2px solid #141414;outline-offset:4px">Story</a>
+                <a href="#contact" style="text-decoration:none" style-focus="outline:2px solid #141414;outline-offset:4px">Contact</a>
+                <button onClick="{{ toggleMotion }}" aria-pressed="{{ motionOn }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;background:transparent;border:1px solid #141414;border-radius:999px;padding:8px 14px;color:#141414;cursor:pointer;min-height:36px" style-focus="outline:2px solid #141414;outline-offset:3px">{{ motionLabel }}</button>
+              </div>
+            </nav>
+            <header style="display:flex;flex-direction:column;gap:20px;border-bottom:1px solid #141414;padding-bottom:28px">
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap">
+                <h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:112px;line-height:1;letter-spacing:-.02em">Selected <span style="font-style:italic">work</span></h1>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:14px;padding-bottom:14px">{{ total }} projects</span>
+              </div>
+              <p style="margin:0;font-size:18px;line-height:1.55;max-width:760px;text-wrap:pretty">Client builds, employer projects, my own tools and technical demos — across front-end, WordPress and Shopify.</p>
+            </header>
+            <sc-if value="{{ fr.full }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;gap:28px">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #141414;padding-bottom:10px"><span style="font-family:'Instrument Serif',serif;font-size:36px">Case studies</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64">Always shown · not affected by filters</span></div>
+                <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px">
+                  <sc-for list="{{ featured }}" as="p" hint-placeholder-count="3">
+                    <article style="display:flex;flex-direction:column;gap:14px">
+                      <div style="aspect-ratio:4/5;background:#FBFAF5;box-shadow:10px 14px 0 #E2DFD4;padding:18px;display:flex;flex-direction:column;gap:10px">
+                        <div style="display:flex;justify-content:flex-end"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;background:{{ p.dc }};color:#141414;padding:1px 6px">{{ p.disc }}</span></div>
+                        <div style="flex:1;background:repeating-linear-gradient(135deg,#E9E6DC 0 10px,#F2EFE6 10px 20px);display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:#4A4843;text-align:center;padding:20px"><span>Screenshot — permission pending</span><span>[PLACEHOLDER]</span></div>
+                      </div>
+                      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64">{{ p.cat }}</div>
+                      <h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:40px;line-height:1.05">{{ p.name }}</h3>
+                      <div style="font-size:15px;font-weight:500">{{ p.role }}</div>
+                      <p style="margin:0;font-size:15px;line-height:1.6;text-wrap:pretty">{{ p.sum }}</p>
+                      <a href="#case" style="align-self:flex-start;font-weight:500;font-size:15px;text-underline-offset:4px" style-focus="outline:2px solid #141414;outline-offset:4px">Read case study →</a>
+                    </article>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+            <div style="display:flex;flex-direction:column;gap:20px">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #141414;padding-bottom:10px"><span style="font-family:'Instrument Serif',serif;font-size:36px">Index</span><span role="status" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64">{{ fr.countTxt }}</span></div>
+              <div style="display:flex;gap:36px;flex-wrap:wrap;align-items:center">
+                <div role="group" aria-label="Filter by discipline" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64;margin-right:6px">DISCIPLINE</span>
+                  <sc-for list="{{ fr.dchips }}" as="c" hint-placeholder-count="4">
+                    <sc-if value="{{ c.on }}" hint-placeholder-val="{{ false }}"><button onClick="{{ c.pick }}" aria-pressed="true" style="display:flex;gap:8px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em;padding:0 14px;height:40px;border:1px solid #141414;border-radius:999px;background:#141414;color:#F2EFE6;cursor:pointer" style-focus="outline:2px solid #141414;outline-offset:3px"><span style="width:10px;height:10px;background:{{ c.dc }};border:1px solid #F2EFE6"></span>{{ c.label }}</button></sc-if>
+                    <sc-if value="{{ c.off }}" hint-placeholder-val="{{ true }}"><button onClick="{{ c.pick }}" aria-pressed="false" style="display:flex;gap:8px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em;padding:0 14px;height:40px;border:1px solid #141414;border-radius:999px;background:transparent;color:#141414;cursor:pointer" style-hover="background:#E2DFD4" style-focus="outline:2px solid #141414;outline-offset:3px"><span style="width:10px;height:10px;background:{{ c.dc }};border:1px solid #141414"></span>{{ c.label }}</button></sc-if>
+                  </sc-for>
+                </div>
+                <div role="group" aria-label="Filter by type" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64;margin-right:6px">TYPE</span>
+                  <sc-for list="{{ fr.tchips }}" as="c" hint-placeholder-count="4">
+                    <sc-if value="{{ c.on }}" hint-placeholder-val="{{ false }}"><button onClick="{{ c.pick }}" aria-pressed="true" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em;padding:0 14px;height:40px;border:1px solid #141414;border-radius:999px;background:#141414;color:#F2EFE6;cursor:pointer" style-focus="outline:2px solid #141414;outline-offset:3px">{{ c.label }}</button></sc-if>
+                    <sc-if value="{{ c.off }}" hint-placeholder-val="{{ true }}"><button onClick="{{ c.pick }}" aria-pressed="false" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em;padding:0 14px;height:40px;border:1px solid #141414;border-radius:999px;background:transparent;color:#141414;cursor:pointer" style-hover="background:#E2DFD4" style-focus="outline:2px solid #141414;outline-offset:3px">{{ c.label }}</button></sc-if>
+                  </sc-for>
+                </div>
+                <sc-if value="{{ fr.filtered }}" hint-placeholder-val="{{ false }}"><button onClick="{{ fr.clear }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;background:transparent;border:0;padding:0 4px;height:40px;color:#141414;text-decoration:underline;text-underline-offset:4px;cursor:pointer" style-focus="outline:2px solid #141414;outline-offset:3px">Clear filters ×</button></sc-if>
+              </div>
+              <sc-if value="{{ fr.hasRows }}" hint-placeholder-val="{{ true }}">
+                <div onMouseLeave="{{ fr.leave }}" style="display:flex;flex-direction:column;margin-top:8px">
+                  <div style="display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.5fr) minmax(0,3fr) 96px 140px;gap:20px;padding:0 12px 10px;border-bottom:1px solid #141414;font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">
+                    <span>PROJECT</span><span>DISCIPLINE</span><span>ROLE / SCOPE</span><span>TYPE</span><span style="justify-self:end">LINK</span>
+                  </div>
+                  <sc-for list="{{ fr.rows }}" as="r" hint-placeholder-count="10">
+                    <div onMouseEnter="{{ r.enter }}" style="display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.5fr) minmax(0,3fr) 96px 140px;gap:20px;align-items:center;min-height:64px;padding:10px 12px;border-bottom:1px solid #D6D1C4;background:{{ r.bg }};color:{{ r.fg }}">
+                      <span style="font-family:'Instrument Serif',serif;font-size:27px;line-height:1.1">{{ r.name }}</span>
+                      <span style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ r.chips }}" as="k" hint-placeholder-count="1"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.04em;background:{{ k.c }};color:#141414;padding:2px 6px">{{ k.l }}</span></sc-for></span>
+                      <span style="font-size:14px;line-height:1.4;color:{{ r.sub }};text-wrap:pretty">{{ r.role }}</span>
+                      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:{{ r.sub }};text-transform:uppercase">{{ r.type }}</span>
+                      <span style="justify-self:end;text-align:right">
+                        <sc-if value="{{ r.isCase }}" hint-placeholder-val="{{ false }}"><a href="#case" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ r.fg }};text-underline-offset:4px" style-focus="outline:2px solid #141414;outline-offset:3px">Case study →</a></sc-if>
+                        <sc-if value="{{ r.isLive }}" hint-placeholder-val="{{ true }}"><a href="#" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ r.fg }};text-underline-offset:4px" style-focus="outline:2px solid #141414;outline-offset:3px">Live site ↗</a></sc-if>
+                        <sc-if value="{{ r.isNone }}" hint-placeholder-val="{{ false }}"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ r.sub }}">No public link</span></sc-if>
+                      </span>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ fr.empty }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top:8px;border:1px solid #141414;background:#FBFAF5;padding:56px 48px;display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64">NO MATCHES</span>
+                  <div style="font-family:'Instrument Serif',serif;font-size:48px;line-height:1.05;text-wrap:pretty">Nothing filed under {{ fr.emptyTxt }} <span style="font-style:italic">yet</span>.</div>
+                  <p style="margin:0;font-size:16px;line-height:1.55;max-width:520px">Try another combination, or clear the filters to see all {{ total }} projects.</p>
+                  <button onClick="{{ fr.clear }}" style="background:#141414;color:#F2EFE6;border:0;font-family:Inter,sans-serif;font-weight:500;font-size:16px;padding:14px 22px;cursor:pointer" style-focus="outline:2px solid #141414;outline-offset:4px">Clear filters</button>
+                </div>
+              </sc-if>
+            </div>
+            <sc-if value="{{ fr.full }}" hint-placeholder-val="{{ true }}">
+              <div style="background:#FBFAF5;box-shadow:14px 20px 0 #E2DFD4;position:relative;padding:210px 56px 56px">
+                <div style="position:absolute;left:0;right:0;top:0;height:150px;background:linear-gradient(#EDEAE0,#F6F4EC);clip-path:polygon(0 0,100% 0,50% 100%)"></div>
+                <div style="position:absolute;left:50%;top:126px;width:48px;height:48px;margin-left:-24px;border-radius:50%;background:#B8FF60;border:1px solid #141414;display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-style:italic;font-size:22px">S</div>
+                <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:64px">
+                  <div style="display:flex;flex-direction:column;gap:28px">
+                    <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:88px;line-height:1;letter-spacing:-.02em">Let's build something <span style="font-style:italic">properly</span>.</h2>
+                    <p style="margin:0;font-size:17px;line-height:1.6;max-width:480px">Recruiters and clients alike — tell me about the role or the project. I reply within [PLACEHOLDER: 1–2 working days].</p>
+                    <div style="display:flex;flex-direction:column;gap:12px;margin-top:auto">
+                      <a href="mailto:" style="font-family:'Instrument Serif',serif;font-size:34px;text-underline-offset:6px" style-focus="outline:2px solid #141414;outline-offset:4px">[PLACEHOLDER: personal email]</a>
+                      <div style="display:flex;gap:24px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:14px">
+                        <a href="https://www.linkedin.com/in/smh12/" style-focus="outline:2px solid #141414;outline-offset:3px">linkedin.com/in/smh12 ↗</a>
+                        <a href="https://github.com/SMH73346" style-focus="outline:2px solid #141414;outline-offset:3px">github.com/SMH73346 ↗</a>
+                      </div>
+                    </div>
+                  </div>
+                  <form onSubmit="{{ submit }}" style="display:flex;flex-direction:column;gap:18px;border-left:1px solid #D6D1C4;padding-left:48px">
+                    <label style="display:flex;flex-direction:column;gap:6px;font-family:'JetBrains Mono',monospace;font-size:12px">NAME<input required="true" name="name" autoComplete="name" style="font-family:Inter,sans-serif;font-size:16px;height:48px;border:0;border-bottom:1px solid #141414;background:transparent;padding:0 2px;color:#141414" style-focus="outline:2px solid #141414;outline-offset:2px"></label>
+                    <label style="display:flex;flex-direction:column;gap:6px;font-family:'JetBrains Mono',monospace;font-size:12px">EMAIL<input required="true" type="email" name="email" autoComplete="email" style="font-family:Inter,sans-serif;font-size:16px;height:48px;border:0;border-bottom:1px solid #141414;background:transparent;padding:0 2px;color:#141414" style-focus="outline:2px solid #141414;outline-offset:2px"></label>
+                    <label style="display:flex;flex-direction:column;gap:6px;font-family:'JetBrains Mono',monospace;font-size:12px">MESSAGE<textarea required="true" name="message" rows="5" style="font-family:Inter,sans-serif;font-size:16px;border:1px solid #141414;background:transparent;padding:10px;color:#141414;resize:vertical" style-focus="outline:2px solid #141414;outline-offset:2px"></textarea></label>
+                    <button type="submit" style="align-self:flex-start;background:#141414;color:#F2EFE6;border:0;font-family:Inter,sans-serif;font-weight:500;font-size:16px;padding:16px 28px;cursor:pointer" style-focus="outline:2px solid #141414;outline-offset:4px">Send message</button>
+                    <p role="status" style="margin:0;font-family:'JetBrains Mono',monospace;font-size:12px">{{ sentMsg }}</p>
+                  </form>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </sc-for>
+
+      <div style="flex:none;width:375px;display:flex;flex-direction:column;gap:12px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#4A4843">375 — filters live · rows are full tap targets</div>
+        <div data-screen-label="/work mobile" style="background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18);padding:20px;display:flex;flex-direction:column;gap:32px">
+          <nav style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #141414;padding-bottom:10px">
+            <span style="font-family:'Instrument Serif',serif;font-size:24px">Folio<span style="font-style:italic">/</span>SMH</span>
+            <div style="display:flex;gap:8px">
+              <button onClick="{{ toggleMotion }}" aria-pressed="{{ motionOn }}" style="font-family:'JetBrains Mono',monospace;font-size:11px;background:transparent;border:1px solid #141414;border-radius:999px;padding:0 12px;height:44px;color:#141414">{{ motionShort }}</button>
+              <button aria-label="Menu" style="width:44px;height:44px;border:0;background:#141414;color:#F2EFE6;font-family:'JetBrains Mono',monospace;font-size:10px">MENU</button>
+            </div>
+          </nav>
+          <header style="display:flex;flex-direction:column;gap:12px;border-bottom:1px solid #141414;padding-bottom:18px">
+            <h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:56px;line-height:1;letter-spacing:-.01em">Selected <span style="font-style:italic">work</span></h1>
+            <p style="margin:0;font-size:15px;line-height:1.5">Client builds, employer projects, my own tools and technical demos — across front-end, WordPress and Shopify.</p>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:12px">{{ total }} projects</span>
+          </header>
+          <div style="display:flex;flex-direction:column;gap:28px">
+            <span style="font-family:'Instrument Serif',serif;font-size:28px;border-bottom:1px solid #141414;padding-bottom:6px">Case studies</span>
+            <sc-for list="{{ featured }}" as="p" hint-placeholder-count="3">
+              <article style="display:flex;flex-direction:column;gap:10px">
+                <div style="aspect-ratio:4/3;background:#FBFAF5;box-shadow:6px 8px 0 #E2DFD4;padding:12px;display:flex;flex-direction:column;gap:8px">
+                  <div style="display:flex;justify-content:flex-end"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;background:{{ p.dc }};color:#141414;padding:1px 5px">{{ p.disc }}</span></div>
+                  <div style="flex:1;background:repeating-linear-gradient(135deg,#E9E6DC 0 8px,#F2EFE6 8px 16px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#4A4843;text-align:center"><span>Screenshot — permission pending</span><span>[PLACEHOLDER]</span></div>
+                </div>
+                <h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;line-height:1.05">{{ p.name }}</h3>
+                <div style="font-size:14px;line-height:1.5">{{ p.role }}</div>
+                <a href="#case" style="align-self:flex-start;font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center">Read case study →</a>
+              </article>
+            </sc-for>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #141414;padding-bottom:6px"><span style="font-family:'Instrument Serif',serif;font-size:28px">Index</span><span role="status" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">{{ mw.countTxt }}</span></div>
+            <div role="group" aria-label="Filter by discipline" style="display:flex;gap:6px;flex-wrap:wrap">
+              <sc-for list="{{ mw.dchips }}" as="c" hint-placeholder-count="4">
+                <sc-if value="{{ c.on }}" hint-placeholder-val="{{ false }}"><button onClick="{{ c.pick }}" aria-pressed="true" style="display:flex;gap:6px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;padding:0 12px;height:44px;border:1px solid #141414;border-radius:999px;background:#141414;color:#F2EFE6"><span style="width:9px;height:9px;background:{{ c.dc }};border:1px solid #F2EFE6"></span>{{ c.label }}</button></sc-if>
+                <sc-if value="{{ c.off }}" hint-placeholder-val="{{ true }}"><button onClick="{{ c.pick }}" aria-pressed="false" style="display:flex;gap:6px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;padding:0 12px;height:44px;border:1px solid #141414;border-radius:999px;background:transparent;color:#141414" style-focus="outline:2px solid #141414;outline-offset:3px"><span style="width:9px;height:9px;background:{{ c.dc }};border:1px solid #141414"></span>{{ c.label }}</button></sc-if>
+              </sc-for>
+            </div>
+            <div role="group" aria-label="Filter by type" style="display:flex;gap:6px;flex-wrap:wrap">
+              <sc-for list="{{ mw.tchips }}" as="c" hint-placeholder-count="4">
+                <sc-if value="{{ c.on }}" hint-placeholder-val="{{ false }}"><button onClick="{{ c.pick }}" aria-pressed="true" style="font-family:'JetBrains Mono',monospace;font-size:11px;padding:0 12px;height:44px;border:1px solid #141414;border-radius:999px;background:#141414;color:#F2EFE6">{{ c.label }}</button></sc-if>
+                <sc-if value="{{ c.off }}" hint-placeholder-val="{{ true }}"><button onClick="{{ c.pick }}" aria-pressed="false" style="font-family:'JetBrains Mono',monospace;font-size:11px;padding:0 12px;height:44px;border:1px solid #141414;border-radius:999px;background:transparent;color:#141414" style-focus="outline:2px solid #141414;outline-offset:3px">{{ c.label }}</button></sc-if>
+              </sc-for>
+            </div>
+            <sc-if value="{{ mw.hasRows }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;border-top:1px solid #141414">
+                <sc-for list="{{ mw.rows }}" as="r" hint-placeholder-count="10">
+                  <div style="display:flex;flex-direction:column;gap:6px;border-bottom:1px solid #D6D1C4;padding:14px 0;min-height:44px">
+                    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span style="font-family:'Instrument Serif',serif;font-size:22px;line-height:1.1">{{ r.name }}</span><span style="flex:none;font-family:'JetBrains Mono',monospace;font-size:11px;color:{{ r.lkc }}">{{ r.lk }}</span></div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><sc-for list="{{ r.chips }}" as="k" hint-placeholder-count="1"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;background:{{ k.c }};color:#141414;padding:1px 5px">{{ k.l }}</span></sc-for><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6E6B64;text-transform:uppercase;margin-left:4px">{{ r.type }}</span></div>
+                    <span style="font-size:13px;line-height:1.45;color:#4A4843">{{ r.role }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ mw.empty }}" hint-placeholder-val="{{ false }}">
+              <div style="border:1px solid #141414;background:#FBFAF5;padding:28px 20px;display:flex;flex-direction:column;gap:12px">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">NO MATCHES</span>
+                <div style="font-family:'Instrument Serif',serif;font-size:30px;line-height:1.1">Nothing filed under {{ mw.emptyTxt }} <span style="font-style:italic">yet</span>.</div>
+                <button onClick="{{ mw.clear }}" style="background:#141414;color:#F2EFE6;border:0;font-weight:500;font-size:16px;height:48px">Clear filters</button>
+              </div>
+            </sc-if>
+          </div>
+          <div style="background:#FBFAF5;box-shadow:6px 8px 0 #E2DFD4;position:relative;padding:96px 20px 24px;display:flex;flex-direction:column;gap:18px">
+            <div style="position:absolute;left:0;right:0;top:0;height:70px;background:linear-gradient(#EDEAE0,#F6F4EC);clip-path:polygon(0 0,100% 0,50% 100%)"></div>
+            <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:46px;line-height:1">Let's build something <span style="font-style:italic">properly</span>.</h2>
+            <a href="mailto:" style="font-family:'Instrument Serif',serif;font-size:22px;min-height:44px;display:flex;align-items:center">[PLACEHOLDER: personal email]</a>
+            <div style="display:flex;flex-direction:column;font-family:'JetBrains Mono',monospace;font-size:13px"><a href="https://www.linkedin.com/in/smh12/" style="min-height:44px;display:flex;align-items:center">linkedin.com/in/smh12 ↗</a><a href="https://github.com/SMH73346" style="min-height:44px;display:flex;align-items:center">github.com/SMH73346 ↗</a></div>
+            <form onSubmit="{{ submit }}" style="display:flex;flex-direction:column;gap:14px;border-top:1px solid #D6D1C4;padding-top:16px">
+              <label style="display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono',monospace;font-size:11px">NAME<input required="true" name="name" autoComplete="name" style="font-size:16px;height:48px;border:0;border-bottom:1px solid #141414;background:transparent;color:#141414"></label>
+              <label style="display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono',monospace;font-size:11px">EMAIL<input required="true" type="email" name="email" autoComplete="email" style="font-size:16px;height:48px;border:0;border-bottom:1px solid #141414;background:transparent;color:#141414"></label>
+              <label style="display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono',monospace;font-size:11px">MESSAGE<textarea required="true" name="message" rows="4" style="font-size:16px;border:1px solid #141414;background:transparent;padding:8px;color:#141414"></textarea></label>
+              <button type="submit" style="background:#141414;color:#F2EFE6;border:0;font-weight:500;font-size:16px;height:48px">Send message</button>
+              <p role="status" style="margin:0;font-family:'JetBrains Mono',monospace;font-size:11px">{{ sentMsg }}</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="home-work" style="display:flex;flex-direction:column;gap:28px">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#4A4843">B — HOME · WORK SECTION · 3 covers + first 6 rows + link to /work · start of Story shown below for rhythm</div>
+    <div style="display:flex;gap:48px;align-items:flex-start;width:max-content">
+      <sc-for list="{{ homeFrames }}" as="fr" hint-placeholder-count="2">
+        <div style="flex:none;width:{{ fr.w }}px;display:flex;flex-direction:column;gap:12px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#4A4843">{{ fr.label }}</div>
+          <div data-screen-label="Home Work desktop" style="background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18);padding:64px 64px 0;display:flex;flex-direction:column;gap:48px;overflow:hidden">
+            <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:88px;line-height:1;border-bottom:1px solid #141414;padding-bottom:16px">Selected <span style="font-style:italic">work</span></h2>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px">
+              <sc-for list="{{ featured }}" as="p" hint-placeholder-count="3">
+                <article style="display:flex;flex-direction:column;gap:14px">
+                  <div style="aspect-ratio:4/5;background:#FBFAF5;box-shadow:10px 14px 0 #E2DFD4;padding:18px;display:flex;flex-direction:column;gap:10px">
+                    <div style="display:flex;justify-content:flex-end"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;background:{{ p.dc }};color:#141414;padding:1px 6px">{{ p.disc }}</span></div>
+                    <div style="flex:1;background:repeating-linear-gradient(135deg,#E9E6DC 0 10px,#F2EFE6 10px 20px);display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:#4A4843;text-align:center;padding:20px"><span>Screenshot — permission pending</span><span>[PLACEHOLDER]</span></div>
+                  </div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64">{{ p.cat }}</div>
+                  <h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:40px;line-height:1.05">{{ p.name }}</h3>
+                  <div style="font-size:15px;font-weight:500">{{ p.role }}</div>
+                  <p style="margin:0;font-size:15px;line-height:1.6;text-wrap:pretty">{{ p.sum }}</p>
+                  <a href="#case" style="align-self:flex-start;font-weight:500;font-size:15px;text-underline-offset:4px" style-focus="outline:2px solid #141414;outline-offset:4px">Read case study →</a>
+                </article>
+              </sc-for>
+            </div>
+            <div style="display:flex;flex-direction:column">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #141414;padding-bottom:10px"><span style="font-family:'Instrument Serif',serif;font-size:36px">Index</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64">Latest 6 of {{ total }}</span></div>
+              <div onMouseLeave="{{ fr.leave }}" style="display:flex;flex-direction:column">
+                <sc-for list="{{ fr.rows }}" as="r" hint-placeholder-count="6">
+                  <div onMouseEnter="{{ r.enter }}" style="display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.5fr) minmax(0,3fr) 96px 140px;gap:20px;align-items:center;min-height:64px;padding:10px 12px;border-bottom:1px solid #D6D1C4;background:{{ r.bg }};color:{{ r.fg }}">
+                    <span style="font-family:'Instrument Serif',serif;font-size:27px;line-height:1.1">{{ r.name }}</span>
+                    <span style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ r.chips }}" as="k" hint-placeholder-count="1"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.04em;background:{{ k.c }};color:#141414;padding:2px 6px">{{ k.l }}</span></sc-for></span>
+                    <span style="font-size:14px;line-height:1.4;color:{{ r.sub }};text-wrap:pretty">{{ r.role }}</span>
+                    <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:{{ r.sub }};text-transform:uppercase">{{ r.type }}</span>
+                    <span style="justify-self:end;text-align:right">
+                      <sc-if value="{{ r.isCase }}" hint-placeholder-val="{{ false }}"><a href="#case" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ r.fg }};text-underline-offset:4px" style-focus="outline:2px solid #141414;outline-offset:3px">Case study →</a></sc-if>
+                      <sc-if value="{{ r.isLive }}" hint-placeholder-val="{{ true }}"><a href="#" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ r.fg }};text-underline-offset:4px" style-focus="outline:2px solid #141414;outline-offset:3px">Live site ↗</a></sc-if>
+                      <sc-if value="{{ r.isNone }}" hint-placeholder-val="{{ false }}"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ r.sub }}">No public link</span></sc-if>
+                    </span>
+                  </div>
+                </sc-for>
+              </div>
+              <a href="#work" style="margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:24px;text-decoration:none;border-top:2px solid #141414;border-bottom:2px solid #141414;padding:22px 12px;color:#141414" style-hover="background:#141414;color:#F2EFE6" style-focus="outline:2px solid #141414;outline-offset:4px">
+                <span style="font-family:'Instrument Serif',serif;font-size:44px;line-height:1">See all work ({{ total }}) →</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:inherit">Filter by discipline and type</span>
+              </a>
+            </div>
+            <div aria-hidden="true" style="margin-top:48px;height:150px;display:flex;flex-direction:column;opacity:.45">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #141414;padding-bottom:14px"><span style="font-family:'Instrument Serif',serif;font-size:72px;line-height:1">The <span style="font-style:italic">story</span> so far</span></div>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+      <div style="flex:none;width:375px;display:flex;flex-direction:column;gap:12px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#4A4843">375</div>
+        <div data-screen-label="Home Work mobile" style="background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18);padding:24px 20px 0;display:flex;flex-direction:column;gap:24px;overflow:hidden">
+          <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:44px;line-height:1;border-bottom:1px solid #141414;padding-bottom:10px">Selected <span style="font-style:italic">work</span></h2>
+          <sc-for list="{{ featured }}" as="p" hint-placeholder-count="3">
+            <article style="display:flex;flex-direction:column;gap:10px">
+              <div style="aspect-ratio:4/3;background:#FBFAF5;box-shadow:6px 8px 0 #E2DFD4;padding:12px;display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;justify-content:flex-end"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;background:{{ p.dc }};color:#141414;padding:1px 5px">{{ p.disc }}</span></div>
+                <div style="flex:1;background:repeating-linear-gradient(135deg,#E9E6DC 0 8px,#F2EFE6 8px 16px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#4A4843;text-align:center"><span>Screenshot — permission pending</span><span>[PLACEHOLDER]</span></div>
+              </div>
+              <h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;line-height:1.05">{{ p.name }}</h3>
+              <div style="font-size:14px;line-height:1.5">{{ p.role }}</div>
+              <a href="#case" style="align-self:flex-start;font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center">Read case study →</a>
+            </article>
+          </sc-for>
+          <div style="display:flex;flex-direction:column">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #141414;padding-bottom:6px"><span style="font-family:'Instrument Serif',serif;font-size:28px">Index</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">Latest 6 of {{ total }}</span></div>
+            <sc-for list="{{ homeMRows }}" as="r" hint-placeholder-count="6">
+              <div style="display:flex;flex-direction:column;gap:6px;border-bottom:1px solid #D6D1C4;padding:14px 0;min-height:44px">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span style="font-family:'Instrument Serif',serif;font-size:22px;line-height:1.1">{{ r.name }}</span><span style="flex:none;font-family:'JetBrains Mono',monospace;font-size:11px;color:{{ r.lkc }}">{{ r.lk }}</span></div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ r.chips }}" as="k" hint-placeholder-count="1"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;background:{{ k.c }};color:#141414;padding:1px 5px">{{ k.l }}</span></sc-for></div>
+                <span style="font-size:13px;line-height:1.45;color:#4A4843">{{ r.role }}</span>
+              </div>
+            </sc-for>
+            <a href="#work" style="margin-top:20px;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border:2px solid #141414;text-decoration:none;font-family:'Instrument Serif',serif;font-size:24px">See all work ({{ total }})<span>→</span></a>
+          </div>
+          <div aria-hidden="true" style="margin-top:28px;height:80px;opacity:.45"><div style="font-family:'Instrument Serif',serif;font-size:40px;border-bottom:1px solid #141414;padding-bottom:10px">The <span style="font-style:italic">story</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="story" style="display:flex;flex-direction:column;gap:28px">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#4A4843">C — HOME · SKILLS CARD · CERTIFICATES · dashed guides = column edges, identical in both states; the card only grows down and pushes Experience lower</div>
+    <div style="display:flex;gap:48px;align-items:flex-start;width:max-content">
+      <sc-for list="{{ skillFrames }}" as="fr" hint-placeholder-count="3">
+        <div style="flex:none;width:{{ fr.w }}px;display:flex;flex-direction:column;gap:12px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#4A4843">{{ fr.label }}</div>
+          <div data-screen-label="Skills desktop" style="background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18);padding:64px 64px 0;display:flex;flex-direction:column;gap:56px;overflow:hidden">
+            <div style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#FBFAF5;box-shadow:10px 14px 0 #E2DFD4">
+              <div style="padding:48px;border-right:1px solid #D6D1C4;display:flex;flex-direction:column;gap:28px">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64">SERVICES</span>
+                <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px">
+                  <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid #141414;padding-top:12px"><span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;background:#7FE7FF;padding:2px 6px">WORDPRESS</span><div style="font-family:'Instrument Serif',serif;font-size:28px;line-height:1.1">Builds &amp; redesigns</div><div style="font-size:15px;line-height:1.55">Custom themes, ACF, Elementor, WooCommerce.</div></div>
+                  <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid #141414;padding-top:12px"><span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;background:#FFB86B;padding:2px 6px">SHOPIFY</span><div style="font-family:'Instrument Serif',serif;font-size:28px;line-height:1.1">Stores that ship</div><div style="font-size:15px;line-height:1.55">Theme customisation, product setup, fulfilment workflows.</div></div>
+                  <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid #141414;padding-top:12px"><span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;background:#B8FF60;padding:2px 6px">FRONT-END</span><div style="font-family:'Instrument Serif',serif;font-size:28px;line-height:1.1">React &amp; full-stack</div><div style="font-size:15px;line-height:1.55">Pages, components, admin UIs; Supabase back-ends.</div></div>
+                  <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid #141414;padding-top:12px"><span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;border:1px solid #141414;padding:1px 6px">ALL</span><div style="font-family:'Instrument Serif',serif;font-size:28px;line-height:1.1">Care &amp; maintenance</div><div style="font-size:15px;line-height:1.55">Updates, SEO, Search Console, restores.</div></div>
+                </div>
+              </div>
+              <div style="padding:48px;display:flex;flex-direction:column;gap:22px;min-width:0">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64">SKILLS</span>
+                <div style="display:grid;grid-template-columns:150px minmax(0,1fr);row-gap:14px;column-gap:20px;font-size:15px;line-height:1.5">
+                  <span style="align-self:start;justify-self:start;font-family:'JetBrains Mono',monospace;font-size:11px;background:#B8FF60;padding:2px 6px">FRONT-END</span><span>HTML, CSS, JavaScript, React</span>
+                  <span style="align-self:start;justify-self:start;font-family:'JetBrains Mono',monospace;font-size:11px;background:#7FE7FF;padding:2px 6px">WORDPRESS</span><span>Custom themes, ACF, Elementor, WooCommerce, headless WP</span>
+                  <span style="align-self:start;justify-self:start;font-family:'JetBrains Mono',monospace;font-size:11px;background:#FFB86B;padding:2px 6px">SHOPIFY</span><span>Theme customisation, product setup, order fulfilment, payment gateways</span>
+                  <span style="align-self:start;justify-self:start;font-family:'JetBrains Mono',monospace;font-size:11px;background:#D6D1C4;padding:2px 6px">BACK-END</span><span>Supabase, PostgreSQL row-level security, data migrations, ASP.NET (site restore)</span>
+                  <span style="align-self:start;justify-self:start;font-family:'JetBrains Mono',monospace;font-size:11px;border:1px solid #141414;padding:1px 6px">SITE CARE</span><span>Image optimisation, SEO, Google Search Console</span>
+                  <span style="align-self:start;justify-self:start;margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:11px;border:1px solid #141414;padding:1px 6px">CERTIFICATES</span>
+                  <div id="{{ fr.listId }}" style="display:flex;flex-direction:column;min-width:0">
+                    <sc-for list="{{ fr.groups }}" as="g" hint-placeholder-count="3">
+                      <div style="display:flex;flex-direction:column;gap:2px;border-top:1px solid #D6D1C4;padding:10px 0">
+                        <span style="font-weight:500">{{ g.p }}</span>
+                        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">{{ g.meta }}</span>
+                        <sc-if value="{{ fr.open }}" hint-placeholder-val="{{ false }}">
+                          <div style="display:flex;flex-direction:column;margin-top:8px">
+                            <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
+                              <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;row-gap:2px;padding:8px 0;border-top:1px dotted #D6D1C4">
+                                <span style="font-size:14px;line-height:1.4;text-wrap:pretty">{{ it.t }}</span>
+                                <a href="#" target="_blank" rel="noopener" aria-label="Verify {{ it.t }}" style="grid-column:2;grid-row:1 / span 2;align-self:center;font-family:'JetBrains Mono',monospace;font-size:12px;text-underline-offset:4px" style-focus="outline:2px solid #141414;outline-offset:3px">Verify ↗</a>
+                                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">{{ it.iss }} · {{ it.y }}</span>
+                              </div>
+                            </sc-for>
+                          </div>
+                        </sc-if>
+                      </div>
+                    </sc-for>
+                    <button onClick="{{ fr.toggle }}" aria-expanded="{{ fr.exp }}" aria-controls="{{ fr.listId }}" style="align-self:flex-start;margin-top:8px;display:flex;gap:12px;align-items:center;height:40px;padding:0 14px;border:1px solid #141414;background:transparent;font-family:'JetBrains Mono',monospace;font-size:12px;color:#141414;cursor:pointer" style-hover="background:#141414;color:#F2EFE6" style-focus="outline:2px solid #141414;outline-offset:3px">{{ fr.tlabel }}<span aria-hidden="true">{{ fr.ticon }}</span></button>
+                  </div>
+                </div>
+              </div>
+              <sc-if value="{{ showGuides }}" hint-placeholder-val="{{ true }}">
+                <div aria-hidden="true" style="position:absolute;top:-28px;bottom:-28px;left:0;right:0;border-left:1px dashed #141414;border-right:1px dashed #141414;pointer-events:none"></div>
+                <div aria-hidden="true" style="position:absolute;top:-28px;bottom:-28px;left:50%;border-left:1px dashed #141414;pointer-events:none"></div>
+              </sc-if>
+            </div>
+            <div aria-hidden="true" style="height:150px;background:#FBFAF5;box-shadow:10px 14px 0 #E2DFD4;padding:48px;display:flex;justify-content:space-between;align-items:flex-start;opacity:.5">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64">EXPERIENCE</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:12px">Building for the web since 2021.</span>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+      <sc-for list="{{ mSkillFrames }}" as="fr" hint-placeholder-count="2">
+        <div style="flex:none;width:375px;display:flex;flex-direction:column;gap:12px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#4A4843">{{ fr.label }}</div>
+          <div data-screen-label="Skills mobile" style="background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18);padding:24px 20px 0;display:flex;flex-direction:column;gap:28px;overflow:hidden">
+            <div style="position:relative;background:#FBFAF5;box-shadow:6px 8px 0 #E2DFD4;padding:22px;display:flex;flex-direction:column;gap:14px;border-radius:0 0 22px 0">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">SKILLS</span>
+              <div style="display:flex;flex-direction:column;gap:4px"><span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:10px;background:#B8FF60;padding:2px 5px">FRONT-END</span><span style="font-size:14px;line-height:1.5">HTML, CSS, JavaScript, React</span></div>
+              <div style="display:flex;flex-direction:column;gap:4px"><span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:10px;background:#7FE7FF;padding:2px 5px">WORDPRESS</span><span style="font-size:14px;line-height:1.5">Custom themes, ACF, Elementor, WooCommerce, headless WP</span></div>
+              <div style="display:flex;flex-direction:column;gap:4px"><span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:10px;background:#FFB86B;padding:2px 5px">SHOPIFY</span><span style="font-size:14px;line-height:1.5">Theme customisation, product setup, order fulfilment, payment gateways</span></div>
+              <div style="display:flex;flex-direction:column;gap:4px"><span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:10px;background:#D6D1C4;padding:2px 5px">BACK-END</span><span style="font-size:14px;line-height:1.5">Supabase, PostgreSQL RLS, data migrations, ASP.NET (site restore)</span></div>
+              <div style="display:flex;flex-direction:column;gap:4px"><span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:10px;border:1px solid #141414;padding:1px 5px">SITE CARE</span><span style="font-size:14px;line-height:1.5">Image optimisation, SEO, Google Search Console</span></div>
+              <div id="{{ fr.listId }}" style="display:flex;flex-direction:column;margin-top:6px">
+                <span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:10px;border:1px solid #141414;padding:1px 5px;margin-bottom:6px">CERTIFICATES</span>
+                <sc-for list="{{ fr.groups }}" as="g" hint-placeholder-count="3">
+                  <div style="display:flex;flex-direction:column;gap:2px;border-top:1px solid #D6D1C4;padding:10px 0">
+                    <span style="font-size:14px;font-weight:500;line-height:1.4">{{ g.p }}</span>
+                    <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6E6B64">{{ g.meta }}</span>
+                    <sc-if value="{{ fr.open }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;flex-direction:column;margin-top:6px">
+                        <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
+                          <div style="display:flex;flex-direction:column;gap:2px;padding:8px 0 4px;border-top:1px dotted #D6D1C4">
+                            <span style="font-size:14px;line-height:1.4">{{ it.t }}</span>
+                            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6E6B64">{{ it.iss }} · {{ it.y }}</span><a href="#" target="_blank" rel="noopener" style="flex:none;font-family:'JetBrains Mono',monospace;font-size:12px;min-height:44px;display:flex;align-items:center">Verify ↗</a></div>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                  </div>
+                </sc-for>
+                <button onClick="{{ fr.toggle }}" aria-expanded="{{ fr.exp }}" aria-controls="{{ fr.listId }}" style="margin-top:6px;display:flex;justify-content:space-between;align-items:center;height:48px;padding:0 14px;border:1px solid #141414;background:transparent;font-family:'JetBrains Mono',monospace;font-size:12px;color:#141414">{{ fr.tlabel }}<span aria-hidden="true">{{ fr.ticon }}</span></button>
+              </div>
+              <sc-if value="{{ showGuides }}" hint-placeholder-val="{{ true }}">
+                <div aria-hidden="true" style="position:absolute;top:-16px;bottom:-16px;left:0;right:0;border-left:1px dashed #141414;border-right:1px dashed #141414;pointer-events:none"></div>
+              </sc-if>
+            </div>
+            <div aria-hidden="true" style="height:90px;background:#FBFAF5;box-shadow:6px 8px 0 #E2DFD4;padding:22px;opacity:.5;font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">EXPERIENCE</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div id="hero" style="display:flex;flex-direction:column;gap:28px">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#4A4843">D — HOME · HERO REDESIGN · rotation is live (≈2.6 s) · motion toggle in the nav stops it</div>
+    <div style="display:flex;gap:48px;align-items:flex-start;width:max-content">
+      <sc-for list="{{ heroFrames }}" as="fr" hint-placeholder-count="3">
+        <div style="flex:none;display:flex;flex-direction:column;gap:12px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#4A4843">{{ fr.label }}</div>
+          <div data-screen-label="Hero desktop" style="width:{{ fr.w }}px;height:{{ fr.h }}px;position:relative;overflow:hidden;background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18)">
+            <div style="position:absolute;inset:0 64px;background:repeating-linear-gradient(90deg,rgba(20,20,20,.07) 0 1px,transparent 1px calc((100% - 1px)/12));pointer-events:none"></div>
+            <div style="position:absolute;left:28px;top:28px;width:18px;height:18px;border-left:1px solid #141414;border-top:1px solid #141414"></div>
+            <div style="position:absolute;right:28px;top:28px;width:18px;height:18px;border-right:1px solid #141414;border-top:1px solid #141414"></div>
+            <div style="position:absolute;left:28px;bottom:28px;width:18px;height:18px;border-left:1px solid #141414;border-bottom:1px solid #141414"></div>
+            <div style="position:absolute;right:28px;bottom:28px;width:18px;height:18px;border-right:1px solid #141414;border-bottom:1px solid #141414"></div>
+            <nav style="position:absolute;left:64px;right:64px;top:48px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #141414;padding-bottom:16px">
+              <span style="font-family:'Instrument Serif',serif;font-size:28px">Folio<span style="font-style:italic">/</span>SMH</span>
+              <div style="display:flex;gap:32px;align-items:center;font-size:15px;font-weight:500">
+                <a href="#work" style="text-decoration:none" style-focus="outline:2px solid #141414;outline-offset:4px">Work</a>
+                <a href="#story" style="text-decoration:none" style-focus="outline:2px solid #141414;outline-offset:4px">Story</a>
+                <a href="#contact" style="text-decoration:none" style-focus="outline:2px solid #141414;outline-offset:4px">Contact</a>
+                <button onClick="{{ toggleMotion }}" aria-pressed="{{ motionOn }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;background:transparent;border:1px solid #141414;border-radius:999px;padding:8px 14px;color:#141414;cursor:pointer;min-height:36px" style-focus="outline:2px solid #141414;outline-offset:3px">{{ motionLabel }}</button>
+              </div>
+            </nav>
+            <div style="position:absolute;left:64px;top:124px;bottom:92px;width:60%;display:flex;flex-direction:column;justify-content:center;gap:36px">
+              <h1 aria-label="WordPress, Shopify and front-end development, done properly." style="margin:0 0 0 -6px;font-family:'Instrument Serif',serif;font-weight:400;font-size:112px;line-height:1.14;letter-spacing:-.02em">{{ fr.word }}<br>development,<br>done <span style="font-style:italic">properly</span>.</h1>
+              <div style="display:flex;flex-direction:column;gap:28px">
+                <p style="margin:0;font-size:18px;line-height:1.55">3.5+ years of professional web development, building for the web since 2021.<br>Open to remote roles and freelance projects.</p>
+                <div style="display:flex;gap:12px">
+                  <a href="#work" style="text-decoration:none;background:#141414;color:#F2EFE6;font-weight:500;font-size:16px;padding:16px 26px" style-focus="outline:2px solid #141414;outline-offset:4px">Explore Projects</a>
+                  <a href="#contact" style="text-decoration:none;background:#B8FF60;color:#141414;font-weight:500;font-size:16px;padding:16px 26px" style-focus="outline:2px solid #141414;outline-offset:4px">Let's Work Together</a>
+                </div>
+              </div>
+            </div>
+            <div style="position:absolute;right:96px;top:196px;width:320px;height:430px">
+              <div style="position:absolute;left:20px;top:430px;width:300px;height:40px;background:radial-gradient(ellipse at center,rgba(20,20,20,.28),transparent 70%);filter:blur(6px)"></div>
+              <div style="width:100%;height:100%;transform:perspective(1200px) rotateY(-24deg) rotateX(8deg) rotateZ(-6deg);background:linear-gradient(115deg,#FBFAF5 0%,#F4F2EA 55%,#E2DFD4 100%);box-shadow:24px 30px 40px rgba(20,20,20,.18);border-radius:0 0 40px 0;position:relative">
+                <div style="position:absolute;left:28px;right:28px;top:60px;height:1px;background:#141414;opacity:.5"></div>
+                <div style="position:absolute;right:0;bottom:0;width:90px;height:90px;background:linear-gradient(135deg,#E9E6DC,#CFCBBF);border-radius:0 0 40px 0"></div>
+              </div>
+            </div>
+            <div style="position:absolute;left:64px;right:64px;bottom:48px;display:flex;justify-content:flex-end;font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6B64;border-top:1px solid rgba(20,20,20,.25);padding-top:12px">
+              <span>scroll ↓</span>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+      <div style="flex:none;display:flex;flex-direction:column;gap:12px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#4A4843">375 × 812</div>
+        <div data-screen-label="Hero mobile" style="width:375px;height:812px;position:relative;overflow:hidden;background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18)">
+          <nav style="position:absolute;left:20px;right:20px;top:20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #141414;padding-bottom:10px">
+            <span style="font-family:'Instrument Serif',serif;font-size:24px">Folio<span style="font-style:italic">/</span>SMH</span>
+            <div style="display:flex;gap:8px">
+              <button onClick="{{ toggleMotion }}" aria-pressed="{{ motionOn }}" aria-label="Toggle motion" style="font-family:'JetBrains Mono',monospace;font-size:11px;background:transparent;border:1px solid #141414;border-radius:999px;padding:0 12px;height:44px;color:#141414">{{ motionShort }}</button>
+              <button aria-label="Menu" style="width:44px;height:44px;border:0;background:#141414;color:#F2EFE6;font-family:'JetBrains Mono',monospace;font-size:10px">MENU</button>
+            </div>
+          </nav>
+          <div style="position:absolute;left:196px;top:100px;width:140px;height:170px;transform:rotate(-8deg) skewY(4deg);background:linear-gradient(115deg,#FBFAF5,#E2DFD4);box-shadow:14px 18px 26px rgba(20,20,20,.18);border-radius:0 0 24px 0"></div>
+          <div style="position:absolute;left:20px;right:20px;top:296px;display:flex;flex-direction:column;gap:20px">
+            <h1 aria-label="WordPress, Shopify and front-end development, done properly." style="margin:0 0 0 -3px;font-family:'Instrument Serif',serif;font-weight:400;font-size:54px;line-height:1.14;letter-spacing:-.01em">{{ wordM }}<br>development,<br>done <span style="font-style:italic">properly</span>.</h1>
+            <p style="margin:0;font-size:15px;line-height:1.5">3.5+ years of professional web development, building for the web since 2021. Open to remote roles and freelance projects.</p>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <a href="#work" style="text-decoration:none;background:#141414;color:#F2EFE6;font-weight:500;height:48px;display:flex;align-items:center;justify-content:center">Explore Projects</a>
+              <a href="#contact" style="text-decoration:none;background:#B8FF60;color:#141414;font-weight:500;height:48px;display:flex;align-items:center;justify-content:center">Let's Work Together</a>
+            </div>
+          </div>
+          <div style="position:absolute;left:20px;right:20px;bottom:20px;display:flex;justify-content:flex-end;font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64;border-top:1px solid rgba(20,20,20,.25);padding-top:10px"><span>scroll ↓</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:20px;width:max-content">
+      <sc-for list="{{ heroBoard }}" as="k" hint-placeholder-count="4">
+        <div style="flex:none;width:340px;display:flex;flex-direction:column;gap:10px">
+          <div style="height:150px;background:#F2EFE6;border:1px solid #141414;display:flex;align-items:center;padding:0 24px">
+            <span style="font-family:'Instrument Serif',serif;font-size:64px;line-height:1">{{ k.el }}</span>
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4A4843">{{ k.n }}</div>
+          <div style="font-size:14px;line-height:1.45;text-wrap:pretty">{{ k.cap }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;rotateMs&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:2600,&quot;min&quot;:1200,&quot;max&quot;:6000,&quot;step&quot;:100,&quot;unit&quot;:&quot;ms&quot;,&quot;section&quot;:&quot;Hero&quot;,&quot;tsType&quot;:&quot;number&quot;},&quot;staggerMs&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:25,&quot;min&quot;:0,&quot;max&quot;:80,&quot;step&quot;:5,&quot;unit&quot;:&quot;ms&quot;,&quot;section&quot;:&quot;Hero&quot;,&quot;tsType&quot;:&quot;number&quot;},&quot;showGuides&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;Skills card&quot;,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  W = [{ t: 'WordPress', c: '#7FE7FF' }, { t: 'Shopify', c: '#FFB86B' }, { t: 'front-end', c: '#B8FF60' }];
+  state = {
+    motion: true, rm: false, wi: 0, ph: 'in', em: null, sent: false,
+    wf: { w1: { d: 'all', t: null, h: 3 }, w2: { d: 'wp', t: 'client', h: -1 }, w3: { d: 'sh', t: 'own', h: -1 }, m: { d: 'all', t: null, h: -1 } },
+    hh: { h1: 1, h2: -1 },
+    so: { s1: false, s2: true, s3: true, m1: false, m2: true }
+  };
+  componentDidMount() {
+    const mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mq && mq.matches) this.setState({ rm: true });
+    const measure = () => {
+      const em = this.W.map(w => {
+        const s = document.createElement('span');
+        s.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font-family:'Instrument Serif',serif;font-size:100px;letter-spacing:-.02em";
+        w.t.split('').forEach(ch => { const l = document.createElement('span'); l.style.display = 'inline-block'; l.style.whiteSpace = 'pre'; l.textContent = ch; s.appendChild(l); });
+        document.body.appendChild(s); const v = s.getBoundingClientRect().width / 100; s.remove(); return v;
+      });
+      if (em.some(v => !(v > 0))) { this.mT = setTimeout(measure, 250); return; }
+      this.setState({ em });
+    };
+    (document.fonts ? document.fonts.load("100px 'Instrument Serif'").then(() => document.fonts.ready) : Promise.resolve()).then(measure, measure);
+    this.tos = [];
+    const loop = () => { this.loopT = setTimeout(() => { this.cycle(); loop(); }, this.props.rotateMs ?? 2600); };
+    loop();
+  }
+  componentWillUnmount() { clearTimeout(this.loopT); clearTimeout(this.mT); this.tos.forEach(clearTimeout); }
+  cycle() {
+    if (!this.state.motion || this.state.rm || document.hidden) return;
+    const st = this.props.staggerMs ?? 25;
+    const n = this.W[this.state.wi].t.length, out = 360 + st * (n - 1);
+    this.setState({ ph: 'out' });
+    this.tos = [
+      setTimeout(() => this.setState(s => ({ wi: (s.wi + 1) % 3, ph: 'pre' })), out + 30),
+      setTimeout(() => this.setState({ ph: 'in' }), out + 90)
+    ];
+  }
+  wordEl(stat) {
+    const live = !stat && this.state.motion && !this.state.rm;
+    const wi = live ? this.state.wi : 0, ph = live ? this.state.ph : 'in';
+    const w = this.W[wi], n = w.t.length, em = this.state.em, st = this.props.staggerMs ?? 25;
+    const letters = w.t.split('').map((ch, i) => {
+      const d = (n - 1 - i) * st;
+      const tr = ph === 'out' ? 'translateY(-112%)' : ph === 'pre' ? 'translateY(112%)' : 'translateY(0)';
+      const tn = (!live || ph === 'pre') ? 'none' : ph === 'out' ? `transform 360ms cubic-bezier(.55,0,.75,.2) ${d}ms` : `transform 460ms cubic-bezier(.2,.8,.25,1) ${d}ms`;
+      return React.createElement('span', { key: wi + '-' + i, style: { display: 'inline-block', whiteSpace: 'pre', transform: tr, transition: tn } }, ch);
+    });
+    return React.createElement('span', { 'aria-hidden': 'true', style: {
+      display: 'inline-block', lineHeight: 1.02, padding: '0 .25em .06em', background: w.c, color: '#141414', whiteSpace: 'nowrap',
+      clipPath: 'inset(0)', width: live && em && em[wi] > 0 ? `${em[wi] + 0.5}em` : 'auto', verticalAlign: 'baseline',
+      transition: live ? 'background-color 450ms ease, width 650ms cubic-bezier(.34,1.45,.64,1)' : 'none'
+    } }, letters);
+  }
+  renderVals() {
+    const D = { fe: ['Front-end', '#B8FF60', 'FRONT-END'], wp: ['WordPress', '#7FE7FF', 'WORDPRESS'], sh: ['Shopify', '#FFB86B', 'SHOPIFY'], ot: ['Other', '#D6D1C4', 'OTHER'] };
+    const T = { client: 'Client', employer: 'Employer', own: 'Own tool', demo: 'Demo' };
+    const P = [
+      ['Zarrar Cooling Services', ['fe'], 'Solo full-stack build — public site plus admin, technician and branch panels', 'client', 'case'],
+      ['Ghost Digital', ['wp'], 'Agency site', 'employer', 'live'],
+      ['GDDLTD', ['fe'], 'React development', 'employer', 'live'],
+      ['Aerosoft Studio', ['sh'], 'Theme customisation, product setup, fulfilment workflow', 'employer', 'case'],
+      ['Toiyabe', ['fe'], 'Page redesigns, new pages, admin UI fixes', 'client', 'live'],
+      ['Sterlington Law', ['wp'], 'Redesign on a custom ACF theme; SEO and Search Console', 'client', 'case'],
+      ['HiFi Consultants', ['sh'], 'Catalogue and pricing', 'client', 'live'],
+      ['My Hair Shop', ['wp'], 'WooCommerce store — scope [PLACEHOLDER]', 'client', 'live'],
+      ['EE Glazing', ['wp'], 'Design and build on Elementor', 'client', 'live'],
+      ['CoDev', ['wp'], 'Rebuilt an existing site as a custom theme', 'client', 'live'],
+      ['InCloud Data', ['ot'], 'Restored a downed ASP.NET site from backup and relaunched it', 'client', 'live', 'ASP.NET'],
+      ['Axie Consulting', ['ot'], 'Company site — platform [PLACEHOLDER]', 'employer', 'live'],
+      ['Senate of Pakistan & SCO', ['fe'], 'Pages and components, as part of a team', 'employer', 'live'],
+      ['Headless WordPress + React', ['wp', 'fe'], 'Technical demo — headless WP API feeding a React front-end, run locally', 'demo', 'none']
+    ];
+    const base = P.map(r => ({
+      name: r[0], ks: r[1], role: r[2], tk: r[3], type: T[r[3]], lkKind: r[4],
+      chips: r[1].map(k => ({ l: k === 'ot' && r[5] ? r[5] : D[k][2], c: D[k][1] })),
+      isCase: r[4] === 'case', isLive: r[4] === 'live', isNone: r[4] === 'none',
+      lk: r[4] === 'case' ? 'Case study →' : r[4] === 'live' ? 'Live ↗' : 'No link', lkc: r[4] === 'none' ? '#6E6B64' : '#141414'
+    }));
+    const deco = (rows, h, onEnter) => rows.map((r, i) => ({ ...r, bg: i === h ? '#141414' : 'transparent', fg: i === h ? '#F2EFE6' : '#141414', sub: i === h ? '#D6D1C4' : '#6E6B64', enter: () => onEnter(i) }));
+    const mk = fid => {
+      const f = this.state.wf[fid];
+      const setF = patch => this.setState(s => ({ wf: { ...s.wf, [fid]: { ...s.wf[fid], ...patch } } }));
+      const rows = base.filter(r => (f.d === 'all' || r.ks.includes(f.d)) && (!f.t || r.tk === f.t));
+      return {
+        dchips: ['all', 'fe', 'wp', 'sh'].map(k => ({ label: k === 'all' ? 'All' : D[k][0], dc: k === 'all' ? '#141414' : D[k][1], on: f.d === k, off: f.d !== k, pick: () => setF({ d: k, h: -1 }) })),
+        tchips: ['client', 'employer', 'own', 'demo'].map(k => ({ label: T[k], on: f.t === k, off: f.t !== k, pick: () => setF({ t: f.t === k ? null : k, h: -1 }) })),
+        rows: deco(rows, f.h, i => setF({ h: i })), hasRows: rows.length > 0, empty: rows.length === 0,
+        filtered: f.d !== 'all' || !!f.t, countTxt: `Showing ${rows.length} of ${P.length}`,
+        emptyTxt: [f.d !== 'all' ? D[f.d][0] : null, f.t ? T[f.t] : null].filter(Boolean).join(' · '),
+        clear: () => setF({ d: 'all', t: null, h: -1 }), leave: () => setF({ h: -1 })
+      };
+    };
+    const homeRow = id => deco(base.slice(0, 6), this.state.hh[id], i => this.setState(s => ({ hh: { ...s.hh, [id]: i } })));
+    const G = [
+      { p: 'Google IT Automation with Python', iss: 'Google · Coursera', items: ['Crash Course on Python', 'Using Python to Interact with the Operating System', 'Introduction to Git and GitHub', 'Troubleshooting and Debugging Techniques', 'Configuration Management and the Cloud', 'Automating Real-World Tasks with Python'] },
+      { p: 'PCAP — Python programming', iss: 'OpenEDG Python Institute', items: ['Python Essentials 1', 'Python Essentials 2', 'PCAP – Certified Associate in Python Programming'] },
+      { p: 'WordPress guided projects', iss: 'Coursera Project Network', items: ['[PLACEHOLDER: guided project title]', '[PLACEHOLDER: guided project title]', '[PLACEHOLDER: guided project title]'] }
+    ];
+    const nCert = G.reduce((a, g) => a + g.items.length, 0);
+    const groups = G.map(g => ({ p: g.p, meta: `${g.items.length} · ${g.iss}`, items: g.items.map(t => ({ t, iss: g.iss, y: '[PLACEHOLDER: year]' })) }));
+    const sk = (id, w, label) => {
+      const open = this.state.so[id];
+      return { w, label, open, groups, listId: 'certs-' + id, exp: open ? 'true' : 'false', tlabel: open ? 'Show fewer' : `All certificates (${nCert})`, ticon: open ? '−' : '+', toggle: () => this.setState(s => ({ so: { ...s.so, [id]: !s.so[id] } })) };
+    };
+    const m = this.state.motion;
+    const stat = this.wordEl(true);
+    const mkStatic = (wi, cap, n) => React.createElement('span', { style: { display: 'inline-block', lineHeight: 1.02, padding: '0 .25em .06em', background: this.W[wi].c, color: '#141414', letterSpacing: '-.02em' } }, this.W[wi].t);
+    return {
+      total: P.length, showGuides: this.props.showGuides ?? true,
+      motionOn: m ? 'true' : 'false', motionLabel: m ? 'Motion: On' : 'Motion: Off', motionShort: m ? 'MOTION ON' : 'MOTION OFF',
+      toggleMotion: () => this.setState(s => ({ motion: !s.motion, wi: 0, ph: 'in' })),
+      featured: [
+        { name: 'Zarrar Cooling Services', k: 'fe', cat: 'React + Supabase · Full-stack', role: 'Solo — planning, UI/UX, front-end, back-end', sum: 'Public site plus admin, technician and branch panels. Converted from single-tenant (v1) to multi-tenant (v2) with row-level security. Ongoing maintenance.' },
+        { name: 'Aerosoft Studio', k: 'sh', cat: 'Shopify · Contract', role: 'Theme customisation, product setup, fulfilment workflow', sum: 'Order-fulfilment workflow: label generation, picking, packing, shipping, returns, damaged orders and payment gateways.' },
+        { name: 'Sterlington Law', k: 'wp', cat: 'WordPress · Redesign', role: 'Custom ACF theme, image optimisation, SEO, Search Console', sum: 'Redesign on a custom theme built with ACF; image optimisation, SEO and Google Search Console set-up. Ongoing maintenance.' }
+      ].map(p => ({ ...p, dc: D[p.k][1], disc: D[p.k][2] })),
+      workFrames: [
+        { w: 1440, full: true, label: '1440 — All · row hover on “GDDLTD” · “Headless WordPress + React” is the no-link row', ...mk('w1') },
+        { w: 1280, full: true, label: '1280 — WordPress + Client selected', ...mk('w2') },
+        { w: 1280, full: false, label: '1280 — empty state (Shopify + Own tool) · covers and footer cropped', ...mk('w3') }
+      ],
+      mw: mk('m'),
+      homeFrames: [
+        { w: 1440, label: '1440 — row hover shown', rows: homeRow('h1'), leave: () => this.setState(s => ({ hh: { ...s.hh, h1: -1 } })) },
+        { w: 1280, label: '1280', rows: homeRow('h2'), leave: () => this.setState(s => ({ hh: { ...s.hh, h2: -1 } })) }
+      ],
+      homeMRows: base.slice(0, 6),
+      skillFrames: [sk('s1', 1440, '1440 — collapsed'), sk('s2', 1440, '1440 — expanded'), sk('s3', 1280, '1280 — expanded')],
+      mSkillFrames: [sk('m1', 375, '375 — collapsed'), sk('m2', 375, '375 — expanded')],
+      heroFrames: [
+        { w: 1440, h: 900, label: '1440 × 900', word: this.wordEl(false) },
+        { w: 1280, h: 800, label: '1280 × 800 — both buttons above the fold', word: this.wordEl(false) },
+        { w: 1280, h: 800, label: '1280 × 800 — reduced motion: fixed on “WordPress”, no movement', word: stat }
+      ],
+      wordM: this.wordEl(false),
+      heroBoard: [
+        { n: 'REST · WordPress / cyan', cap: 'Block hugs the word with 0.25em side padding. Square corners, ink text.', el: mkStatic(0) },
+        { n: 'OUT · letters exit up, last letter first', cap: 'Each letter slides up out of the block mask, 25 ms apart from the end of the word.', el: mkStatic(0) },
+        { n: 'IN · Shopify / amber', cap: 'New letters rise from below, last first. Width springs to fit; colour crossfades over 450 ms.', el: mkStatic(1) },
+        { n: 'NEXT · front-end / lime', cap: 'Cycle repeats every ~2.6 s. Lines 2 and 3 never move: only line 1 changes width.', el: mkStatic(2) }
+      ],
+      sentMsg: this.state.sent ? 'Thanks — message queued. [PLACEHOLDER: form endpoint]' : '',
+      submit: e => { e.preventDefault(); this.setState({ sent: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

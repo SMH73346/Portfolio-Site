@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hero A3 refined skills globe, laptop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#141414}a:hover{color:#141414}
+a.cta:hover{box-shadow:5px 5px 0 #B8FF60}
+a.lnk:hover{text-decoration-thickness:3px}
+a:focus-visible,button:focus-visible{outline:2px solid #141414;outline-offset:3px}
+</style>
+</helmet>
+<div style="width: 1366px; height: 768px; box-sizing: border-box; background: #F2EFE6; color: #141414; font-family: 'Inter', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<header style="padding: 20px 64px 0">
+<nav aria-label="Primary" style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #141414; padding-bottom: 12px">
+<a href="#top" style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1; letter-spacing: -0.01em; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px">Syed Muhammad Hussain</a>
+<div style="display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
+<a href="#story" style="text-decoration: none">Story</a>
+<a href="#work" style="text-decoration: none">Work</a>
+<a href="#notes" style="text-decoration: none">Notes</a>
+<a href="#contact" style="text-decoration: none">Contact</a>
+<button type="button" onClick="{{ toggle }}" aria-pressed="true" style="{{ motionStyle }}">{{ motionLabel }}</button>
+</div>
+</nav>
+</header>
+<main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 64px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 8px">
+<div style="display: flex; align-items: center; gap: 20px">
+<sc-for list="{{ legend }}" as="g" hint-placeholder-count="5">
+<button type="button" onMouseEnter="{{ g.enter }}" onMouseLeave="{{ g.leave }}" onFocus="{{ g.enter }}" onBlur="{{ g.leave }}" style="{{ g.style }}"><span aria-hidden="true" style="{{ g.sw }}"></span>{{ g.label }}</button>
+</sc-for>
+</div>
+<span style="display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border: 1px solid #141414; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap"><span aria-hidden="true" style="{{ dotStyle }}"></span>Open to remote roles and freelance projects</span>
+</div>
+<div style="flex-grow: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 26px">
+<h1 style="margin: 0; font-size: 80px; line-height: 0.98; font-weight: 600; letter-spacing: -0.045em"><span style="position: relative; display: inline-block"><span aria-hidden="true" style="{{ underStyle }}"></span><span style="position: relative">Front-end</span></span><br>development,<br>done <em style="font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 96px; letter-spacing: -0.02em">properly</em>.</h1>
+<p style="margin: 0; max-width: 500px; font-size: 18px; line-height: 1.5">3.5+ years building fast, well-made websites across <span style="white-space: nowrap">front-end</span>, WordPress and Shopify.</p>
+<div style="display: flex; align-items: center; gap: 26px">
+<a class="cta" href="#work" style="display: inline-flex; align-items: center; height: 52px; padding: 0 26px; background: #141414; color: #F2EFE6; font-size: 15px; font-weight: 600; text-decoration: none">Explore Projects</a>
+<a class="lnk" href="#contact" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px">Let's Work Together <span aria-hidden="true">→</span></a>
+</div>
+</div>
+<div style="display: flex; justify-content: flex-end; padding-bottom: 32px">
+<div onPointerDown="{{ onDown }}" onPointerMove="{{ onMove }}" onPointerUp="{{ onUp }}" onPointerLeave="{{ onLeave }}" style="position: relative; width: 595px; height: 569px; flex-shrink: 0; touch-action: none; user-select: none; cursor: grab; background-image: radial-gradient(rgba(20,20,20,0.16) 1px, transparent 1.3px); background-size: 18px 18px">
+<sc-for list="{{ wire }}" as="w" hint-placeholder-count="12">
+<div aria-hidden="true" style="{{ w.style }}"></div>
+</sc-for>
+<ul aria-label="Skills" style="margin: 0; padding: 0; list-style: none">
+<sc-for list="{{ tags }}" as="t" hint-placeholder-count="26">
+<li style="{{ t.li }}"><button type="button" ref="{{ t.ref }}" tabIndex="{{ t.tab }}" onMouseEnter="{{ t.enter }}" onMouseLeave="{{ t.leave }}" onFocus="{{ t.enter }}" onBlur="{{ t.leave }}" onClick="{{ t.click }}" style="{{ t.btn }}">{{ t.label }}</button></li>
+</sc-for>
+</ul>
+<div style="position: absolute; left: 0; right: 0; top: 551px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #141414; pointer-events: none"><span aria-live="polite" style="background: #F2EFE6; padding: 2px 8px"><span style="{{ capStyle }}">{{ capMain }}</span><span style="{{ hintStyle }}"> · drag to spin</span></span></div>
+</div>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(20,20,20,0.3); padding: 12px 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #6E6B64">
+<span>Lahore, Pakistan · UTC+5</span>
+<span>Scroll ↓</span>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1366,"height":768}}'>
+class Component extends DCLogic {
+init() {
+if (this.ready) return;
+this.ready = true;
+this.R = 230; this.CX = 300; this.CY = 275; this.MOBILE = false;
+this.SK = [["WordPress", "wp", 1, "Custom themes and redesigns"], ["Shopify", "sh", 1, "Full store builds and custom sections"], ["Next.js", "fe", 1, ""], ["React", "fe", 1, "Admin panels and dashboards"], ["Elementor", "wp", 1, "Static pages on Sterlington Law"], ["HTML", "fe", 1, "Semantic, responsive pages"], ["CSS", "fe", 2, "Responsive layouts"], ["Sass", "fe", 2, ""], ["JavaScript", "fe", 2, "Interactive front-ends and Shopify sections"], ["TypeScript", "fe", 2, "Typed React interfaces"], ["PHP", "wp", 2, "Custom WordPress themes"], ["ACF", "wp", 2, "Content the client's team can edit"], ["Supabase", "be", 3, "Back-end of the ZCS work-order portal"], ["PostgreSQL", "be", 3, "Row-level security per region"], ["Data migrations", "be", 3, "One head office to multi-region"], ["Node.js", "be", 3, "Dropshipping order dashboard"], ["Express.js", "be", 3, ""], ["Image optimisation", "ot", 3, "WebP and lazy loading"], ["Technical SEO", "ot", 3, "Search visibility for client sites"], ["Google Search Console", "ot", 3, "Monitoring an image-heavy site"], ["UI/UX design", "ot", 3, "Planned and designed the ZCS portal"], ["Photoshop", "ot", 3, "Graphic design since 2020"], ["Illustrator", "ot", 3, "Graphic design since 2020"], ["Git", "ot", 3, "Daily use"], ["Webpack", "ot", 3, ""], ["Python", "ot", 3, "Scripting and automation"]]; this.PTS = [[-0.3714, 0.3464, -0.8614], [-0.0496, -0.3251, -0.9444], [-0.2972, 0.915, 0.2727], [-0.5379, -0.2395, 0.8082], [0.1765, 0.7832, -0.5962], [-0.8901, -0.4218, 0.1726], [-0.2485, 0.4497, 0.8579], [-0.734, 0.6262, -0.263], [-0.8697, 0.2951, 0.3955], [-0.8673, -0.0765, -0.4919], [0.4314, 0.8967, 0.0991], [0.3763, 0.0419, 0.9255], [-0.2617, -0.9615, -0.0835], [0.2318, -0.8846, 0.4046], [-0.5233, -0.5769, -0.6271], [-0.4571, -0.7749, 0.4366], [0.0109, -0.52, 0.8541], [0.1294, -0.8077, -0.5752], [0.4068, 0.6338, 0.6579], [0.4159, 0.1923, -0.8888], [0.976, -0.0385, -0.2146], [0.7599, -0.2964, 0.5785], [0.7499, -0.6538, 0.1009], [0.7213, 0.5517, -0.4187], [0.8813, 0.3462, 0.3218], [0.6423, -0.4231, -0.6391]];
+this.FILL = { fe: '#B8FF60', wp: '#7FE7FF', sh: '#FFB86B', be: '#E2DFD4', ot: '#FFFFFF' };
+this.CATS = [["fe", "Front-end"], ["wp", "WordPress"], ["sh", "Shopify"], ["be", "Back-end"], ["ot", "Tools & care"]];
+var self = this;
+this.cent = {};
+this.CATS.forEach(function (c) { var x = 0, y = 0, z = 0; self.SK.forEach(function (s, i) { if (s[1] === c[0]) { x += self.PTS[i][0]; y += self.PTS[i][1]; z += self.PTS[i][2]; } }); var m = Math.sqrt(x * x + y * y + z * z) || 1; self.cent[c[0]] = [x / m, y / m, z / m]; });
+this.M = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+for (var k = 0; k < 80; k++) this.steer('fe', 0.3);
+this.M = this.mul(this.rx(-0.18), this.mul(this.ry(0.4), this.M));
+this.wx = 0; this.wy = 0; this.drag = false; this.lx = 0; this.ly = 0; this.rel = -9999; this.now = 0;
+this.px = 0; this.py = 0; this.tx = 0; this.ty = 0; this.hover = -1; this.leg = null; this.t = 99; this.under = true; this.used = false; this.f = 0;
+this.motion = !(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+this.onDown = function (e) { self.drag = true; self.used = true; self.lx = e.clientX; self.ly = e.clientY; self.hover = -1; self.bump(); };
+this.onMove = function (e) {
+var b = e.currentTarget.getBoundingClientRect(), k = b.width / 595;
+if (self.drag) { var dx = (e.clientX - self.lx) / k, dy = (e.clientY - self.ly) / k; self.lx = e.clientX; self.ly = e.clientY; self.wy = dx / self.R; self.wx = -dy / self.R; self.M = self.mul(self.rx(self.wx), self.mul(self.ry(self.wy), self.M)); self.bump(); }
+else if (!self.MOBILE) { self.px = (e.clientX - b.left) / b.width - 0.5; self.py = (e.clientY - b.top) / b.height - 0.5; }
+};
+this.onUp = function () { if (self.drag) { self.drag = false; self.rel = self.now; if (!self.motion) { self.wx = 0; self.wy = 0; } } };
+this.onLeave = function () { self.onUp(); self.px = 0; self.py = 0; };
+this.toggle = function () { self.motion = !self.motion; self.under = true; self.t = 99; self.wx = 0; self.wy = 0; self.tx = 0; self.ty = 0; self.bump(); };
+this.th = this.SK.map(function (s, i) { return {
+enter: function () { if (!self.drag && !self.MOBILE) { self.hover = i; self.used = true; self.bump(); } },
+leave: function () { if (self.hover === i && !self.MOBILE) { self.hover = -1; self.bump(); } },
+click: function () { self.used = true; self.hover = (self.hover === i && self.MOBILE) ? -1 : i; self.bump(); } }; });
+this.els = {}; this.meas = {}; this.fc = 0;
+this.refs = this.SK.map(function (s, i) { return function (el) { self.els[i] = el; }; });
+this.lh = {};
+this.CATS.forEach(function (c) { self.lh[c[0]] = { enter: function () { self.leg = c[0]; self.used = true; if (!self.motion) { for (var k = 0; k < 60; k++) self.steer(c[0], 0.3); } self.bump(); }, leave: function () { if (self.leg === c[0]) { self.leg = null; self.rel = self.now; self.bump(); } } }; });
+}
+mul(a, b) { var r = []; for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) r.push(a[i * 3] * b[j] + a[i * 3 + 1] * b[3 + j] + a[i * 3 + 2] * b[6 + j]); return r; }
+ry(a) { var c = Math.cos(a), s = Math.sin(a); return [c, 0, s, 0, 1, 0, -s, 0, c]; }
+rx(a) { var c = Math.cos(a), s = Math.sin(a); return [1, 0, 0, 0, c, -s, 0, s, c]; }
+app(m, v) { return [m[0] * v[0] + m[1] * v[1] + m[2] * v[2], m[3] * v[0] + m[4] * v[1] + m[5] * v[2], m[6] * v[0] + m[7] * v[1] + m[8] * v[2]]; }
+steer(cat, k) {
+var v = this.app(this.M, this.cent[cat]);
+this.M = this.mul(this.ry(-k * Math.atan2(v[0], v[2])), this.M);
+v = this.app(this.M, this.cent[cat]);
+this.M = this.mul(this.rx(k * Math.atan2(v[1], v[2])), this.M);
+}
+bump() { this.f += 1; this.setState({ f: this.f }); }
+measure() {
+var ch = false;
+for (var i = 0; i < this.SK.length; i++) { var el = this.els[i]; if (el && el.offsetWidth) { var m = this.meas[i]; if (!m || m[0] !== el.offsetWidth || m[1] !== el.offsetHeight) { this.meas[i] = [el.offsetWidth, el.offsetHeight]; ch = true; } } }
+return ch;
+}
+componentDidMount() {
+this.init();
+var self = this, last = 0;
+if (this.motion) { this.t = 0; this.under = false; }
+var tick = function (now) {
+var dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now; self.now = now;
+self.fc += 1;
+if (self.fc % 15 === 1 && self.measure() && !self.motion) self.bump();
+if (self.motion) {
+self.t += dt;
+if (!self.under && self.t > 1.9) self.under = true;
+if (self.leg) { self.steer(self.leg, 0.09); self.wx = 0; self.wy = 0; }
+else if (!self.drag && self.hover < 0) {
+if (now - self.rel > 2000) { self.wy += (0.0014 - self.wy) * 0.03; self.wx += (0 - self.wx) * 0.05; }
+else { self.wx *= 0.95; self.wy *= 0.95; }
+self.M = self.mul(self.rx(self.wx), self.mul(self.ry(self.wy), self.M));
+}
+self.tx += (self.py * -0.16 - self.tx) * 0.08; self.ty += (self.px * 0.16 - self.ty) * 0.08;
+self.bump();
+}
+self.raf = requestAnimationFrame(tick);
+};
+this.raf = requestAnimationFrame(tick);
+}
+componentWillUnmount() { if (this.raf) cancelAnimationFrame(this.raf); }
+renderVals() {
+this.init();
+var self = this, R = this.R, CX = this.CX, CY = this.CY, ink = '#141414';
+var Vm = this.mul(this.rx(this.tx), this.mul(this.ry(this.ty), this.M));
+var FS = {"1": 18, "2": 15.5, "3": 13.5}, PD = {"1": "9px 15px", "2": "6px 11px", "3": "4px 9px"}, PN = {"1": [9, 15], "2": [6, 11], "3": [4, 9]};
+var pre = this.SK.map(function (s, i) {
+var p = self.app(Vm, self.PTS[i]), z = p[2], sc = (s[2] === 3 ? 0.96 + 0.04 * (z + 1) / 2 : 0.84 + 0.16 * (z + 1) / 2) * (i === self.hover ? 1.1 : 1);
+var m = self.meas[i], bw = m ? m[0] : s[0].length * FS[s[2]] * 0.63 + 2 * PN[s[2]][1] + 3, bh = m ? m[1] : FS[s[2]] * 1.2 + 2 * PN[s[2]][0] + 3;
+var x = CX + p[0] * R, y = CY + p[1] * R, sh = (z > 0.4 || i === self.hover) ? 6 : 2;
+return { i: i, z: z, l: x - bw * sc / 2, r: x + bw * sc / 2 + sh, t: y - bh * sc / 2, b: y + bh * sc / 2 + sh };
+});
+var yielded = {}, kept = [];
+pre.filter(function (q) { return q.z > -0.1; }).sort(function (a, b) { return (b.i === self.hover ? 9 : b.z) - (a.i === self.hover ? 9 : a.z); }).forEach(function (q) {
+var hit = q.i !== self.hover && kept.some(function (k) { return q.l < k.r && k.l < q.r && q.t < k.b && k.t < q.b; });
+if (hit) yielded[q.i] = 1; else kept.push(q);
+});
+var hc = this.hover >= 0 ? this.SK[this.hover][1] : this.leg;
+var hasDesc = this.hover >= 0 && this.SK[this.hover][3] !== '';
+var MO = this.motion;
+var tags = this.SK.map(function (s, i) {
+var p = self.app(Vm, self.PTS[i]), z = p[2], x = CX + p[0] * R, y = CY + p[1] * R;
+var e = Math.max(0, Math.min(1, (self.t - i * 0.035) / 1.2)); e = 1 - Math.pow(1 - e, 3);
+if (e < 1) { var sx = 70 + ((i * 0.6180339) % 1) * (595 - 140), sy = 40 + ((i * 0.3819660 + 0.3) % 1) * (2 * CY - 80); x = sx + (x - sx) * e; y = sy + (y - sy) * e; }
+var band = z > 0.4 ? 2 : (z > -0.1 ? 1 : (z > -0.45 ? 0 : -1));
+var yl = yielded[i] === 1;
+if (yl) band = 0;
+var op = band === 2 ? 1 : (band === 1 ? 0.7 : (band === 0 ? 0.3 : 0));
+var hi = self.hover === i;
+if (hc && band >= 0) op = s[1] === hc ? 1 : 0.3;
+if (hi) op = 1;
+var d = (z + 1) / 2, sc = s[2] === 3 ? 0.96 + 0.04 * d : 0.84 + 0.16 * d;
+var li = { position: 'absolute', left: 0, top: 0, transform: 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-50%,-50%) scale(' + sc.toFixed(3) + ')', opacity: (op * e).toFixed(2), zIndex: hi ? 3000 : Math.round((z + 1) * 400), visibility: band < 0 ? 'hidden' : 'visible', pointerEvents: (band >= 1 || yl) ? 'auto' : 'none', transition: MO ? 'opacity 220ms linear' : 'none' };
+var dimmed = !!hc && s[1] !== hc && !hi;
+var sh = dimmed ? 0 : (band === 2 || hi ? 6 : (band === 1 ? 2 : 0));
+var btn = { fontFamily: "'JetBrains Mono', monospace", fontSize: FS[s[2]] + 'px', fontWeight: s[2] === 1 ? 700 : (s[2] === 2 ? 500 : 400), letterSpacing: '0.03em', lineHeight: 1.2, whiteSpace: 'nowrap', color: ink, margin: 0, borderRadius: 0, cursor: 'pointer', padding: PD[s[2]], background: self.FILL[s[1]], border: (s[2] === 1 ? 1.5 : 1) + 'px solid ' + ink, boxShadow: sh ? sh + 'px ' + sh + 'px 0 ' + ink : 'none', transform: hi ? 'scale(1.1)' : 'scale(1)', transition: MO ? 'transform 200ms cubic-bezier(0.2,0.8,0.2,1), box-shadow 200ms linear' : 'none' };
+var h = self.th[i];
+return { label: s[0], li: li, btn: btn, ref: self.refs[i], yl: yl, styled: band >= 1, box: pre[i], tab: (band >= 1 || yl) ? 0 : -1, enter: h.enter, leave: h.leave, click: h.click };
+});
+var wire = [];
+var ell = function (c, n, r, border) {
+var cc = self.app(Vm, c), nn = self.app(Vm, n), w = Math.max(0.5, r * Math.abs(nn[2]));
+wire.push({ style: { position: 'absolute', left: (CX + cc[0] * R - w).toFixed(1) + 'px', top: (CY + cc[1] * R - r).toFixed(1) + 'px', width: (2 * w).toFixed(1) + 'px', height: (2 * r).toFixed(1) + 'px', boxSizing: 'border-box', borderRadius: '50%', border: border, transform: 'rotate(' + Math.atan2(nn[1], nn[0]).toFixed(4) + 'rad)', pointerEvents: 'none' } });
+};
+[-0.866, -0.5, 0, 0.5, 0.866].forEach(function (y0) { ell([0, y0, 0], [0, 1, 0], R * Math.sqrt(1 - y0 * y0), '1px solid rgba(20,20,20,0.11)'); });
+for (var k = 0; k < 3; k++) ell([0, 0, 0], [Math.cos(k * Math.PI / 3), 0, Math.sin(k * Math.PI / 3)], R, '1px solid rgba(20,20,20,0.11)');
+wire.push({ style: { position: 'absolute', left: (CX - R) + 'px', top: (CY - R) + 'px', width: (2 * R) + 'px', height: (2 * R) + 'px', boxSizing: 'border-box', borderRadius: '50%', border: '1.5px solid rgba(20,20,20,0.5)', pointerEvents: 'none' } });
+var legend = this.CATS.map(function (c) { var on = !hc || hc === c[0]; return { label: c[1], enter: self.lh[c[0]].enter, leave: self.lh[c[0]].leave, sw: { width: '12px', height: '12px', boxSizing: 'border-box', background: self.FILL[c[0]], border: '1px solid ' + ink, display: 'inline-block' }, style: { display: 'inline-flex', alignItems: 'center', gap: '8px', minHeight: '32px', padding: '0 2px', margin: 0, border: 0, background: 'transparent', cursor: 'pointer', fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: ink, opacity: on ? 1 : 0.35, borderBottom: hc === c[0] ? '2px solid ' + ink : '2px solid transparent', transition: MO ? 'opacity 200ms linear' : 'none' } }; });
+var pulse = this.motion ? ((this.t === 99 ? 0 : this.t) % 1.8) / 1.8 : 0;
+return {
+tags: tags, wire: wire, legend: legend, capMain: hasDesc ? this.SK[this.hover][3] : '26 skills', capStyle: { fontWeight: hasDesc ? 500 : 700 },
+onDown: this.onDown, onMove: this.onMove, onUp: this.onUp, onLeave: this.onLeave, toggle: this.toggle,
+motionLabel: this.motion ? 'MOTION: ON' : 'MOTION: OFF',
+motionStyle: { height: '36px', padding: '0 16px', borderRadius: '999px', cursor: 'pointer', fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', fontWeight: 700, letterSpacing: '0.08em', background: this.motion ? ink : 'transparent', color: this.motion ? '#F2EFE6' : ink, border: '1.5px solid ' + ink },
+underStyle: { position: 'absolute', left: 0, bottom: '0.04em', height: '0.14em', background: '#B8FF60', width: this.under ? '100%' : '0%', transition: this.motion ? 'width 600ms cubic-bezier(0.2,0.8,0.2,1)' : 'none' },
+hintStyle: { opacity: (this.used || this.hover >= 0) ? 0 : 1, transition: this.motion ? 'opacity 400ms linear' : 'none' },
+dotStyle: { width: '10px', height: '10px', boxSizing: 'border-box', borderRadius: '50%', background: '#B8FF60', border: '1px solid ' + ink, display: 'inline-block', boxShadow: this.motion ? '0 0 0 ' + (pulse * 6).toFixed(1) + 'px rgba(20,20,20,' + ((1 - pulse) * 0.35).toFixed(2) + ')' : 'none' }
+};
+}
+}
+</script>
+</body>
+</html>

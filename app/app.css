@@ -1,0 +1,1460 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* shadcn components ship `dark:` classes. Folio has no dark theme, so bind the
+   variant to a `.dark` class that is never applied (otherwise it would follow
+   the OS setting). */
+@custom-variant dark (&:is(.dark *));
+
+/* ---------------------------------------------------------------------------
+   Folio tokens. Source of truth: `portfolio design v2/FOLIO.dc.html`.
+   Hex values are the design's; OKLCH is the converted value we ship.
+   Contrast ratios are listed in README.md.
+   ------------------------------------------------------------------------ */
+:root {
+  /* Paper & ink */
+  --paper: oklch(95.2% 0.0124 91.52); /* #F2EFE6  page background */
+  --paper-raised: oklch(98.45% 0.0067 97.35); /* #FBFAF5  sheet / card surface */
+  --paper-shade: oklch(90.3% 0.0151 94.21); /* #E2DFD4  sheet underside, hard offset shadow */
+  --ink: oklch(19.13% 0 0); /* #141414  text, fills, focus */
+  --caption: oklch(52.83% 0.0114 87.52); /* #6E6B64  captions; AA on paper + paper-raised only */
+  --rule: oklch(86.11% 0.0185 89.37); /* #D6D1C4  decorative hairlines (not for UI borders) */
+
+  /* Discipline fills. FILLS ONLY, always with ink text. Never text on paper. */
+  --lime: oklch(92.25% 0.2009 130.03); /* #B8FF60  Front-End */
+  --cyan: oklch(87.38% 0.1021 214.52); /* #7FE7FF  WordPress */
+  --amber: oklch(83.38% 0.1249 66.88); /* #FFB86B  Shopify */
+
+  /* Error: dark riso red. Text/borders on paper or paper-raised (≥ 6.2:1).
+     Never the only signal: every error state also carries text. */
+  --error: oklch(48% 0.17 27); /* ≈ #A92321 */
+
+  /* Shape. The design is square-cornered; pills only for chips/toggles. */
+  --radius: 0rem;
+  --radius-pill: 9999px;
+
+  /* Focus: 2px ink outline, offset 3px (design `style-focus`). */
+  --focus-width: 2px;
+  --focus-offset: 3px;
+
+  /* Layout: 18px mobile gutter → 64px desktop; 96px section rhythm. */
+  --gutter: clamp(1.125rem, 0.3rem + 3.5vw, 4rem);
+  --section-space: clamp(4rem, 2.5rem + 5vw, 6rem);
+  /* SiteNav height, so the hero fills the first screen (compact masthead,
+     D44: 20px top + 44px row + 12px + 1px rule). */
+  --nav-h: 4.8125rem;
+  /* Folded paper corner (sheet-fold), as a share of the sheet width. */
+  --sheet-curl: 24%;
+
+  /* Motion (D28: CSS transitions keyed off data attributes). From FOLIO
+     Contact Motion.dc.html and ContactForm.dc.html. */
+  --ease-print: cubic-bezier(0.2, 0.8, 0.2, 1); /* entrances, underline draw */
+  --ease-fold: cubic-bezier(0.45, 0, 0.2, 1); /* envelope flap */
+  --ease-stamp: cubic-bezier(0.34, 1.6, 0.64, 1); /* seal stamp (overshoot) */
+  --dur-ink: 90ms; /* a word inks in */
+  --dur-stamp: 250ms;
+  --dur-fade: 300ms;
+  --dur-draw: 320ms; /* field underline */
+  --dur-fold: 450ms;
+  --dur-card: 500ms;
+  --step-word: 90ms; /* headline words, one after another */
+  /* Site-wide motion (T-026; the FOLIO motion-language canvas). */
+  --ease-exit: cubic-bezier(0.55, 0, 0.75, 0.2); /* things leaving */
+  --ease-rule: cubic-bezier(0.3, 0.3, 0.4, 1); /* How I work rule: near-even speed */
+  --dur-press: 70ms;
+  --dur-hover: 150ms;
+  --dur-band: 240ms;
+  --dur-lift: 250ms;
+  --dur-rule: 700ms;
+  --step-print: 60ms; /* section-heading words; certificate cards */
+  --dur-rise: 320ms; /* certificate cards rise in (FOLIO Certificates 1a) */
+  --dur-drop: 420ms; /* 404 sheet drops onto the page (FOLIO 404 Concepts 1, K1) */
+
+  /* shadcn semantic tokens → Folio */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper-raised);
+  --card-foreground: var(--ink);
+  --popover: var(--paper-raised);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--paper-shade);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-shade);
+  --muted-foreground: var(--caption);
+  --accent: var(--lime);
+  --accent-foreground: var(--ink);
+  --destructive: var(--error); /* invalid fields, error text, destructive actions */
+  --destructive-foreground: var(--paper);
+  --border: var(--rule);
+  --input: var(--ink);
+  --ring: var(--ink);
+}
+
+/* Metric-matched fallbacks, so text keeps its line breaks when the web fonts
+   swap in (no layout shift, e.g. the h1 on a slow connection). Measured in
+   Chrome against Instrument Serif, Inter Variable and JetBrains Mono Variable. */
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  src: local("Times New Roman"), local("TimesNewRomanPSMT");
+  size-adjust: 81.4%;
+  ascent-override: 121.6%;
+  descent-override: 38.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  font-style: italic;
+  src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT");
+  size-adjust: 86.1%;
+  ascent-override: 115%;
+  descent-override: 36%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 106.3%;
+  ascent-override: 91.3%;
+  descent-override: 22.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src: local("Courier New"), local("CourierNewPSMT");
+  size-adjust: 100%;
+  ascent-override: 102%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
+/* Static theme values (emitted as :root variables + utilities). */
+@theme {
+  /* Drop Tailwind's default palette: only Folio colours exist. */
+  --color-*: initial;
+
+  --font-display: "Instrument Serif", "Instrument Serif Fallback", ui-serif, Georgia, serif;
+  --font-sans: "Inter Variable", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono Fallback", ui-monospace,
+    "SFMono-Regular", Menlo, monospace;
+
+  /* Type scale (from the design: hero 46→120px, section 40→96px, etc.) */
+  --text-display: clamp(2.875rem, 1.3rem + 6.6vw, 7.5rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.02em;
+  /* Large headline, now the 404 page's (was the v1 hero's, D27; design 54px
+     at 375 → 112px at 1440). Line height 1.14 leaves room for its proof marks. */
+  --text-hero: clamp(3.375rem, 2.1rem + 5.45vw, 7rem);
+  --text-hero--line-height: 1.14;
+  --text-hero--letter-spacing: -0.02em;
+  --text-headline: clamp(2.5rem, 1.45rem + 4.4vw, 6rem);
+  --text-headline--line-height: 0.95;
+  --text-headline--letter-spacing: -0.02em;
+  --text-title: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem);
+  --text-title--line-height: 1.05;
+  /* Spread display line (design 32 → 56px) and item titles (21/22 → 28px). */
+  --text-spread: clamp(2rem, 1.5rem + 2.1vw, 3.5rem);
+  --text-spread--line-height: 1.02;
+  --text-subtitle: clamp(1.3125rem, 1.15rem + 0.55vw, 1.75rem);
+  --text-subtitle--line-height: 1.12;
+  /* Masthead name (D44; A3 mocks 30px at 1024, 34px at 1366). Shown from sm
+     up; below sm the SMH mark stands alone. Header, menu and footer (D45). */
+  --text-masthead: clamp(1.5rem, 0.9rem + 1.5vw, 2.125rem);
+  --text-masthead--line-height: 1;
+  --text-masthead--letter-spacing: -0.01em;
+  /* Home v2 headline (T-044; mocks: Inter, 46px at 360, 60px at 1024; weight 600
+     comes from font-semibold on the h1, which must beat the base h1 rule).
+     -lg is the two-equal-columns size (80px at 1366, scaling with the column). */
+  --text-hero-v2: clamp(2.875rem, 2.4rem + 2.11vw, 3.75rem);
+  --text-hero-v2--line-height: 0.98;
+  --text-hero-v2--letter-spacing: -0.045em;
+  --text-hero-v2-lg: clamp(4.5rem, 5.86vw, 6rem);
+  --text-hero-v2-lg--line-height: 0.98;
+  --text-hero-v2-lg--letter-spacing: -0.045em;
+  --text-lede: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+  --text-lede--line-height: 1.45;
+  --text-body: 1rem;
+  --text-body--line-height: 1.55;
+  /* Small body text (design 14px: How I work step text). */
+  /* Long-read body (case studies; design 16px phone → 18px desktop). */
+  --text-read: clamp(1rem, 0.93rem + 0.3vw, 1.125rem);
+  --text-read--line-height: 1.7;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.5;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.08em;
+  /* 12px, the site's text floor (T-054; was 11px). Same size as --text-label,
+     kept separate for its tighter tracking. */
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.4;
+  --text-micro--letter-spacing: 0.06em;
+
+  /* Home v2 skills-globe tag text (D43; from the mocks' FS maps). Mono tags;
+     the globe component picks the token per tier and breakpoint. Laptop: tier
+     1 / 2 / 3 = 18 / 15.5 / 13.5px. Tablet & phone show tiers 1–2 only: tier 1
+     = 15.5px (reuses --text-globe-2), tier 2 = 13px (--text-globe-2-sm). */
+  --text-globe-1: 1.125rem; /* 18px   — tier 1, laptop */
+  --text-globe-2: 0.96875rem; /* 15.5px — tier 2 laptop; tier 1 tablet/phone */
+  --text-globe-3: 0.84375rem; /* 13.5px — tier 3, laptop */
+  --text-globe-2-sm: 0.8125rem; /* 13px   — tier 2, tablet/phone */
+
+  /* Home v2 dot-grid tile size (D43). Here in static @theme, not @theme inline,
+     so it is emitted as a :root variable and can be read with
+     var(--background-size-globe-dots); the dot image itself (bg-globe-dots)
+     stays in @theme inline since it references --ink. */
+  --background-size-globe-dots: 18px 18px;
+  /* Home v2 tablet columns: text + fixed 470px globe track (grid-cols-hero-v2-tablet). */
+  --grid-template-columns-hero-v2-tablet: minmax(0, 1fr) 470px;
+
+  /* Certificate image frame (FOLIO Certificates.dc.html: aspect 1.3). */
+  --aspect-cert: 1.3;
+}
+
+/* Theme values that point at runtime variables. */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-shade: var(--paper-shade);
+  --color-ink: var(--ink);
+  --color-caption: var(--caption);
+  --color-rule: var(--rule);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-pill: var(--radius-pill);
+  /* True ellipse for any box (rounded-ellipse). Tailwind's rounded-full is a
+     huge px radius, which turns a thin box into a capsule, not an ellipse —
+     the globe's wire rings need 50%, as in the mock. */
+  --radius-ellipse: 50%;
+
+  --spacing-gutter: var(--gutter);
+  --spacing-section: var(--section-space);
+
+  --shadow-sheet: 10px 14px 0 var(--paper-shade);
+  /* Envelope flap fold depth (Contact; design 1600px desktop, 800px phone). */
+  --perspective-envelope: 1600px;
+  --perspective-envelope-sm: 800px;
+  /* Print-press button (Contact form): hard ink offset, 1px on press. */
+  --shadow-press: 2px 2px 0 var(--ink);
+  --shadow-press-sm: 1px 1px 0 var(--ink);
+  /* A certificate lying on its frame (follows the image, not the letterbox). */
+  --drop-shadow-print: 0 1px 2px color-mix(in oklch, var(--ink) 16%, transparent);
+  /* The hard sheet shadow as a filter, so it follows a clip-path (404 torn sheet). */
+  --drop-shadow-sheet: 10px 14px 0 var(--paper-shade);
+
+  /* Home v2 skills globe (D43). Built from --ink at low alpha so they track the
+     paper theme; the alphas match the mock's rgba(20,20,20, …) values. */
+  /* Faint dot grid behind the globe column (utility: bg-globe-dots). Mock:
+     radial-gradient(rgba(20,20,20,0.16) 1px, transparent 1.3px) on an 18px tile.
+     The tile size is --background-size-globe-dots in the static @theme block
+     above (it needs to be a readable :root var; this image references --ink so
+     it stays here, inline). */
+  --background-image-globe-dots: radial-gradient(color-mix(in oklch, var(--ink) 16%, transparent) 1px, transparent 1.3px);
+  /* Bottom-strip divider: ink at low opacity (utility: border-globe-divider). Mock: rgba(20,20,20,0.3). */
+  --color-globe-divider: color-mix(in oklch, var(--ink) 30%, transparent);
+  /* Wireframe (D43, step 6): parallels + meridians at ~11% ink (border-globe-wire);
+     the silhouette circle at ~50% (border-globe-wire-edge). Mock: rgba(20,20,20,0.11 / 0.5). */
+  --color-globe-wire: color-mix(in oklch, var(--ink) 11%, transparent);
+  --color-globe-wire-edge: color-mix(in oklch, var(--ink) 50%, transparent);
+  /* Text of a dimmed globe tag (middle / back band, yielded, or dimmed by a
+     hover). Only the tag's fill, border and shadow fade; its text stays AA:
+     ink 70% toward paper is >= 4.66:1 on every category fill faded over paper
+     (ink alone is >= 10.8:1). WCAG AA overrides spec §5's flat 30% fade. */
+  --color-globe-tag-dim: color-mix(in oklch, var(--ink) 70%, var(--paper));
+  /* Middle-band tag fills (T-051): solid, so a label behind is hidden rather
+     than showing through. Each is its category fill 70% toward paper, mixed in
+     sRGB — the colour the old 0.7 layer opacity gave over paper. Utilities:
+     bg-globe-mid-fe … -ot; border and 2px shadow: --color-globe-mid-ink.
+     Labels on them stay globe-tag-dim (README contrast table). */
+  --color-globe-mid-fe: color-mix(in srgb, var(--lime) 70%, var(--paper));
+  --color-globe-mid-wp: color-mix(in srgb, var(--cyan) 70%, var(--paper));
+  --color-globe-mid-sh: color-mix(in srgb, var(--amber) 70%, var(--paper));
+  --color-globe-mid-be: color-mix(in srgb, var(--paper-shade) 70%, var(--paper));
+  --color-globe-mid-ot: color-mix(in srgb, var(--paper-raised) 70%, var(--paper));
+  --color-globe-mid-ink: color-mix(in srgb, var(--ink) 70%, var(--paper));
+}
+
+/* Home v2 hero layouts (D43). Same px thresholds as modeFromWidth() in
+   HeroV2.tsx, so the prerendered CSS layout and the hydrated JS layout always
+   agree: phone < 900 ≤ tablet (v2-two) < 1280 ≤ laptop (v2-lap). */
+@custom-variant v2-two (@media (width >= 900px));
+@custom-variant v2-lap (@media (width >= 1280px));
+
+/* Discipline swatches: the only way to use lime / cyan / amber. Each sets the
+   fill AND ink text together so they can't be misused as text on paper. */
+@utility swatch-lime {
+  background-color: var(--lime);
+  color: var(--ink);
+}
+@utility swatch-cyan {
+  background-color: var(--cyan);
+  color: var(--ink);
+}
+@utility swatch-amber {
+  background-color: var(--amber);
+  color: var(--ink);
+}
+
+/* Story: skills (tag column + list) and experience timeline rows (design
+   150px | 1fr and 200 | 120 | 1fr | 300px at 1440). */
+@utility grid-cols-skills {
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+}
+/* Case study (FOLIO.dc.html CASE STUDY, lg): indent | text (≤ 700px) | gap | facts (300px). */
+@utility grid-cols-case {
+  grid-template-columns: 7.5rem minmax(0, 43.75rem) minmax(0, 1fr) 18.75rem;
+}
+/* Notes index row (FOLIO Notes.dc.html, lg): date + reading time | title +
+   summary | topic chips (design 200 | 1fr | 240). */
+@utility grid-cols-note-row {
+  grid-template-columns: 12.5rem minmax(0, 1fr) 15rem;
+}
+/* Note post (FOLIO Notes.dc.html, lg): "On this page" | body (680px,
+   ≈ 70ch at 18px) | room for wide figures and the pull-quote overhang. */
+@utility grid-cols-note {
+  grid-template-columns: 15rem minmax(0, 42.5rem) minmax(0, 1fr);
+}
+/* Note body: bullet lists with the design's small ink squares; ordered
+   lists keep their numbers, in mono. */
+@utility note-ul {
+  list-style: none;
+  & > li {
+    position: relative;
+    padding-left: 1.375rem;
+  }
+  & > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 0.4375rem;
+    height: 0.4375rem;
+    background-color: var(--ink);
+  }
+}
+@utility note-ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+  & > li::marker {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+  }
+}
+/* Note tables: a 2px ink rule over the header, ink under it, hairlines
+   between rows, ink under the last. */
+@utility note-table {
+  & thead tr {
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+  & tbody tr {
+    border-bottom: 1px solid var(--rule);
+  }
+  & tbody tr:last-child {
+    border-bottom-color: var(--ink);
+  }
+  & th,
+  & td {
+    padding: 0.625rem 1rem 0.625rem 0;
+    vertical-align: top;
+  }
+  & th:last-child,
+  & td:last-child {
+    padding-right: 0;
+  }
+}
+/* Inline code in prose: mono, a touch smaller, on paper-shade (ink text). */
+@utility code-inline {
+  font-family: var(--font-mono);
+  /* 0.85em of the text around it, never under the 12px floor (T-054: 14px
+     table text gave 11.9px). */
+  font-size: max(0.85em, var(--text-micro));
+  background-color: var(--paper-shade);
+  padding: 0.05em 0.3em;
+}
+/* Case-study overview: the first letter as a serif drop cap (design 64px on 18px text). */
+@utility drop-cap {
+  &::first-letter {
+    float: left;
+    margin: 0.09em 0.16em 0 0; /* 6px 10px at 64px */
+    font-family: var(--font-display);
+    font-size: 3.55em;
+    line-height: 0.8;
+  }
+}
+/* Certificates (FOLIO Certificates.dc.html 1a): Python group 2 : 1, the
+   Google card's image column (260px) + text, and a course row
+   (number | title | Verify ↗). */
+@utility grid-cols-cert-python {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+@utility grid-cols-cert-feature {
+  grid-template-columns: 16.25rem minmax(0, 1fr);
+}
+@utility grid-cols-cert-course {
+  grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+}
+@utility grid-cols-timeline {
+  grid-template-columns: 12.5rem 7.5rem minmax(0, 1fr) 18.75rem;
+}
+
+/* Work index rows: number | name | platform | role | link (design 44 | 300 |
+   230 | 1fr | link at 1440); phone: number | everything else. */
+/* Work index row (FOLIO Work + Hero.dc.html): phone = name + link, then
+   discipline chips with the type, then the role; from lg the design's five
+   columns (2.2fr 1.5fr 3fr 96px 140px). Cells place themselves with area-*. */
+@utility grid-index-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "name link" "meta meta" "role role";
+  @media (width >= 64rem) {
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.5fr) minmax(0, 3fr) 7rem 8.75rem; /* type: 7rem fits "via Ghost Digital" on one line at 12px (T-054) */
+    grid-template-areas: "name meta role type link";
+  }
+}
+@utility area-name {
+  grid-area: name;
+}
+@utility area-meta {
+  grid-area: meta;
+}
+@utility area-role {
+  grid-area: role;
+}
+@utility area-type {
+  grid-area: type;
+}
+@utility area-link {
+  grid-area: link;
+}
+/* "Screenshot printed on paper" placeholder (design stripes). Ink text only:
+   caption fails AA on paper-shade. */
+@utility placeholder-stripes {
+  background: repeating-linear-gradient(135deg, var(--paper-shade) 0 10px, var(--paper) 10px 20px);
+  color: var(--ink);
+}
+
+/* Contact: text column + form (design form column 520px at 1440). */
+@utility grid-cols-contact {
+  grid-template-columns: minmax(0, 1fr) 32.5rem;
+}
+/* Contact envelope flap (decorative). */
+@utility envelope-flap {
+  background: linear-gradient(var(--paper-shade), var(--paper));
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* Contact entrance (FOLIO Contact Motion.dc.html, 1.6 s, plays once at 35%
+   in view). The card carries `data-inview` (app/lib/useInView.ts): "false"
+   holds every part at its start, "true" plays the timeline below, and no
+   attribute is the finished envelope (prerender, no JS, reduced motion).
+   Transform and opacity only; the layout is final from the first frame.
+     0 ms     card rises 36px and fades in
+     350 ms   flap folds shut (rotateX 178° → 0)
+     700 ms   headline words ink in, 90 ms apart, cyan/amber copies settle
+     1050 ms  seal stamps on
+     1100 ms  intro · 1160 email · 1220 links · 1300 form (rise 10px)      */
+@utility env-card {
+  &[data-inview="false"] {
+    transform: translateY(36px);
+    opacity: 0;
+  }
+  &[data-inview="true"] {
+    transition:
+      transform var(--dur-card) var(--ease-print),
+      opacity var(--dur-fade) ease;
+  }
+}
+@utility env-flap {
+  transform-origin: 50% 0;
+  [data-inview="false"] & {
+    transform: rotateX(178deg);
+  }
+  [data-inview="true"] & {
+    transition: transform var(--dur-fold) var(--ease-fold) 350ms;
+  }
+}
+@utility env-seal {
+  [data-inview="false"] & {
+    transform: scale(1.7) rotate(-20deg);
+    opacity: 0;
+  }
+  [data-inview="true"] & {
+    transition:
+      transform var(--dur-stamp) var(--ease-stamp) 1050ms,
+      opacity 80ms linear 1050ms;
+  }
+}
+/* A headline word (`--i` = its index). Its two misregistered copies
+   (ink-copies) start offset and visible and settle onto the ink 40 ms after
+   the word; finished, they're transparent. */
+@utility env-word {
+  --env-at: calc(700ms + var(--i, 0) * var(--step-word));
+  --ink-copies-at: calc(var(--env-at) + 40ms);
+  [data-inview="false"] & {
+    opacity: 0;
+  }
+  [data-inview="true"] & {
+    transition: opacity var(--dur-ink) linear var(--env-at);
+  }
+}
+/* The cyan and amber misregistration copies of a run of heading text (D29),
+   drawn as ::before / ::after from its data-text (T-050). Generated content
+   with an empty alternative ("/ ''") is not read by assistive tech and is not
+   part of innerText / textContent, so the heading's text appears once. Put it
+   on the element that holds the text (an <em> for italic words), so the
+   copies inherit its font. Keyed off the nearest data-inview; with no
+   attribute (no JS, reduced motion, Motion off) the copies are transparent.
+   --ink-copies-at: when they settle (set by ph-word / env-word). */
+@utility ink-copies {
+  position: relative;
+  &::before,
+  &::after {
+    content: "";
+    content: attr(data-text) / "";
+    position: absolute;
+    inset: 0 auto auto 0;
+    /* The containing block is an inline box: its top is the font's content
+       area, not the line's. line-height: normal (no line gap in these fonts)
+       puts the copies' baseline on the text's. Staying inline keeps the
+       accessible name free of extra spaces ("properly." not "properly ."). */
+    line-height: normal;
+    white-space: nowrap;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    opacity: 0;
+  }
+  &::before {
+    color: var(--cyan);
+  }
+  &::after {
+    color: var(--amber);
+  }
+  [data-inview="false"] &::before {
+    transform: translate(-2px, 1px);
+    opacity: 1;
+  }
+  [data-inview="false"] &::after {
+    transform: translate(2px, -1px);
+    opacity: 1;
+  }
+  [data-inview="true"] &::before,
+  [data-inview="true"] &::after {
+    transition:
+      transform var(--dur-fade) var(--ease-print) var(--ink-copies-at, 40ms),
+      opacity var(--dur-fade) ease var(--ink-copies-at, 40ms);
+  }
+  /* Forced colours repaint the copies in the system text colour, so during
+     the print-in they'd read as doubled text. At rest they're opacity 0
+     (not color: transparent, which forced colours would override). */
+  @media (forced-colors: active) {
+    &::before,
+    &::after {
+      content: none;
+    }
+  }
+}
+/* Intro, email, links, form: rise 10px and fade in, at --env-at. */
+@utility env-rise {
+  [data-inview="false"] & {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  [data-inview="true"] & {
+    transition:
+      transform var(--dur-fade) var(--ease-print) var(--env-at),
+      opacity var(--dur-fade) ease var(--env-at);
+  }
+}
+@utility env-at-intro {
+  --env-at: 1100ms;
+}
+@utility env-at-email {
+  --env-at: 1160ms;
+}
+@utility env-at-links {
+  --env-at: 1220ms;
+}
+@utility env-at-form {
+  --env-at: 1300ms;
+}
+
+/* A — section headings print in (≤ 520 ms): word --i inks in at i × 60 ms,
+   its cyan/amber copies (ink-copies, D29) settle 40 ms later; the rule under
+   the heading draws from the left. Keyed off the nearest data-inview. */
+@utility ph-word {
+  position: relative;
+  display: inline-block;
+  --ph-at: calc(var(--i, 0) * var(--step-print));
+  --ink-copies-at: calc(var(--ph-at) + 40ms);
+  [data-inview="false"] & {
+    opacity: 0;
+  }
+  [data-inview="true"] & {
+    transition: opacity var(--dur-ink) linear var(--ph-at);
+  }
+}
+@utility ph-rule {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--ink);
+  transform-origin: left center;
+  pointer-events: none;
+  [data-inview="false"] & {
+    transform: scaleX(0);
+  }
+  [data-inview="true"] & {
+    transition: transform var(--dur-draw) var(--ease-print);
+  }
+}
+/* B — a Story card is laid down (--c = its place in the row, 90 ms apart),
+   then its content fades up 200 ms later (--j, 40 ms apart, capped at 3).
+   The zone (data-inview) is the card itself or the row around it. */
+@utility st-card {
+  &[data-inview="false"],
+  [data-inview="false"] & {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  &[data-inview="true"],
+  [data-inview="true"] & {
+    transition:
+      transform var(--dur-card) var(--ease-print) calc(var(--c, 0) * 90ms),
+      opacity var(--dur-fade) ease calc(var(--c, 0) * 90ms);
+  }
+}
+@utility st-in {
+  --st-at: calc(var(--c, 0) * 90ms + 200ms + min(var(--j, 0), 3) * 40ms);
+  [data-inview="false"] & {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  [data-inview="true"] & {
+    transition:
+      transform var(--dur-fade) var(--ease-print) var(--st-at),
+      opacity var(--dur-fade) ease var(--st-at);
+  }
+}
+
+/* C — career chart month column (--i of --n months): fades up from its
+   baseline as the chart's --p passes i/n × 0.8, over 20% of p. --p defaults
+   to 1 (fully printed) when nothing sets it. */
+@utility cc-month {
+  --k: clamp(0, calc((var(--p, 1) - var(--i, 0) / var(--n, 72) * 0.8) / 0.2), 1);
+  opacity: var(--k);
+  transform: scaleY(calc(0.6 + 0.4 * var(--k)));
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+/* D — How I work: a 2px ink rule draws (700 ms, --ease-rule) across the
+   steps from lg, down them on phones; step k and its tick appear at --t,
+   the moment the rule reaches it (0 / 105 / 184 / 266 / 373 ms, solved from
+   --ease-rule at 0, 20, 40, 60, 80%). 3 + 2 grid (md): no rule, same delays. */
+@utility hw-rule-x {
+  display: block;
+  height: 2px;
+  background-color: var(--ink);
+  transform-origin: left center;
+  [data-inview="false"] & {
+    transform: scaleX(0);
+  }
+  [data-inview="true"] & {
+    transition: transform var(--dur-rule) var(--ease-rule);
+  }
+}
+@utility hw-rule-y {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 2px;
+  background-color: var(--ink);
+  transform-origin: center top;
+  [data-inview="false"] & {
+    transform: scaleY(0);
+  }
+  [data-inview="true"] & {
+    transition: transform var(--dur-rule) var(--ease-rule);
+  }
+}
+@utility hw-tick {
+  background-color: var(--ink);
+  [data-inview="false"] & {
+    opacity: 0;
+  }
+  [data-inview="true"] & {
+    transition: opacity var(--dur-ink) linear var(--t, 0ms);
+  }
+}
+@utility hw-step {
+  [data-inview="false"] & {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  [data-inview="true"] & {
+    transition:
+      transform var(--dur-fade) var(--ease-print) var(--t, 0ms),
+      opacity var(--dur-fade) ease var(--t, 0ms);
+  }
+}
+
+/* E — rise in (T-030 certificate cards, T-019 Notes rows): fade in and rise
+   12px (320 ms), --k × 60 ms after the first of its batch, once. The zone
+   (data-inview) is the element itself. No attribute (prerender, no JS,
+   reduced motion, in view at hydration): at rest. */
+@utility rise-in {
+  &[data-inview="false"] {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  &[data-inview="true"] {
+    transition:
+      transform var(--dur-rise) var(--ease-print) calc(var(--k, 0) * var(--step-print)),
+      opacity var(--dur-rise) ease calc(var(--k, 0) * var(--step-print));
+  }
+}
+
+/* F — Work. Cover: the sheet lifts off its hard shadow (in 250 ms, out
+   200 ms). Rows: an ink band wipes in (240 ms in, 160 ms out) from a clip
+   that slides right while its inverted copy slides left; touch shows it on
+   press. Arrows nudge 3px (↗ diagonally). Filter changes: leaving rows fade
+   out, arriving rows rise in 20 ms apart (cap 8); /work FLIPs the rest. */
+@utility cv-under {
+  position: absolute;
+  inset: 0;
+  background-color: var(--paper-shade);
+  transform: translate(10px, 14px);
+}
+@utility cv-sheet {
+  position: relative;
+  transition: transform 200ms var(--ease-print);
+  :where(.cv:focus-within) & {
+    transform: translate(-4px, -6px);
+    transition: transform var(--dur-lift) var(--ease-print);
+  }
+  @media (hover: hover) {
+    :where(.cv:hover) & {
+      transform: translate(-4px, -6px);
+      transition: transform var(--dur-lift) var(--ease-print);
+    }
+  }
+}
+/* A sheet whose stretched link is the whole card (Work covers, D34): the
+   ring goes round the sheet, not the link text. */
+@utility cv-link-ring {
+  &:has(a:focus-visible) {
+    outline: var(--focus-width) solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+@utility wr-arr {
+  display: inline-block;
+  transition: transform var(--dur-hover) var(--ease-print);
+  :where(.cv:hover, .cv:focus-within, .wr-row:hover, .wr-row:focus-within, .wr-all:hover, .wr-all:focus-visible) & {
+    transform: translateX(3px);
+  }
+  :where(.wr-row:hover, .wr-row:focus-within) &[data-dir="ne"] {
+    transform: translate(2px, -2px);
+  }
+  :where(.wr-all:hover, .wr-all:focus-visible) & {
+    transform: translateX(6px);
+    transition-duration: 200ms;
+  }
+}
+@utility wr-band {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  transform: translateX(-101%);
+  transition: transform 160ms var(--ease-exit);
+}
+@utility wr-inv {
+  position: absolute;
+  inset: 0;
+  background-color: var(--ink);
+  color: var(--paper);
+  transform: translateX(101%);
+  transition: transform 160ms var(--ease-exit);
+}
+@utility wr-row {
+  &:focus-within .wr-band,
+  &:focus-within .wr-inv {
+    transform: none;
+    transition: transform var(--dur-band) var(--ease-print);
+  }
+  @media (hover: hover) {
+    &:hover .wr-band,
+    &:hover .wr-inv {
+      transform: none;
+      transition: transform var(--dur-band) var(--ease-print);
+    }
+  }
+  &:active .wr-band,
+  &:active .wr-inv {
+    transform: none;
+    transition: none;
+  }
+  /* The band covers the link's own ring: the row shows it instead. */
+  &:has(a:focus-visible) {
+    outline: var(--focus-width) solid var(--ring);
+    outline-offset: 2px;
+  }
+  &[data-leave] {
+    opacity: 0;
+    transform: translateX(-8px);
+    transition:
+      opacity 150ms var(--ease-exit),
+      transform 150ms var(--ease-exit);
+  }
+  &[data-arrive="pre"] {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  &[data-arrive="in"] {
+    transition:
+      opacity 220ms ease calc(var(--k, 0) * 20ms),
+      transform 220ms var(--ease-print) calc(var(--k, 0) * 20ms);
+  }
+}
+/* "See all work →": the same band, a little slower (260 ms in, 180 ms out). */
+@utility wr-all {
+  position: relative;
+  overflow: hidden;
+  & .wr-band,
+  & .wr-inv {
+    transition-duration: 180ms;
+  }
+  &:focus-visible .wr-band,
+  &:focus-visible .wr-inv {
+    transform: none;
+    transition: transform 260ms var(--ease-print);
+  }
+  @media (hover: hover) {
+    &:hover .wr-band,
+    &:hover .wr-inv {
+      transform: none;
+      transition: transform 260ms var(--ease-print);
+    }
+  }
+  &:active .wr-band,
+  &:active .wr-inv {
+    transform: none;
+    transition: none;
+  }
+}
+/* Motion off: hovers still answer, nothing slides. */
+:where(html[data-motion="reduced"]) .wr-band,
+:where(html[data-motion="reduced"]) .wr-inv,
+:where(html[data-motion="reduced"]) .cv-sheet,
+:where(html[data-motion="reduced"]) .wr-arr {
+  transition: none !important;
+}
+:where(html[data-motion="reduced"]) .cv-sheet,
+:where(html[data-motion="reduced"]) .wr-arr {
+  transform: none !important;
+}
+
+/* G — buttons and links. Filled buttons: a plate of the other ink slips out
+   3px behind on hover / focus (150 ms; ink → lime plate, lime → ink plate).
+   Every button presses 1px (70 ms). Links: a 1px rest line and a 2px line
+   that draws in from the left (200 ms) and leaves to the right (150 ms),
+   both on the inner `ld` span so they line up; `ld-bare` has no rest line. */
+@utility btn-press {
+  transition:
+    color var(--dur-hover) ease,
+    background-color var(--dur-hover) ease,
+    border-color var(--dur-hover) ease,
+    box-shadow var(--dur-hover) var(--ease-print),
+    translate var(--dur-press) ease-out;
+}
+/* The plate is a hard offset shadow (paint only; a layer behind the face
+   would vanish under any card background). */
+@utility btn-plate {
+  box-shadow: 0 0 0 0 var(--plate, var(--lime));
+  &:focus-visible {
+    box-shadow: 3px 3px 0 0 var(--plate, var(--lime));
+  }
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: 3px 3px 0 0 var(--plate, var(--lime));
+    }
+  }
+}
+@utility plate-lime {
+  --plate: var(--lime);
+}
+@utility plate-ink {
+  --plate: var(--ink);
+}
+@utility ld {
+  position: relative;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    background-color: currentColor;
+    pointer-events: none;
+  }
+  &::before {
+    bottom: -3px;
+    height: 1px;
+  }
+  &::after {
+    bottom: -3.5px;
+    height: 2px;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 150ms var(--ease-exit);
+  }
+  :where(a:focus-visible, button:focus-visible) &::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+    transition: transform 200ms var(--ease-print);
+  }
+  @media (hover: hover) {
+    :where(a:hover, button:hover) &::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+      transition: transform 200ms var(--ease-print);
+    }
+  }
+}
+@utility ld-bare {
+  &::before {
+    display: none;
+  }
+}
+/* Nav current-section bar (home page, lg): 100px wide, scaled to the link
+   (--s) and moved to it (--x); slides 300 ms, fades in 150 ms. */
+@utility nav-bar {
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100px;
+  height: 2px;
+  background-color: var(--ink);
+  transform-origin: left center;
+  transform: translateX(var(--x, 0)) scaleX(var(--s, 0));
+  opacity: 0;
+  pointer-events: none;
+  &[data-on] {
+    opacity: 1;
+  }
+  :where(html[data-motion="full"]) & {
+    transition:
+      transform 300ms var(--ease-print),
+      opacity var(--dur-hover) ease;
+  }
+}
+
+/* External link arrow ↗ nudges up-right with the line. */
+@utility ln-ne {
+  display: inline-block;
+  transition: transform var(--dur-hover) var(--ease-print);
+  :where(a:focus-visible) & {
+    transform: translate(2px, -2px);
+  }
+  @media (hover: hover) {
+    :where(a:hover) & {
+      transform: translate(2px, -2px);
+    }
+  }
+}
+:where(html[data-motion="reduced"]) .ln-ne,
+:where(html[data-motion="reduced"]) .btn-press,
+:where(html[data-motion="reduced"]) .ld::after {
+  transition: none !important;
+}
+:where(html[data-motion="reduced"]) .btn-press:active {
+  translate: none !important;
+}
+:where(html[data-motion="reduced"]) .ln-ne {
+  transform: none !important;
+}
+
+/* Side text next to a heading (count, caption). */
+@utility ph-side {
+  [data-inview="false"] & {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  [data-inview="true"] & {
+    transition:
+      opacity var(--dur-fade) ease 120ms,
+      transform var(--dur-fade) var(--ease-print) 120ms;
+  }
+}
+
+/* Contact form field underline (ContactForm.dc.html): a 2px ink line that
+   draws left → right when the field has focus; 3px `destructive` and drawn
+   while the field is invalid. Sits after the input/textarea in a relative
+   wrapper. It only draws once motion is known to be on (html[data-motion]
+   is set after hydration); otherwise it just appears. */
+@utility field-line {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--ink);
+  scale: 0 1;
+  transform-origin: left center;
+  pointer-events: none;
+  :focus ~ &,
+  [aria-invalid="true"] ~ & {
+    scale: 1 1;
+  }
+  [aria-invalid="true"] ~ & {
+    height: 3px;
+    background-color: var(--destructive);
+  }
+  :where(html[data-motion="full"]) & {
+    transition:
+      scale var(--dur-draw) var(--ease-print),
+      background-color 200ms ease;
+  }
+}
+
+/* "Message sent." panel and its seal stamp in (ContactForm.dc.html).
+   Keyed off data-stamp: "pre" then "on"; no attribute =
+   finished (reduced motion). */
+@utility stamp-panel {
+  &[data-stamp="pre"] {
+    transform: scale(1.04) rotate(-1.5deg);
+    opacity: 0;
+  }
+  &[data-stamp="on"] {
+    transition:
+      transform var(--dur-stamp) var(--ease-stamp),
+      opacity var(--dur-ink) linear;
+  }
+}
+@utility stamp-seal {
+  [data-stamp="pre"] & {
+    transform: scale(1.7) rotate(-20deg);
+    opacity: 0;
+  }
+  [data-stamp="on"] & {
+    transition:
+      transform var(--dur-stamp) var(--ease-stamp) 60ms,
+      opacity var(--dur-ink) linear 60ms;
+  }
+}
+
+@utility min-h-hero {
+  min-height: calc(100svh - var(--nav-h));
+}
+/* Folded corner of a paper sheet (the 404 page's torn sheet). */
+@utility sheet-fold {
+  width: var(--sheet-curl);
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, var(--paper-shade) 0%, var(--rule) 100%);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+/* 404 — "The Missing Page" (FOLIO 404 Concepts, concept 1; T-032). A torn
+   sheet on the hard paper-shade shadow (drop-shadow-sheet, so the shadow
+   follows the clip-path), tilted −0.4°, with stitch holes, a dashed margin
+   rule and a folded corner (sheet-fold, sized by --sheet-curl).
+   Entrance, keyed off data-state on the section ([data-nf-page]): "enter"
+   holds every part at its start, "in" plays the storyboard, no attribute is
+   the finished page (prerender, no JS). Only with html[data-motion="full"]:
+   reduced motion (toggle or OS setting) is always the finished page. On the
+   static 404.html, /404.js sets html[data-nf="enter"] before first paint,
+   then moves the state onto the section. Text stays readable throughout: the
+   headline and contents ink in from caption to ink; only the sheet fades.
+     0 ms     K1 sheet drops 28 px to its tilt (420 ms), fades in (210 ms)
+     300 ms   K2 headline words ink in, --step-word apart
+     880 ms   K3 loop round "torn" · 900 contents rows rise, --step-print apart
+              1000 wavy rule · 1080 caret · 1240 margin note
+   K4 (any time): a contents row's dotted leader fills with ink on hover /
+   focus / press (250 ms in, 150 ms out; instant with reduced motion). */
+@utility nf-sheet {
+  /* 40 px phone → 72 px at 1440 */
+  --sheet-curl: clamp(2.5rem, 1.2rem + 3.66vw, 4.5rem);
+  clip-path: polygon(
+    0 12px, 5% 5px, 10% 10px, 15% 3px, 20% 9px, 25% 4px, 30% 11px, 35% 5px, 40% 9px, 45% 2px, 50% 10px,
+    55% 5px, 60% 11px, 65% 4px, 70% 9px, 75% 3px, 80% 10px, 85% 5px, 90% 9px, 95% 3px, 100% 8px,
+    100% calc(100% - var(--sheet-curl)),
+    calc(100% - var(--sheet-curl)) 100%,
+    0 100%
+  );
+  @media (width >= 64rem) {
+    clip-path: polygon(
+      0 16px, 3% 7px, 6% 13px, 9% 4px, 12% 11px, 15% 6px, 18% 14px, 21% 5px, 24% 10px, 27% 3px, 30% 12px,
+      33% 7px, 36% 13px, 39% 5px, 42% 10px, 45% 4px, 48% 13px, 51% 7px, 54% 11px, 57% 3px, 60% 12px,
+      63% 6px, 66% 14px, 69% 5px, 72% 10px, 75% 4px, 78% 13px, 81% 7px, 84% 11px, 87% 3px, 90% 12px,
+      93% 6px, 96% 13px, 100% 7px,
+      100% calc(100% - var(--sheet-curl)),
+      calc(100% - var(--sheet-curl)) 100%,
+      0 100%
+    );
+  }
+}
+/* Two columns from lg: the page (1.3) and the contents (1). */
+@utility grid-cols-nf {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+}
+/* Contents row: title | dotted leader | arrow; the description below. */
+@utility grid-cols-toc {
+  grid-template-columns: auto minmax(1.25rem, 1fr) auto;
+}
+@utility nf-stitches {
+  position: absolute;
+  left: 0.75rem;
+  top: 3rem;
+  bottom: 3rem;
+  width: 10px;
+  background: radial-gradient(circle at 5px 5px, var(--paper-shade) 3px, transparent 3.6px) 0 0 / 10px 32px repeat-y;
+  pointer-events: none;
+  @media (width >= 64rem) {
+    left: 2.75rem;
+    top: 5rem;
+    bottom: 5rem;
+    width: 14px;
+    background: radial-gradient(circle at 7px 7px, var(--paper-shade) 4px, transparent 4.6px) 0 0 / 14px 44px repeat-y;
+  }
+}
+@utility nf-margin {
+  position: absolute;
+  left: 5.375rem;
+  top: 2.5rem;
+  bottom: 2.5rem;
+  border-left: 1px dashed var(--rule);
+  pointer-events: none;
+}
+/* The headline (text-hero: line height 1.14, so the marks clear the next
+   line) leaves room above line 1 for the margin note. */
+@utility nf-h1 {
+  padding-top: calc(var(--text-subtitle) * 1.1 + 0.22em);
+}
+/* Proof marks: hand-drawn ink strokes anchored to their word, drawn on with
+   stroke-dashoffset (each path has pathLength="100"). */
+@utility nf-mark {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+  color: var(--ink);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  & path {
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 0;
+  }
+}
+/* Wavy rule under "This", on the baseline (clear of line 2). The word box
+   is 1.14em tall (text-hero) with the baseline 0.91em down. */
+@utility nf-wavy {
+  --nf-at: 1000ms;
+  left: 0;
+  right: 0;
+  bottom: 0.14em;
+  height: 0.07em;
+}
+/* Caret under the gap after "page", just below the baseline. */
+@utility nf-caret {
+  --nf-at: 1080ms;
+  left: calc(100% + 0.04em);
+  top: 0.95em;
+  width: 0.16em;
+  height: 0.12em;
+}
+/* Margin note above "page", on its own line above the headline. */
+@utility nf-note {
+  --nf-at: 1240ms;
+  position: absolute;
+  left: 0.15em;
+  bottom: calc(100% + 0.2em);
+  white-space: nowrap;
+  font-size: var(--text-subtitle);
+  line-height: 1;
+  letter-spacing: 0;
+  transform: rotate(-4deg);
+  transform-origin: left bottom;
+  pointer-events: none;
+}
+/* "torn" with the loop round it: extra room on both sides so the loop
+   clears "been" and "out." (≥ 8 px). */
+@utility nf-torn {
+  margin-inline: 0.22em;
+}
+@utility nf-loop {
+  --nf-at: 880ms;
+  left: -0.14em;
+  top: 0.16em;
+  width: calc(100% + 0.28em);
+  height: 0.96em;
+}
+@utility nf-word {
+  position: relative;
+  display: inline-block;
+  --nf-at: calc(300ms + var(--i, 0) * var(--step-word));
+}
+@utility nf-row {
+  --nf-at: calc(900ms + var(--i, 0) * var(--step-print));
+}
+/* Dotted leader (caption dots, decorative) and its solid ink fill (K4). */
+@utility nf-leader {
+  position: relative;
+  height: 2px;
+  background: radial-gradient(circle, var(--caption) 1px, transparent 1.5px) 0 50% / 8px 2px repeat-x;
+}
+@utility nf-leader-fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-hover) var(--ease-exit);
+  :where(a:focus-visible, a:active) & {
+    transform: none;
+    transition: transform var(--dur-lift) var(--ease-print);
+  }
+  @media (hover: hover) {
+    :where(a:hover) & {
+      transform: none;
+      transition: transform var(--dur-lift) var(--ease-print);
+    }
+  }
+}
+:where(html[data-motion="reduced"]) .nf-leader-fill {
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(html:not([data-motion="full"])) .nf-leader-fill {
+    transition: none !important;
+  }
+}
+/* Entrance start (K1–K3). */
+:where(html[data-motion="full"]) [data-nf-page][data-state="enter"],
+:where(html[data-motion="full"][data-nf="enter"]) [data-nf-page] {
+  & .nf-drop {
+    opacity: 0;
+    transform: translateY(-28px) rotate(-1.8deg);
+  }
+  & .nf-word,
+  & .nf-row {
+    color: var(--caption);
+    transform: translate(2px, -3px);
+  }
+  & .nf-row {
+    transform: translateY(12px);
+  }
+  & .nf-mark path {
+    stroke-dashoffset: 100;
+  }
+  & .nf-note {
+    opacity: 0;
+  }
+}
+/* Entrance plays. */
+:where(html[data-motion="full"]) [data-nf-page][data-state="in"] {
+  & .nf-drop {
+    transition:
+      transform var(--dur-drop) var(--ease-print),
+      opacity calc(var(--dur-drop) / 2) ease-out;
+  }
+  & .nf-word {
+    transition:
+      color var(--dur-fade) ease-out var(--nf-at),
+      transform var(--dur-lift) var(--ease-print) var(--nf-at);
+  }
+  & .nf-row {
+    transition:
+      color var(--dur-rise) ease-out var(--nf-at),
+      transform var(--dur-rise) var(--ease-print) var(--nf-at);
+  }
+  & .nf-mark path {
+    transition: stroke-dashoffset var(--dur-rule) var(--ease-print) var(--nf-at);
+  }
+  & .nf-note {
+    transition: opacity var(--dur-fade) ease-out var(--nf-at);
+  }
+}
+@utility nf-drop {
+  transform: rotate(-0.4deg);
+}
+
+@utility focus-ring {
+  outline: var(--focus-width) solid var(--ring);
+  outline-offset: var(--focus-offset);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply bg-background font-sans text-body text-foreground antialiased;
+    color-scheme: light;
+  }
+  body {
+    @apply min-h-dvh;
+  }
+  :focus-visible {
+    @apply focus-ring;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-normal text-balance;
+  }
+  ::selection {
+    @apply swatch-lime;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="reduced"]) {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* Sheets (mobile menu) and dialogs (certificates) open and close without
+   movement when motion is off.
+   Unlayered, so it wins over tw-animate's utilities. */
+html[data-motion="reduced"] [data-slot="sheet-content"],
+html[data-motion="reduced"] [data-slot="sheet-overlay"],
+html[data-motion="reduced"] [data-slot="dialog-content"],
+html[data-motion="reduced"] [data-slot="dialog-overlay"] {
+  animation: none;
+}
+
+/* The static 404.html (no React; html[data-static-404] set at build). Its
+   "Reduce motion" toggle has one label; public/404.js puts the state on
+   html[data-motion] in <head>; without JS (no data-motion) the toggle
+   couldn't work, so it's hidden. The MENU sheet needs React, so it's hidden
+   there; Contents covers navigation. */
+html[data-static-404]:not([data-motion]) [data-motion-toggle],
+html[data-static-404] [data-menu-trigger] {
+  display: none;
+}
+/* Until /404.js adds aria-pressed (DOMContentLoaded), draw the pressed
+   (reduced) state the way aria-pressed:bg-primary does, so the pill doesn't
+   flash as an outline. */
+html[data-static-404][data-motion="reduced"] [data-motion-toggle]:not([aria-pressed]) {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* Hero rotating word (D27, restored in the v2 hero: D53; timing from the
+   hero-v1 tag). Letters are drawn by CSS from data-ch, so the word adds
+   nothing to innerText or the accessibility tree (the h1 carries the words
+   as text). Letters exit up, last letter first (ease-in: they're leaving);
+   the next word's letters rise from below (ease-out); the box springs to the
+   new width and the underline follows. The mask reaches above and below the
+   0.98 line so ascenders and descenders ("Shopify") aren't cut at rest; the
+   letters travel 150% to clear it. Driven by data-live / data-phase from
+   RotatingWord.tsx (keep the durations in sync). Without data-live
+   (prerender, no JS, reduced motion, Motion off) nothing moves. */
+@utility hero-word {
+  --word-stagger: 25ms;
+  --word-out: 360ms;
+  --word-in: 460ms;
+  white-space: nowrap;
+
+  & > [data-letters] {
+    display: inline-block;
+    width: var(--word-w, auto);
+    clip-path: inset(-0.2em -0.1em -0.3em 0);
+  }
+  & [data-ch] {
+    display: inline-block;
+    white-space: pre;
+  }
+  & [data-ch]::before {
+    content: attr(data-ch);
+  }
+  &[data-live] > [data-letters] {
+    transition: width 650ms cubic-bezier(0.34, 1.45, 0.64, 1);
+  }
+  &[data-live][data-phase="in"] [data-ch] {
+    transition: transform var(--word-in) cubic-bezier(0.2, 0.8, 0.25, 1) calc(var(--i) * var(--word-stagger));
+  }
+  &[data-phase="out"] [data-ch] {
+    transform: translateY(-150%);
+    transition: transform var(--word-out) cubic-bezier(0.55, 0, 0.75, 0.2) calc(var(--i) * var(--word-stagger));
+  }
+  &[data-phase="pre"] [data-ch] {
+    transform: translateY(150%);
+  }
+}
+
+/* T-074 (D50): a skill tag on the hero globe highlights the Work cards and
+   index rows that used it. HeroV2 sets html[data-skill] and marks matches
+   with data-skill-hit (on hover / focus / tap changes, never in the rAF
+   loop); the rest dim. Opacity only; the caption says the count, so dimming
+   is never the only signal. Instant with reduced motion or Motion off. */
+[data-skills] {
+  transition: opacity 200ms linear;
+}
+html[data-skill] [data-skills]:not([data-skill-hit]) {
+  opacity: 0.35;
+}
+html[data-motion="reduced"] [data-skills] {
+  transition: none;
+}
+
+/* T-075 (D51): the phone header's SMH mark folds in once per session. The
+   pre-paint script in root.tsx sets html[data-mark-fold] (below sm, motion
+   on, first view this session); Motion off mid-fold ends it at rest. Each
+   letter rises in 60 ms apart (300 ms), then its fold flips down from its top
+   edge, also 60 ms apart (220–780 ms): 780 ms in all, ease-out, transform and
+   opacity only. Every other mark, and every other view, is static. */
+@media (width < 40rem) {
+  html[data-mark-fold]:not([data-motion="reduced"]) [data-fold-mark] {
+    & [data-mk-rise] {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: mk-rise 300ms var(--ease-print) calc(var(--mk-n) * 60ms) both;
+    }
+    & [data-mk-fold] {
+      transform-box: view-box;
+      animation: mk-fold 440ms var(--ease-print) calc(220ms + var(--mk-n) * 60ms) both;
+    }
+    & [data-mk-rise="s"], & [data-mk-fold="s"] { --mk-n: 0; }
+    & [data-mk-rise="m"], & [data-mk-fold="m"] { --mk-n: 1; }
+    & [data-mk-rise="h"], & [data-mk-fold="h"] { --mk-n: 2; }
+    & [data-mk-fold="s"] { transform-origin: 50px 130px; }
+    & [data-mk-fold="m"] { transform-origin: 70px 40px; }
+    & [data-mk-fold="h"] { transform-origin: 70px 100px; }
+  }
+}
+@keyframes mk-rise {
+  from { opacity: 0; transform: translateY(12%); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mk-fold {
+  from { opacity: 0; transform: scaleY(-0.2); }
+  to { opacity: 1; transform: none; }
+}

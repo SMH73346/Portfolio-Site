@@ -1,0 +1,42 @@
+# Dependencies
+/node_modules/
+
+# React Router / Vite
+/.react-router/
+/build/
+*.local
+.vite/
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Hosting CLIs
+.vercel/
+.wrangler/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Claude Code per-machine permissions (O16)
+.claude/settings.local.json
+
+# Design tool thumbnail
+reference/design/.thumbnail
+
+# Third-party logos pasted into the logo exploration (Gmail): reference only, never committed
+reference/design/uploads/pasted-1792492437743-0.png
+reference/design/uploads/pasted-1792576605687-0.png
+reference/design/uploads/pasted-1792576637751-0.png
+
+# Review baseline screenshots: local only (owner, 2026-11-24)
+/docs/project-memory/review-plan/baseline/

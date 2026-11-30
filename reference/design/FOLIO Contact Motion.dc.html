@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#D9D7D1;font-family:Inter,system-ui,sans-serif;color:#141414}a{color:#141414}a:hover{color:#141414;text-decoration-thickness:2px}*{box-sizing:border-box}</style>
+</helmet>
+<section style="padding:96px;display:flex;flex-direction:column;gap:120px">
+  <div style="display:flex;flex-direction:column;gap:12px;max-width:1100px">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;color:#4A4843">FOLIO — RISO EDITORIAL · CONTACT · MOTION PROTOTYPE · 1440 + 375</div>
+    <div style="font-family:'Instrument Serif',serif;font-size:56px;line-height:1.05">The last sheet folds into an envelope</div>
+    <div style="font-size:16px;line-height:1.55;color:#3A3833;max-width:820px;text-wrap:pretty">Each frame plays once when 35% of it is in view. Transform and opacity only; the layout is final from the first frame. The forms are live: submit empty to see errors, or switch the next send to fail.</div>
+  </div>
+
+  <div id="entrance" style="display:flex;flex-direction:column;gap:28px">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#4A4843">A — ENTRANCE SEQUENCE · 1.6 s</div>
+    <div style="display:flex;flex-direction:column;gap:8px;width:1440px;background:#F2EFE6;padding:24px 28px">
+      <sc-for list="{{ timeline }}" as="t" hint-placeholder-count="6">
+        <div style="display:grid;grid-template-columns:220px minmax(0,1fr) 120px;gap:20px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px">
+          <span>{{ t.n }}</span>
+          <div style="position:relative;height:14px;border-left:1px solid #141414;border-right:1px solid #141414;background:repeating-linear-gradient(90deg,#E2DFD4 0 1px,transparent 1px 12.5%)"><div style="position:absolute;top:2px;bottom:2px;left:{{ t.x }}%;width:{{ t.w }}%;background:{{ t.c }};border:1px solid #141414"></div></div>
+          <span style="color:#4A4843">{{ t.r }}</span>
+        </div>
+      </sc-for>
+      <div style="display:grid;grid-template-columns:220px minmax(0,1fr) 120px;gap:20px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64"><span></span><div style="display:flex;justify-content:space-between"><span>0</span><span>400</span><span>800</span><span>1200</span><span>1600 ms</span></div><span></span></div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px">
+      <span style="color:#4A4843">PROTOTYPE · NEXT SEND</span>
+      <button onClick="{{ setOk }}" aria-pressed="{{ okPressed }}" style="height:36px;padding:0 14px;border:1px solid #141414;background:{{ okBg }};color:{{ okFg }};font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">Succeeds</button>
+      <button onClick="{{ setFail }}" aria-pressed="{{ failPressed }}" style="height:36px;padding:0 14px;border:1px solid #141414;background:{{ failBg }};color:{{ failFg }};font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">Fails</button>
+    </div>
+    <div style="display:flex;gap:48px;align-items:flex-start;width:max-content">
+      <sc-for list="{{ deskFrames }}" as="fr" hint-placeholder-count="1">
+        <div style="flex:none;width:1440px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:#4A4843"><span>{{ fr.label }}</span><button onClick="{{ fr.replay }}" style="height:36px;padding:0 16px;border:1px solid #141414;background:#141414;color:#F2EFE6;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer" style-focus="outline:2px solid #141414;outline-offset:3px">↻ Replay</button></div>
+          <div ref="{{ fr.ref }}" data-screen-label="Contact desktop" style="position:relative;min-height:900px;background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18);padding:130px 64px 64px;overflow:hidden">
+            <nav style="position:absolute;left:64px;right:64px;top:40px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #141414;padding-bottom:14px">
+              <span style="font-family:'Instrument Serif',serif;font-size:26px">Folio<span style="font-style:italic">/</span>SMH</span>
+              <button onClick="{{ toggleMotion }}" aria-pressed="{{ motionOn }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;background:transparent;border:1px solid #141414;border-radius:999px;padding:8px 14px;color:#141414;cursor:pointer" style-focus="outline:2px solid #141414;outline-offset:3px">{{ motionLabel }}</button>
+            </nav>
+            <div style="position:relative;background:#FBFAF5;box-shadow:14px 20px 0 #E2DFD4;padding:200px 56px 56px;transform:{{ fr.a.card.tf }};opacity:{{ fr.a.card.op }};transition:{{ fr.a.card.tn }}">
+              <div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:150px;perspective:1600px;pointer-events:none">
+                <div style="width:100%;height:100%;background:linear-gradient(#EDEAE0,#F6F4EC);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transform:{{ fr.a.flap.tf }};transition:{{ fr.a.flap.tn }}"></div>
+              </div>
+              <div aria-hidden="true" style="position:absolute;left:50%;top:126px;width:48px;height:48px;margin-left:-24px;border-radius:50%;background:#B8FF60;border:1px solid #141414;display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-style:italic;font-size:22px;transform:{{ fr.a.seal.tf }};opacity:{{ fr.a.seal.op }};transition:{{ fr.a.seal.tn }}">S</div>
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:64px">
+                <div style="display:flex;flex-direction:column;gap:28px">
+                  <h2 aria-label="Let's build something properly." style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:96px;line-height:1;letter-spacing:-.02em">
+                    <sc-for list="{{ fr.a.words }}" as="w" hint-placeholder-count="4"><span aria-hidden="true" style="position:relative;display:inline-block;margin-right:.22em;font-style:{{ w.fs }};opacity:{{ w.op }};transition:{{ w.tn }}"><span style="position:absolute;left:0;top:0;color:#7FE7FF;mix-blend-mode:multiply;transform:{{ w.c1 }};opacity:{{ w.lo }};transition:{{ w.ltn }}">{{ w.t }}<span style="font-style:normal">{{ w.tail }}</span></span><span style="position:absolute;left:0;top:0;color:#FFB86B;mix-blend-mode:multiply;transform:{{ w.c2 }};opacity:{{ w.lo }};transition:{{ w.ltn }}">{{ w.t }}<span style="font-style:normal">{{ w.tail }}</span></span><span style="position:relative">{{ w.t }}<span style="font-style:normal">{{ w.tail }}</span></span></span></sc-for>
+                  </h2>
+                  <p style="margin:0;font-size:17px;line-height:1.6;max-width:480px;transform:{{ fr.a.intro.tf }};opacity:{{ fr.a.intro.op }};transition:{{ fr.a.intro.tn }}">Recruiters and clients alike — tell me about the role or the project. I reply within [PLACEHOLDER: 1–2 working days].</p>
+                  <div style="display:flex;flex-direction:column;gap:12px;margin-top:auto">
+                    <a href="mailto:" style="align-self:flex-start;font-family:'Instrument Serif',serif;font-size:34px;text-underline-offset:6px;transform:{{ fr.a.email.tf }};opacity:{{ fr.a.email.op }};transition:{{ fr.a.email.tn }}" style-focus="outline:2px solid #141414;outline-offset:4px">[PLACEHOLDER: personal email]</a>
+                    <div style="display:flex;gap:24px;font-family:'JetBrains Mono',monospace;font-size:14px;transform:{{ fr.a.links.tf }};opacity:{{ fr.a.links.op }};transition:{{ fr.a.links.tn }}">
+                      <a href="https://www.linkedin.com/in/smh12/" style-focus="outline:2px solid #141414;outline-offset:3px">linkedin.com/in/smh12 ↗</a>
+                      <a href="https://github.com/SMH73346" style-focus="outline:2px solid #141414;outline-offset:3px">github.com/SMH73346 ↗</a>
+                    </div>
+                  </div>
+                </div>
+                <div style="border-left:1px solid #D6D1C4;padding-left:48px;transform:{{ fr.a.form.tf }};opacity:{{ fr.a.form.op }};transition:{{ fr.a.form.tn }}">
+                  <dc-import name="ContactForm" fail-next="{{ failNext }}" reduced="{{ fr.reduced }}" hint-size="100%,460px"></dc-import>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+      <div style="flex:none;width:375px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:#4A4843"><span>375 — same sequence, seal fits above the headline</span><button onClick="{{ mf.replay }}" style="height:36px;padding:0 14px;border:1px solid #141414;background:#141414;color:#F2EFE6;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">↻ Replay</button></div>
+        <div ref="{{ mf.ref }}" data-screen-label="Contact mobile" style="background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18);padding:20px 20px 32px;display:flex;flex-direction:column;gap:20px;overflow:hidden">
+          <nav style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #141414;padding-bottom:8px"><span style="font-family:'Instrument Serif',serif;font-size:22px">Folio<span style="font-style:italic">/</span>SMH</span><button onClick="{{ toggleMotion }}" aria-pressed="{{ motionOn }}" style="font-family:'JetBrains Mono',monospace;font-size:11px;background:transparent;border:1px solid #141414;border-radius:999px;padding:0 12px;height:44px;color:#141414">{{ motionShort }}</button></nav>
+          <div style="background:#FBFAF5;box-shadow:6px 8px 0 #E2DFD4;position:relative;padding:104px 20px 24px;display:flex;flex-direction:column;gap:18px;transform:{{ mf.a.card.tf }};opacity:{{ mf.a.card.op }};transition:{{ mf.a.card.tn }}">
+            <div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:70px;perspective:800px;pointer-events:none">
+              <div style="width:100%;height:100%;background:linear-gradient(#EDEAE0,#F6F4EC);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transform:{{ mf.a.flap.tf }};transition:{{ mf.a.flap.tn }}"></div>
+            </div>
+            <div aria-hidden="true" style="position:absolute;left:50%;top:50px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:#B8FF60;border:1px solid #141414;display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-style:italic;font-size:18px;transform:{{ mf.a.seal.tf }};opacity:{{ mf.a.seal.op }};transition:{{ mf.a.seal.tn }}">S</div>
+            <h2 aria-label="Let's build something properly." style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:46px;line-height:1.02">
+              <sc-for list="{{ mf.a.words }}" as="w" hint-placeholder-count="4"><span aria-hidden="true" style="position:relative;display:inline-block;margin-right:.22em;font-style:{{ w.fs }};opacity:{{ w.op }};transition:{{ w.tn }}"><span style="position:absolute;left:0;top:0;color:#7FE7FF;mix-blend-mode:multiply;transform:{{ w.c1 }};opacity:{{ w.lo }};transition:{{ w.ltn }}">{{ w.t }}<span style="font-style:normal">{{ w.tail }}</span></span><span style="position:absolute;left:0;top:0;color:#FFB86B;mix-blend-mode:multiply;transform:{{ w.c2 }};opacity:{{ w.lo }};transition:{{ w.ltn }}">{{ w.t }}<span style="font-style:normal">{{ w.tail }}</span></span><span style="position:relative">{{ w.t }}<span style="font-style:normal">{{ w.tail }}</span></span></span></sc-for>
+            </h2>
+            <p style="margin:0;font-size:15px;line-height:1.55;transform:{{ mf.a.intro.tf }};opacity:{{ mf.a.intro.op }};transition:{{ mf.a.intro.tn }}">Tell me about the role or the project. I reply within [PLACEHOLDER: 1–2 working days].</p>
+            <a href="mailto:" style="font-family:'Instrument Serif',serif;font-size:22px;min-height:44px;display:flex;align-items:center;transform:{{ mf.a.email.tf }};opacity:{{ mf.a.email.op }};transition:{{ mf.a.email.tn }}">[PLACEHOLDER: personal email]</a>
+            <div style="display:flex;flex-direction:column;font-family:'JetBrains Mono',monospace;font-size:13px;transform:{{ mf.a.links.tf }};opacity:{{ mf.a.links.op }};transition:{{ mf.a.links.tn }}"><a href="https://www.linkedin.com/in/smh12/" style="min-height:44px;display:flex;align-items:center">linkedin.com/in/smh12 ↗</a><a href="https://github.com/SMH73346" style="min-height:44px;display:flex;align-items:center">github.com/SMH73346 ↗</a></div>
+            <div style="border-top:1px solid #D6D1C4;padding-top:16px;transform:{{ mf.a.form.tf }};opacity:{{ mf.a.form.op }};transition:{{ mf.a.form.tn }}">
+              <dc-import name="ContactForm" fail-next="{{ failNext }}" hint-size="100%,460px"></dc-import>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="form-states" style="display:flex;flex-direction:column;gap:28px">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#4A4843">B — FORM MICRO-INTERACTIONS · each state frozen · form column at desktop width</div>
+    <div style="display:flex;gap:40px;align-items:flex-end;background:#F2EFE6;padding:28px 32px;width:max-content">
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">BUTTON · DEFAULT</span><span style="display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border:1px solid #141414;box-shadow:2px 2px 0 #141414;font-weight:500;font-size:16px">Send message</span></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">HOVER · ink fill</span><span style="display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border:1px solid #141414;box-shadow:2px 2px 0 #141414;background:#141414;color:#F2EFE6;font-weight:500;font-size:16px">Send message</span></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">PRESS · 1 px print press</span><span style="display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border:1px solid #141414;box-shadow:1px 1px 0 #141414;transform:translate(1px,1px);background:#141414;color:#F2EFE6;font-weight:500;font-size:16px">Send message</span></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">KEYBOARD FOCUS</span><span style="display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border:1px solid #141414;box-shadow:2px 2px 0 #141414;outline:2px solid #141414;outline-offset:4px;font-weight:500;font-size:16px">Send message</span></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6B64">SENDING · disabled</span><span style="display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border:1px solid #6E6B64;color:#4A4843;font-weight:500;font-size:16px">Sending…</span></div>
+    </div>
+    <div style="display:flex;gap:32px;align-items:flex-start;width:max-content">
+      <sc-for list="{{ stateFrames }}" as="s" hint-placeholder-count="6">
+        <div style="flex:none;width:520px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#141414">{{ s.n }}</span><span style="font-size:13px;line-height:1.45;color:#4A4843;text-wrap:pretty">{{ s.cap }}</span></div>
+          <div data-screen-label="Form state" style="background:#FBFAF5;box-shadow:10px 14px 0 #E2DFD4;padding:40px 40px 32px;min-height:600px">
+            <dc-import name="ContactForm" preset="{{ s.preset }}" hint-size="100%,460px"></dc-import>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div id="reduced" style="display:flex;flex-direction:column;gap:28px">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#4A4843">C — REDUCED MOTION · prefers-reduced-motion or Motion: Off · final state, nothing moves</div>
+    <sc-for list="{{ reducedFrames }}" as="fr" hint-placeholder-count="1">
+      <div style="flex:none;width:1440px;display:flex;flex-direction:column;gap:12px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#4A4843">{{ fr.label }}</div>
+        <div data-screen-label="Contact reduced motion" style="position:relative;min-height:900px;background:#F2EFE6;box-shadow:0 30px 60px rgba(0,0,0,.18);padding:130px 64px 64px;overflow:hidden">
+          <nav style="position:absolute;left:64px;right:64px;top:40px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #141414;padding-bottom:14px">
+            <span style="font-family:'Instrument Serif',serif;font-size:26px">Folio<span style="font-style:italic">/</span>SMH</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:12px;border:1px solid #141414;border-radius:999px;padding:8px 14px">Motion: Off</span>
+          </nav>
+          <div style="position:relative;background:#FBFAF5;box-shadow:14px 20px 0 #E2DFD4;padding:200px 56px 56px">
+            <div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:150px;background:linear-gradient(#EDEAE0,#F6F4EC);clip-path:polygon(0 0,100% 0,50% 100%)"></div>
+            <div aria-hidden="true" style="position:absolute;left:50%;top:126px;width:48px;height:48px;margin-left:-24px;border-radius:50%;background:#B8FF60;border:1px solid #141414;display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-style:italic;font-size:22px">S</div>
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:64px">
+              <div style="display:flex;flex-direction:column;gap:28px">
+                <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:96px;line-height:1;letter-spacing:-.02em">Let's build something <span style="font-style:italic">properly</span>.</h2>
+                <p style="margin:0;font-size:17px;line-height:1.6;max-width:480px">Recruiters and clients alike — tell me about the role or the project. I reply within [PLACEHOLDER: 1–2 working days].</p>
+                <div style="display:flex;flex-direction:column;gap:12px;margin-top:auto">
+                  <a href="mailto:" style="align-self:flex-start;font-family:'Instrument Serif',serif;font-size:34px;text-underline-offset:6px">[PLACEHOLDER: personal email]</a>
+                  <div style="display:flex;gap:24px;font-family:'JetBrains Mono',monospace;font-size:14px"><a href="https://www.linkedin.com/in/smh12/">linkedin.com/in/smh12 ↗</a><a href="https://github.com/SMH73346">github.com/SMH73346 ↗</a></div>
+                </div>
+              </div>
+              <div style="border-left:1px solid #D6D1C4;padding-left:48px">
+                <dc-import name="ContactForm" reduced="{{ true }}" fail-next="{{ failNext }}" hint-size="100%,460px"></dc-import>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;speed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0.5,&quot;max&quot;:3,&quot;step&quot;:0.25,&quot;unit&quot;:&quot;×&quot;,&quot;section&quot;:&quot;Motion&quot;,&quot;tsType&quot;:&quot;number&quot;}}">
+class Component extends DCLogic {
+  state = { motion: true, rm: false, pl: { d: false, m: false }, failNext: false };
+  WORDS = [["Let's", false, ''], ['build', false, ''], ['something', false, ''], ['properly', true, '.']];
+  refs = {};
+  componentDidMount() {
+    const mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mq && mq.matches) this.setState({ rm: true });
+    this.refD = el => this.observe(el, 'd');
+    this.refM = el => this.observe(el, 'm');
+    this.forceUpdate();
+  }
+  componentWillUnmount() { Object.values(this.refs).forEach(io => io && io.disconnect()); clearTimeout(this.pt); }
+  observe(el, id) {
+    if (!el || this.refs[id]) return;
+    const check = () => {
+      const r = el.getBoundingClientRect(), vh = window.innerHeight || document.documentElement.clientHeight;
+      if (!r.height) return false;
+      const vis = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+      return vis / Math.min(r.height, vh) >= 0.35;
+    };
+    const iv = setInterval(() => { if (check()) { clearInterval(iv); this.play(id); } }, 150);
+    this.refs[id] = { disconnect: () => clearInterval(iv) };
+  }
+  play(id) {
+    this.setState(s => ({ pl: { ...s.pl, [id]: false } }));
+    this.pt = setTimeout(() => requestAnimationFrame(() => this.setState(s => ({ pl: { ...s.pl, [id]: true } }))), 40);
+  }
+  anim(id) {
+    const still = !this.state.motion || this.state.rm;
+    const fin = still || this.state.pl[id];
+    const k = this.props.speed ?? 1;
+    const live = !still && fin;
+    const tn = (parts, d) => live ? parts.map(([p, ms, e]) => `${p} ${ms * k}ms ${e} ${d * k}ms`).join(', ') : 'none';
+    const E = 'cubic-bezier(.2,.8,.2,1)', O = 'cubic-bezier(.34,1.6,.64,1)';
+    const fade = d => ({ tf: fin ? 'translateY(0)' : 'translateY(10px)', op: fin ? 1 : 0, tn: tn([['transform', 300, E], ['opacity', 300, 'ease']], d) });
+    return {
+      card: { tf: fin ? 'translateY(0)' : 'translateY(36px)', op: fin ? 1 : 0, tn: tn([['transform', 500, E], ['opacity', 300, 'ease']], 0) },
+      flap: { tf: fin ? 'rotateX(0deg)' : 'rotateX(178deg)', tn: tn([['transform', 450, 'cubic-bezier(.45,0,.2,1)']], 350) },
+      seal: { tf: fin ? 'scale(1) rotate(0deg)' : 'scale(1.7) rotate(-20deg)', op: fin ? 1 : 0, tn: tn([['transform', 250, O], ['opacity', 80, 'linear']], 1050) },
+      intro: fade(1100), email: fade(1160), links: fade(1220), form: fade(1300),
+      words: this.WORDS.map(([t, it, tail], i) => {
+        const d = 700 + i * 90;
+        return {
+          t, tail, fs: it ? 'italic' : 'normal',
+          op: fin ? 1 : 0, tn: tn([['opacity', 90, 'linear']], d),
+          c1: fin ? 'translate(0,0)' : 'translate(-2px,1px)', c2: fin ? 'translate(0,0)' : 'translate(2px,-1px)',
+          lo: fin ? 0 : 1, ltn: tn([['transform', 300, E], ['opacity', 300, 'ease']], d + 40)
+        };
+      })
+    };
+  }
+  renderVals() {
+    const m = this.state.motion, f = this.state.failNext;
+    const replay = id => () => { this.setState(s => ({ motion: true, pl: { ...s.pl, [id]: false } })); clearTimeout(this.pt); this.pt = setTimeout(() => requestAnimationFrame(() => this.setState(s => ({ pl: { ...s.pl, [id]: true } }))), 60); };
+    const TL = [['K1 · last sheet', 0, 500, '#E2DFD4'], ['K2 · fold', 350, 800, '#D6D1C4'], ['K3 · print pass', 700, 1310, '#7FE7FF'], ['K4 · sealed', 1050, 1300, '#B8FF60'], ['Intro · email · links', 1100, 1520, '#E2DFD4'], ['Form', 1300, 1600, '#FFB86B']];
+    return {
+      motionOn: m ? 'true' : 'false', motionLabel: m ? 'Motion: On' : 'Motion: Off', motionShort: m ? 'MOTION ON' : 'MOTION OFF',
+      toggleMotion: () => this.setState(s => ({ motion: !s.motion })),
+      failNext: f,
+      setOk: () => this.setState({ failNext: false }), setFail: () => this.setState({ failNext: true }),
+      okPressed: f ? 'false' : 'true', failPressed: f ? 'true' : 'false',
+      okBg: f ? 'transparent' : '#141414', okFg: f ? '#141414' : '#F2EFE6', failBg: f ? '#141414' : 'transparent', failFg: f ? '#F2EFE6' : '#141414',
+      timeline: TL.map(([n, s, e, c]) => ({ n, c, x: s / 16, w: (e - s) / 16, r: `${s}–${e} ms` })),
+      deskFrames: [{ label: '1440 — plays at 35% in view', ref: this.refD, a: this.anim('d'), reduced: false, replay: replay('d') }],
+      mf: { ref: this.refM, a: this.anim('m'), replay: replay('m') },
+      reducedFrames: [{ label: '1440 — headline crisp, flap closed, seal on; field underlines appear without drawing' }],
+      stateFrames: [
+        { preset: 'idle', n: 'DEFAULT', cap: 'Labels sit above each field and never disappear.' },
+        { preset: 'focus', n: 'FOCUS · Email', cap: 'A 2 px ink underline draws left → right in 320 ms.' },
+        { preset: 'error', n: 'ERROR', cap: 'Amber bar marks the field; message sits beneath in an amber block with ink text. Focus moves to the first error.' },
+        { preset: 'sending', n: 'SENDING', cap: 'Button reads “Sending…” and is disabled.' },
+        { preset: 'success', n: 'SUCCESS', cap: 'Form is replaced by a confirmation stamped in with the seal motion.' },
+        { preset: 'failure', n: 'FAILURE', cap: 'Message kept. Error line plus direct email and profile links.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

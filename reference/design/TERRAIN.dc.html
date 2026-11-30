@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=Geist+Mono:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#D9D7D1;font-family:'Inter Tight',system-ui,sans-serif;color:#141414}a{color:inherit}a:hover{color:inherit;text-decoration-color:#B8FF60}*{box-sizing:border-box}</style>
+</helmet>
+<section style="padding:96px;display:flex;flex-direction:column;gap:96px">
+  <div style="display:flex;flex-direction:column;gap:12px;max-width:1100px">
+    <div style="font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:.08em;color:#4A4843">TURN 2 · TERRAIN — KINETIC NEO-SWISS · ALL SCREENS · 1440 + 375</div>
+    <div style="font-family:'Instrument Serif',serif;font-size:56px;line-height:1.05">TERRAIN — a living field on a 12-column grid</div>
+    <div style="font-size:16px;line-height:1.55;color:#3A3833;max-width:820px;text-wrap:pretty">Column fields are CSS stand-ins for the instanced WebGL heightfield. Lime = ripple crests, current role, active states. Discipline markers are small squares: lime Front-End, cyan WordPress, amber Shopify. Secondary text uses #A3A3AC; #6B6B75 is kept for inactive non-text elements so everything passes AA.</div>
+  </div>
+
+  <div id="hero" style="display:flex;flex-direction:column;gap:20px">
+    <div style="font-family:'Geist Mono',monospace;font-size:13px;color:#4A4843">01 — HERO (revised headline)</div>
+    <div style="display:flex;gap:48px;align-items:flex-start;width:max-content">
+      <div data-screen-label="TERRAIN Hero desktop" style="flex:none;width:1440px;height:900px;position:relative;overflow:hidden;background:#101014;color:#EDEDE8;box-shadow:0 30px 60px rgba(0,0,0,.25)">
+        <sc-for list="{{ fieldDesk }}" as="b" hint-placeholder-count="0"><div style="position:absolute;left:{{ b.x }}px;top:{{ b.y }}px;width:{{ b.w }}px;height:{{ b.h }}px;background:{{ b.bg }};border-top:{{ b.cap }}"></div></sc-for>
+        <div style="position:absolute;left:0;right:0;top:0;height:580px;background:linear-gradient(#101014 66%,rgba(16,16,20,0))"></div>
+        <div style="position:absolute;inset:0 48px;background:repeating-linear-gradient(90deg,rgba(237,237,232,.06) 0 1px,transparent 1px calc((100% - 1px)/12));pointer-events:none"></div>
+        <nav style="position:absolute;left:48px;right:48px;top:32px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-family:'Geist Mono',monospace;font-size:13px;align-items:center">
+          <span style="grid-column:1 / 4;font-weight:500">S.M. HUSSAIN</span>
+          <span style="grid-column:4 / 7;color:#A3A3AC">Web Developer — FE / WP / Shopify</span>
+          <a href="#projects" style="grid-column:8;text-decoration:none" style-focus="outline:2px solid #B8FF60;outline-offset:4px">Work</a>
+          <a href="#story" style="grid-column:9;text-decoration:none" style-focus="outline:2px solid #B8FF60;outline-offset:4px">About</a>
+          <a href="#contact" style="grid-column:10;text-decoration:none" style-focus="outline:2px solid #B8FF60;outline-offset:4px">Contact</a>
+          <button onClick="{{ toggleMotion }}" aria-pressed="{{ motionOn }}" style="grid-column:11 / 13;justify-self:end;font-family:'Geist Mono',monospace;font-size:12px;background:transparent;border:1px solid #A3A3AC;padding:8px 12px;color:#EDEDE8;cursor:pointer;min-height:36px" style-focus="outline:2px solid #B8FF60;outline-offset:3px">{{ motionLabel }}</button>
+        </nav>
+        <div style="position:absolute;left:48px;top:112px;display:flex;gap:18px;font-family:'Geist Mono',monospace;font-size:13px;color:#A3A3AC"><span>01 — Hero</span><span style="display:flex;gap:6px;align-items:center"><span style="width:8px;height:8px;background:#B8FF60"></span>Front-End</span><span style="display:flex;gap:6px;align-items:center"><span style="width:8px;height:8px;background:#7FE7FF"></span>WordPress</span><span style="display:flex;gap:6px;align-items:center"><span style="width:8px;height:8px;background:#FFB86B"></span>Shopify</span></div>
+        <h1 style="position:absolute;left:42px;top:140px;margin:0;font-family:'Inter Tight',sans-serif;font-weight:800;font-size:112px;line-height:.9;letter-spacing:-.05em;width:1400px">Websites built properly —<br>on WordPress, Shopify<br>and beyond.</h1>
+        <div style="position:absolute;left:48px;top:470px;font-family:'Geist Mono',monospace;font-size:12px;color:#A3A3AC">ALT HEADLINE (H0) — “Turning ideas into high-quality web experiences.”</div>
+        <div style="position:absolute;left:48px;right:48px;top:592px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-family:'Geist Mono',monospace;font-size:13px;line-height:1.6;border-top:1px solid rgba(237,237,232,.25);padding-top:14px;background:rgba(16,16,20,.82)">
+          <div style="grid-column:1 / 4"><div style="color:#A3A3AC">Role</div>Web Developer</div>
+          <div style="grid-column:4 / 7"><div style="color:#A3A3AC">Stack</div>WordPress · Shopify · React</div>
+          <div style="grid-column:7 / 9"><div style="color:#A3A3AC">Experience</div>3.5+ yrs professional<br>Building since 2021</div>
+          <div style="grid-column:9 / 13;display:flex;gap:8px;justify-content:flex-end;align-items:flex-start">
+            <a href="#projects" style="text-decoration:none;background:#B8FF60;color:#101014;font-family:'Inter Tight',sans-serif;font-weight:700;font-size:15px;padding:14px 20px" style-focus="outline:2px solid #EDEDE8;outline-offset:3px">Explore Projects</a>
+            <a href="#contact" style="text-decoration:none;border:1px solid #EDEDE8;font-family:'Inter Tight',sans-serif;font-weight:700;font-size:15px;padding:13px 20px" style-focus="outline:2px solid #B8FF60;outline-offset:3px">Let's Work Together</a>
+          </div>
+        </div>
+      </div>
+      <div data-screen-label="TERRAIN Hero mobile" style="flex:none;width:375px;height:812px;position:relative;overflow:hidden;background:#101014;color:#EDEDE8;box-shadow:0 30px 60px rgba(0,0,0,.25)">
+        <sc-for list="{{ fieldMob }}" as="b" hint-placeholder-count="0"><div style="position:absolute;left:{{ b.x }}px;top:{{ b.y }}px;width:{{ b.w }}px;height:{{ b.h }}px;background:{{ b.bg }};border-top:{{ b.cap }}"></div></sc-for>
+        <div style="position:absolute;left:0;right:0;top:0;height:600px;background:linear-gradient(#101014 78%,rgba(16,16,20,0))"></div>
+        <nav style="position:absolute;left:16px;right:16px;top:16px;display:flex;justify-content:space-between;align-items:center;font-family:'Geist Mono',monospace;font-size:12px">
+          <span>S.M. HUSSAIN</span>
+          <div style="display:flex;gap:6px">
+            <button onClick="{{ toggleMotion }}" aria-pressed="{{ motionOn }}" aria-label="Toggle motion" style="font-family:'Geist Mono',monospace;font-size:11px;background:transparent;border:1px solid #A3A3AC;padding:0 10px;height:44px;color:#EDEDE8">{{ motionShort }}</button>
+            <button aria-label="Menu" style="width:44px;height:44px;border:1px solid #A3A3AC;background:transparent;color:#EDEDE8;font-family:'Geist Mono',monospace;font-size:11px">☰</button>
+          </div>
+        </nav>
+        <div style="position:absolute;left:16px;top:92px;font-family:'Geist Mono',monospace;font-size:12px;color:#A3A3AC">01 — Hero</div>
+        <h1 style="position:absolute;left:12px;right:12px;top:116px;margin:0;font-family:'Inter Tight',sans-serif;font-weight:800;font-size:52px;line-height:.9;letter-spacing:-.05em">Websites built properly — on WordPress, Shopify and beyond.</h1>
+        <div style="position:absolute;left:16px;right:16px;top:368px;font-family:'Geist Mono',monospace;font-size:10px;line-height:1.5;color:#A3A3AC">ALT (H0) — “Turning ideas into high-quality web experiences.”</div>
+        <div style="position:absolute;left:16px;right:16px;top:412px;display:grid;grid-template-columns:1fr 1fr;gap:10px;font-family:'Geist Mono',monospace;font-size:12px;line-height:1.5;border-top:1px solid rgba(237,237,232,.25);padding-top:10px">
+          <div><div style="color:#A3A3AC">Experience</div>3.5+ yrs · since 2021</div>
+          <div><div style="color:#A3A3AC">Stack</div>WP · Shopify · React</div>
+        </div>
+        <div style="position:absolute;left:16px;right:16px;top:494px;display:flex;flex-direction:column;gap:8px">
+          <a href="#projects" style="text-decoration:none;background:#B8FF60;color:#101014;font-weight:700;height:48px;display:flex;align-items:center;padding:0 16px">Explore Projects →</a>
+          <a href="#contact" style="text-decoration:none;border:1px solid #EDEDE8;font-weight:700;height:48px;display:flex;align-items:center;padding:0 16px">Let's Work Together</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="story" style="display:flex;flex-direction:column;gap:20px">
+    <div style="font-family:'Geist Mono',monospace;font-size:13px;color:#4A4843">02 — STORY · columns rise into the career chart, then flatten into the skills matrix</div>
+    <div style="display:flex;gap:48px;align-items:flex-start;width:max-content">
+      <div data-screen-label="TERRAIN Story desktop" style="flex:none;width:1440px;background:#101014;color:#EDEDE8;box-shadow:0 30px 60px rgba(0,0,0,.25);padding:72px 48px;display:flex;flex-direction:column;gap:88px">
+        <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start">
+          <div style="grid-column:1 / 3;font-family:'Inter Tight',sans-serif;font-weight:800;font-size:160px;line-height:.8;letter-spacing:-.06em">02</div>
+          <h2 style="grid-column:3 / 9;margin:0;font-weight:800;font-size:72px;line-height:.92;letter-spacing:-.045em">Brief to launch, then the years after.</h2>
+          <div style="grid-column:9 / 13;display:flex;flex-direction:column;gap:14px;font-size:17px;line-height:1.6;color:#D4D4CE">
+            <p style="margin:0">Web developer across Front-End, WordPress and Shopify. 3.5+ years of professional web development · building for the web since 2021.</p>
+            <p style="margin:0">Custom WordPress themes, Shopify stores and React apps — including a full-stack multi-tenant platform I build and maintain solo.</p>
+            <span style="font-family:'Geist Mono',monospace;font-size:12px;color:#A3A3AC">Location / time zone [VERIFY]</span>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #6B6B75">
+          <div style="padding:20px 20px 0 0;display:flex;flex-direction:column;gap:10px;border-right:1px solid #2C2C34"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#A3A3AC;display:flex;gap:8px;align-items:center"><span style="width:8px;height:8px;background:#7FE7FF"></span>S/01 WordPress</span><span style="font-weight:700;font-size:28px;letter-spacing:-.02em">Builds &amp; redesigns</span><span style="font-size:15px;line-height:1.5;color:#D4D4CE">Custom themes, ACF, Elementor, WooCommerce.</span></div>
+          <div style="padding:20px;display:flex;flex-direction:column;gap:10px;border-right:1px solid #2C2C34"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#A3A3AC;display:flex;gap:8px;align-items:center"><span style="width:8px;height:8px;background:#FFB86B"></span>S/02 Shopify</span><span style="font-weight:700;font-size:28px;letter-spacing:-.02em">Stores that ship</span><span style="font-size:15px;line-height:1.5;color:#D4D4CE">Theme customisation, product setup, fulfilment workflows.</span></div>
+          <div style="padding:20px;display:flex;flex-direction:column;gap:10px;border-right:1px solid #2C2C34"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#A3A3AC;display:flex;gap:8px;align-items:center"><span style="width:8px;height:8px;background:#B8FF60"></span>S/03 Front-End</span><span style="font-weight:700;font-size:28px;letter-spacing:-.02em">React &amp; full-stack</span><span style="font-size:15px;line-height:1.5;color:#D4D4CE">Pages, components, admin UIs, Supabase back-ends.</span></div>
+          <div style="padding:20px 0 0 20px;display:flex;flex-direction:column;gap:10px"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#A3A3AC">S/04 All</span><span style="font-weight:700;font-size:28px;letter-spacing:-.02em">Care &amp; maintenance</span><span style="font-size:15px;line-height:1.5;color:#D4D4CE">Updates, SEO, Search Console, restores.</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;font-family:'Geist Mono',monospace;font-size:13px"><span>02.3 — Experience · one column = one month · Jan 2021 → Oct 2026</span><span style="color:#A3A3AC">Building for the web since 2021.</span></div>
+          <div style="position:relative;height:22px;font-family:'Geist Mono',monospace;font-size:12px">
+            <span style="position:absolute;left:37.1%">01 Axie Consulting</span>
+            <span style="position:absolute;left:68%;color:#FFB86B">03 Aerosoft ↘</span>
+            <span style="position:absolute;left:84%;color:#B8FF60">05 Ghost Digital and Data</span>
+          </div>
+          <div style="display:flex;gap:2px;align-items:flex-end;height:180px;border-bottom:1px solid #6B6B75">
+            <sc-for list="{{ months }}" as="mo" hint-placeholder-count="70"><div style="flex:1;height:{{ mo.h }}px;background:{{ mo.bg }}"></div></sc-for>
+          </div>
+          <div style="display:flex;gap:2px;height:14px">
+            <sc-for list="{{ months }}" as="mo" hint-placeholder-count="70"><div style="flex:1;height:{{ mo.fh }}px;background:{{ mo.fc }}"></div></sc-for>
+          </div>
+          <div style="display:flex;gap:2px;font-family:'Geist Mono',monospace;font-size:11px;color:#A3A3AC;margin-top:-8px">
+            <sc-for list="{{ months }}" as="mo" hint-placeholder-count="70"><div style="flex:1;white-space:nowrap;overflow:visible;width:0">{{ mo.yr }}</div></sc-for>
+          </div>
+          <div style="display:flex;gap:28px;font-family:'Geist Mono',monospace;font-size:12px;color:#A3A3AC"><span style="display:flex;gap:6px;align-items:center"><span style="width:14px;height:14px;background:#EDEDE8"></span>Main role / contract</span><span style="display:flex;gap:6px;align-items:center"><span style="width:14px;height:6px;background:#A3A3AC"></span>Parallel freelance track</span><span style="display:flex;gap:6px;align-items:center"><span style="width:14px;height:14px;background:#B8FF60"></span>Current</span><span>Height encodes presence only — not a metric.</span></div>
+          <div style="display:flex;flex-direction:column;margin-top:12px">
+            <sc-for list="{{ timeline }}" as="t" hint-placeholder-count="5">
+              <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:baseline;border-top:1px solid #2C2C34;padding:14px 0">
+                <span style="grid-column:1;font-family:'Geist Mono',monospace;font-size:13px;color:#A3A3AC">{{ t.n }}</span>
+                <span style="grid-column:2 / 4;font-family:'Geist Mono',monospace;font-size:13px">{{ t.d }}</span>
+                <span style="grid-column:4 / 9;font-weight:700;font-size:22px;letter-spacing:-.02em;color:{{ t.tc }}">{{ t.role }}</span>
+                <span style="grid-column:9 / 11;font-size:15px">{{ t.org }}</span>
+                <span style="grid-column:11 / 13;display:flex;gap:10px;justify-content:flex-end;font-family:'Geist Mono',monospace;font-size:11px;color:#A3A3AC">{{ t.track }}<sc-for list="{{ t.marks }}" as="mk" hint-placeholder-count="1"><span title="{{ mk.l }}" style="width:9px;height:9px;background:{{ mk.c }};align-self:center"></span></sc-for></span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="font-family:'Geist Mono',monospace;font-size:13px">02.4 — Skills matrix</div>
+          <sc-for list="{{ skills }}" as="s" hint-placeholder-count="5">
+            <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;border-top:1px solid #2C2C34;padding-top:12px">
+              <span style="grid-column:1 / 3;display:flex;gap:8px;align-items:center;font-family:'Geist Mono',monospace;font-size:13px"><span style="width:9px;height:9px;background:{{ s.c }}"></span>{{ s.k }}</span>
+              <div style="grid-column:3 / 13;display:flex;gap:6px;flex-wrap:wrap">
+                <sc-for list="{{ s.items }}" as="it" hint-placeholder-count="4"><span style="border:1px solid #6B6B75;padding:8px 12px;font-size:15px">{{ it }}</span></sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;border-top:1px solid #6B6B75;padding-top:20px">
+          <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#A3A3AC">W/01</span><span style="font-weight:700;font-size:24px">Understand</span><span style="font-size:14px;line-height:1.5;color:#D4D4CE">Goals, audience, constraints.</span></div>
+          <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#A3A3AC">W/02</span><span style="font-weight:700;font-size:24px">Plan</span><span style="font-size:14px;line-height:1.5;color:#D4D4CE">Structure, platform, data model.</span></div>
+          <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#A3A3AC">W/03</span><span style="font-weight:700;font-size:24px">Build</span><span style="font-size:14px;line-height:1.5;color:#D4D4CE">Custom code over plugin piles.</span></div>
+          <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#A3A3AC">W/04</span><span style="font-weight:700;font-size:24px">Test</span><span style="font-size:14px;line-height:1.5;color:#D4D4CE">Devices, speed, rehearsed migrations.</span></div>
+          <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#B8FF60">W/05</span><span style="font-weight:700;font-size:24px">Deliver &amp; maintain</span><span style="font-size:14px;line-height:1.5;color:#D4D4CE">Launch, then ongoing care.</span></div>
+        </div>
+      </div>
+
+      <div data-screen-label="TERRAIN Story mobile" style="flex:none;width:375px;background:#101014;color:#EDEDE8;box-shadow:0 30px 60px rgba(0,0,0,.25);padding:32px 16px;display:flex;flex-direction:column;gap:36px">
+        <div style="display:flex;flex-direction:column;gap:12px"><span style="font-weight:800;font-size:88px;line-height:.8;letter-spacing:-.06em">02</span><h2 style="margin:0;font-weight:800;font-size:38px;line-height:.95;letter-spacing:-.04em">Brief to launch, then the years after.</h2><p style="margin:0;font-size:15px;line-height:1.6;color:#D4D4CE">3.5+ years of professional web development · building for the web since 2021.</p></div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font-family:'Geist Mono',monospace;font-size:12px">02.3 — Experience</span>
+          <span style="font-family:'Geist Mono',monospace;font-size:11px;color:#A3A3AC">Building for the web since 2021.</span>
+          <sc-for list="{{ timeline }}" as="t" hint-placeholder-count="5">
+            <div style="display:grid;grid-template-columns:{{ t.mcols }};gap:10px;border-top:1px solid #2C2C34;padding:12px 0">
+              <div style="background:{{ t.barC }};width:{{ t.barW }};min-height:56px"></div>
+              <div style="display:flex;flex-direction:column;gap:3px"><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#A3A3AC">{{ t.d }} · {{ t.track }}</span><span style="font-weight:700;font-size:18px;line-height:1.2;color:{{ t.tc }}">{{ t.role }}</span><span style="font-size:14px">{{ t.org }}</span></div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span style="font-family:'Geist Mono',monospace;font-size:12px">02.4 — Skills</span>
+          <sc-for list="{{ skills }}" as="s" hint-placeholder-count="5">
+            <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid #2C2C34;padding-top:10px"><span style="display:flex;gap:8px;align-items:center;font-family:'Geist Mono',monospace;font-size:12px"><span style="width:8px;height:8px;background:{{ s.c }}"></span>{{ s.k }}</span><div style="display:flex;gap:4px;flex-wrap:wrap"><sc-for list="{{ s.items }}" as="it" hint-placeholder-count="4"><span style="border:1px solid #6B6B75;padding:5px 8px;font-size:13px">{{ it }}</span></sc-for></div></div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:20px;width:max-content">
+      <sc-for list="{{ boards.story }}" as="k" hint-placeholder-count="4">
+        <div style="flex:none;width:440px;display:flex;flex-direction:column;gap:10px">
+          <div style="height:220px;background:#101014;position:relative;display:flex;align-items:flex-end;gap:4px;padding:0 16px 16px">
+            <span style="position:absolute;left:12px;top:10px;font-family:'Geist Mono',monospace;font-size:11px;color:#A3A3AC">{{ k.n }} · {{ k.t }}</span>
+            <sc-for list="{{ k.bars }}" as="b" hint-placeholder-count="24"><div style="flex:1;height:{{ b.v }}px;background:{{ b.c }}"></div></sc-for>
+          </div>
+          <div style="font-size:14px;line-height:1.45;text-wrap:pretty">{{ k.cap }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div id="projects" style="display:flex;flex-direction:column;gap:20px">
+    <div style="font-family:'Geist Mono',monospace;font-size:13px;color:#4A4843">03 — PROJECTS · numbered list; hover raises a plinth under the preview (filters &amp; hover live)</div>
+    <div style="display:flex;gap:48px;align-items:flex-start;width:max-content">
+      <div data-screen-label="TERRAIN Projects desktop" style="flex:none;width:1440px;background:#101014;color:#EDEDE8;box-shadow:0 30px 60px rgba(0,0,0,.25);padding:72px 48px;display:flex;flex-direction:column;gap:40px">
+        <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end">
+          <div style="grid-column:1 / 3;font-weight:800;font-size:160px;line-height:.8;letter-spacing:-.06em">03</div>
+          <h2 style="grid-column:3 / 8;margin:0;font-weight:800;font-size:96px;line-height:.85;letter-spacing:-.05em">Work</h2>
+          <div role="group" aria-label="Filter by discipline" style="grid-column:8 / 13;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+            <sc-for list="{{ chips }}" as="c" hint-placeholder-count="6">
+              <button onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="display:flex;gap:8px;align-items:center;font-family:'Geist Mono',monospace;font-size:12px;height:40px;padding:0 14px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};cursor:pointer" style-focus="outline:2px solid #B8FF60;outline-offset:3px"><span style="width:8px;height:8px;background:{{ c.dc }};outline:1px solid #6B6B75"></span>{{ c.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px">
+          <div onMouseLeave="{{ clearHover }}" style="grid-column:1 / 9;display:flex;flex-direction:column;border-top:1px solid #6B6B75">
+            <sc-for list="{{ list }}" as="r" hint-placeholder-count="14">
+              <a href="#case" onMouseEnter="{{ r.enter }}" onFocus="{{ r.enter }}" style="text-decoration:none;display:grid;grid-template-columns:56px minmax(0,1.3fr) 200px minmax(0,1.4fr) 120px;gap:16px;align-items:baseline;padding:16px 8px;border-bottom:1px solid #2C2C34;background:{{ r.bg }}" style-focus="outline:2px solid #B8FF60;outline-offset:-2px">
+                <span style="font-family:'Geist Mono',monospace;font-size:13px;color:{{ r.numC }}">{{ r.n }}</span>
+                <span style="font-weight:700;font-size:26px;letter-spacing:-.03em;line-height:1.05">{{ r.name }}</span>
+                <span style="display:flex;gap:8px;align-items:center;font-family:'Geist Mono',monospace;font-size:12px;color:#D4D4CE"><span style="width:8px;height:8px;flex:none;background:{{ r.dc }};border:{{ r.bd }}"></span>{{ r.cat }}</span>
+                <span style="font-size:14px;line-height:1.45;color:#D4D4CE">{{ r.role }}</span>
+                <span style="justify-self:end;font-family:'Geist Mono',monospace;font-size:12px">{{ r.link }}</span>
+              </a>
+            </sc-for>
+          </div>
+          <div style="grid-column:9 / 13;display:flex;flex-direction:column;gap:0;align-self:start">
+            <div style="aspect-ratio:3/4;border:1px solid #6B6B75;display:flex;flex-direction:column;padding:14px;gap:10px;background:#16161B">
+              <div style="display:flex;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:12px;color:#A3A3AC"><span>PREVIEW {{ hvNo }}</span><span style="display:flex;gap:6px;align-items:center"><span style="width:8px;height:8px;background:{{ hvDc }}"></span>{{ hvDisc }}</span></div>
+              <div style="flex:1;background:repeating-linear-gradient(90deg,#1E1E25 0 22px,#16161B 22px 24px);display:flex;align-items:center;justify-content:center;font-family:'Geist Mono',monospace;font-size:12px;color:#A3A3AC">[ screenshot ]</div>
+              <div style="font-weight:700;font-size:24px;letter-spacing:-.02em">{{ hvName }}</div>
+            </div>
+            <div style="display:flex;gap:2px;align-items:flex-start;height:100px">
+              <sc-for list="{{ plinth }}" as="p" hint-placeholder-count="20"><div style="flex:1;height:{{ p.v }}px;background:{{ p.c }};border-bottom:2px solid #B8FF60;transition:height .3s"></div></sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div data-screen-label="TERRAIN Projects mobile" style="flex:none;width:375px;background:#101014;color:#EDEDE8;box-shadow:0 30px 60px rgba(0,0,0,.25);padding:32px 16px;display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;gap:12px;align-items:flex-end"><span style="font-weight:800;font-size:88px;line-height:.8;letter-spacing:-.06em">03</span><h2 style="margin:0;font-weight:800;font-size:48px;line-height:.85;letter-spacing:-.05em">Work</h2></div>
+        <div role="group" aria-label="Filter by discipline" style="display:flex;gap:6px;flex-wrap:wrap">
+          <sc-for list="{{ mchips }}" as="c" hint-placeholder-count="6"><button onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="display:flex;gap:6px;align-items:center;font-family:'Geist Mono',monospace;font-size:11px;height:44px;padding:0 12px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }}"><span style="width:8px;height:8px;background:{{ c.dc }};outline:1px solid #6B6B75"></span>{{ c.label }}</button></sc-for>
+        </div>
+        <sc-for list="{{ mlist }}" as="r" hint-placeholder-count="14">
+          <a href="#case" style="text-decoration:none;display:flex;flex-direction:column;gap:6px;border-top:1px solid #2C2C34;padding:14px 0">
+            <sc-if value="{{ r.feat }}" hint-placeholder-val="{{ false }}"><div style="height:260px;border:1px solid #6B6B75;background:repeating-linear-gradient(90deg,#1E1E25 0 18px,#16161B 18px 20px);display:flex;align-items:flex-end;padding:10px;font-family:'Geist Mono',monospace;font-size:11px;color:#A3A3AC;margin-bottom:6px">MONOLITH · [ screenshot ]</div></sc-if>
+            <span style="display:flex;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:11px;color:#A3A3AC"><span>{{ r.n }}</span><span style="display:flex;gap:6px;align-items:center"><span style="width:8px;height:8px;background:{{ r.dc }};border:{{ r.bd }}"></span>{{ r.cat }}</span></span>
+            <span style="font-weight:700;font-size:22px;letter-spacing:-.03em">{{ r.name }}</span>
+            <span style="font-size:13px;line-height:1.45;color:#D4D4CE">{{ r.role }}</span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display:flex;gap:20px;width:max-content">
+      <sc-for list="{{ boards.proj }}" as="k" hint-placeholder-count="4">
+        <div style="flex:none;width:440px;display:flex;flex-direction:column;gap:10px">
+          <div style="height:220px;background:#101014;position:relative;display:flex;align-items:flex-end;gap:4px;padding:0 16px 16px">
+            <span style="position:absolute;left:12px;top:10px;font-family:'Geist Mono',monospace;font-size:11px;color:#A3A3AC">{{ k.n }} · {{ k.t }}</span>
+            <sc-for list="{{ k.bars }}" as="b" hint-placeholder-count="24"><div style="flex:1;height:{{ b.v }}px;background:{{ b.c }}"></div></sc-for>
+          </div>
+          <div style="font-size:14px;line-height:1.45;text-wrap:pretty">{{ k.cap }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div id="case" style="display:flex;flex-direction:column;gap:20px">
+    <div style="font-family:'Geist Mono',monospace;font-size:13px;color:#4A4843">CASE STUDY — Zarrar Cooling Services · Swiss data sheet · off-white reading ground, field paused</div>
+    <div style="display:flex;gap:48px;align-items:flex-start;width:max-content">
+      <article data-screen-label="TERRAIN Case desktop" style="flex:none;width:1440px;background:#EDEDE8;color:#101014;box-shadow:0 30px 60px rgba(0,0,0,.2);padding:32px 48px 72px;display:flex;flex-direction:column;gap:64px">
+        <nav style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;font-family:'Geist Mono',monospace;font-size:13px;border-bottom:1px solid #101014;padding-bottom:14px">
+          <a href="#projects" style="grid-column:1 / 3;text-decoration:none" style-focus="outline:2px solid #101014;outline-offset:4px">← 03 Work</a>
+          <span style="grid-column:3 / 7;color:#55555E">S.M. HUSSAIN / CASE 01 of 03</span>
+          <button onClick="{{ toggleMotion }}" aria-pressed="{{ motionOn }}" style="grid-column:11 / 13;justify-self:end;font-family:'Geist Mono',monospace;font-size:12px;background:transparent;border:1px solid #101014;padding:8px 12px;color:#101014;cursor:pointer" style-focus="outline:2px solid #101014;outline-offset:3px">{{ motionLabel }}</button>
+        </nav>
+        <header style="display:flex;flex-direction:column;gap:40px">
+          <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end">
+            <span style="grid-column:1 / 3;font-family:'Geist Mono',monospace;font-size:13px">C/01</span>
+            <h1 style="grid-column:3 / 13;margin:0;font-weight:800;font-size:128px;line-height:.86;letter-spacing:-.055em">Zarrar Cooling Services</h1>
+          </div>
+          <dl style="margin:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;border-top:2px solid #101014;border-bottom:1px solid #101014">
+            <div style="grid-column:1 / 3;padding:14px 0"><dt style="font-family:'Geist Mono',monospace;font-size:12px;color:#55555E">Discipline</dt><dd style="margin:4px 0 0;display:flex;gap:8px;align-items:center;font-size:16px"><span style="font-family:'Geist Mono',monospace;font-size:11px;background:#B8FF60;padding:2px 6px">Front-End</span>Full-stack</dd></div>
+            <div style="grid-column:3 / 6;padding:14px 0"><dt style="font-family:'Geist Mono',monospace;font-size:12px;color:#55555E">Role</dt><dd style="margin:4px 0 0;font-size:16px">Solo — planning, UI/UX, front-end, back-end</dd></div>
+            <div style="grid-column:6 / 9;padding:14px 0"><dt style="font-family:'Geist Mono',monospace;font-size:12px;color:#55555E">Stack</dt><dd style="margin:4px 0 0;font-size:16px">React · Supabase (Postgres, RLS) · Hosting [VERIFY]</dd></div>
+            <div style="grid-column:9 / 11;padding:14px 0"><dt style="font-family:'Geist Mono',monospace;font-size:12px;color:#55555E">Year</dt><dd style="margin:4px 0 0;font-size:16px">Jul 2025 – present</dd></div>
+            <div style="grid-column:11 / 13;padding:14px 0"><dt style="font-family:'Geist Mono',monospace;font-size:12px;color:#55555E">Link</dt><dd style="margin:4px 0 0;font-size:16px"><a href="#" style-focus="outline:2px solid #101014;outline-offset:3px">[VERIFY: URL] ↗</a></dd></div>
+          </dl>
+          <div style="height:440px;background:#101014;display:flex;align-items:center;justify-content:center;font-family:'Geist Mono',monospace;font-size:13px;color:#A3A3AC">[ monolith face → hero screenshot · anonymised demo data ]</div>
+        </header>
+        <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:56px;font-size:19px;line-height:1.65">
+          <h2 style="grid-column:1 / 4;margin:0;font-family:'Geist Mono',monospace;font-weight:500;font-size:13px">01 Overview</h2>
+          <p style="grid-column:4 / 10;margin:0;text-wrap:pretty">A public website plus three role-based panels — admin, technician and branch — for a cooling installation and repair business, built on React with a Supabase back-end. I built it alone and maintain it.</p>
+          <h2 style="grid-column:1 / 4;margin:0;font-family:'Geist Mono',monospace;font-weight:500;font-size:13px">02 Challenge</h2>
+          <p style="grid-column:4 / 10;margin:0;text-wrap:pretty">v1 was single-tenant. It needed to serve multiple businesses from one app, with each tenant's data strictly isolated — while the original business kept working on live data.</p>
+          <h2 style="grid-column:1 / 4;margin:0;font-family:'Geist Mono',monospace;font-weight:500;font-size:13px">03 My role</h2>
+          <p style="grid-column:4 / 13;margin:0;font-weight:700;font-size:44px;line-height:1.05;letter-spacing:-.03em">Planning, UI/UX, front-end and back-end. Solo.</p>
+          <h2 style="grid-column:1 / 4;margin:0;font-family:'Geist Mono',monospace;font-weight:500;font-size:13px">04 Solution — v1 → v2</h2>
+          <p style="grid-column:4 / 10;margin:0;text-wrap:pretty">Converted in place, every step rehearsed on a copy first.</p>
+          <div style="grid-column:4 / 13;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;align-items:end">
+            <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <div style="font-size:15px;line-height:1.5">{{ s.d }}</div>
+                <div style="height:{{ s.h }}px;min-height:80px;background:{{ s.dbg }};color:{{ s.dfg }};padding:12px;display:flex;flex-direction:column;justify-content:space-between"><span style="font-family:'Geist Mono',monospace;font-size:12px">{{ s.n }}</span><span style="font-weight:700;font-size:20px;line-height:1.1">{{ s.t }}</span></div>
+              </div>
+            </sc-for>
+          </div>
+          <h2 style="grid-column:1 / 4;margin:0;font-family:'Geist Mono',monospace;font-weight:500;font-size:13px">05 Visuals</h2>
+          <div style="grid-column:4 / 13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
+            <figure style="margin:0;display:flex;flex-direction:column;gap:8px"><div style="aspect-ratio:4/3;background:#D6D6D0"></div><figcaption style="font-family:'Geist Mono',monospace;font-size:12px;color:#55555E">Fig. 1 Admin · anonymised demo data</figcaption></figure>
+            <figure style="margin:0;display:flex;flex-direction:column;gap:8px"><div style="aspect-ratio:4/3;background:#D6D6D0"></div><figcaption style="font-family:'Geist Mono',monospace;font-size:12px;color:#55555E">Fig. 2 Technician · anonymised demo data</figcaption></figure>
+            <figure style="margin:0;display:flex;flex-direction:column;gap:8px"><div style="aspect-ratio:4/3;background:#D6D6D0"></div><figcaption style="font-family:'Geist Mono',monospace;font-size:12px;color:#55555E">Fig. 3 Branch · anonymised demo data</figcaption></figure>
+          </div>
+          <h2 style="grid-column:1 / 4;margin:0;font-family:'Geist Mono',monospace;font-weight:500;font-size:13px">06 Results</h2>
+          <p style="grid-column:4 / 10;margin:0">[VERIFY: outcomes — tenants onboarded, client quote with permission]. Existing data backfilled to tenant 1 [VERIFY: zero downtime?].</p>
+          <h2 style="grid-column:1 / 4;margin:0;font-family:'Geist Mono',monospace;font-weight:500;font-size:13px">07 Links</h2>
+          <div style="grid-column:4 / 10;display:flex;gap:28px;font-family:'Geist Mono',monospace;font-size:14px"><a href="#">Live site [VERIFY] ↗</a><span style="color:#55555E">Source private (client work)</span></div>
+        </div>
+        <nav aria-label="More case studies" style="display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #101014">
+          <a href="#" style="text-decoration:none;padding:24px 0;display:flex;flex-direction:column;gap:6px" style-focus="outline:2px solid #101014;outline-offset:-2px"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#55555E">← C/03 · WordPress</span><span style="font-weight:800;font-size:44px;letter-spacing:-.04em">Sterlington Law</span></a>
+          <a href="#" style="text-decoration:none;padding:24px 0;display:flex;flex-direction:column;gap:6px;align-items:flex-end;border-left:1px solid #101014" style-focus="outline:2px solid #101014;outline-offset:-2px"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#55555E">C/02 · Shopify →</span><span style="font-weight:800;font-size:44px;letter-spacing:-.04em">Aerosoft Studio</span></a>
+        </nav>
+      </article>
+
+      <article data-screen-label="TERRAIN Case mobile" style="flex:none;width:375px;background:#EDEDE8;color:#101014;box-shadow:0 30px 60px rgba(0,0,0,.2);padding:16px;display:flex;flex-direction:column;gap:28px;font-size:16px;line-height:1.65">
+        <nav style="display:flex;justify-content:space-between;align-items:center;font-family:'Geist Mono',monospace;font-size:12px;border-bottom:1px solid #101014;padding-bottom:6px"><a href="#projects" style="text-decoration:none;min-height:44px;display:flex;align-items:center">← Work</a><button onClick="{{ toggleMotion }}" aria-pressed="{{ motionOn }}" style="font-family:'Geist Mono',monospace;font-size:11px;background:transparent;border:1px solid #101014;padding:0 10px;height:44px;color:#101014">{{ motionShort }}</button></nav>
+        <h1 style="margin:0;font-weight:800;font-size:50px;line-height:.88;letter-spacing:-.05em">Zarrar Cooling Services</h1>
+        <dl style="margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:2px solid #101014;border-bottom:1px solid #101014;padding:12px 0;font-size:14px;line-height:1.4">
+          <div><dt style="font-family:'Geist Mono',monospace;font-size:11px;color:#55555E">Role</dt><dd style="margin:0">Solo, full-stack</dd></div>
+          <div><dt style="font-family:'Geist Mono',monospace;font-size:11px;color:#55555E">Stack</dt><dd style="margin:0">React · Supabase</dd></div>
+          <div><dt style="font-family:'Geist Mono',monospace;font-size:11px;color:#55555E">Year</dt><dd style="margin:0">2025 – present</dd></div>
+          <div><dt style="font-family:'Geist Mono',monospace;font-size:11px;color:#55555E">Link</dt><dd style="margin:0"><a href="#">[VERIFY] ↗</a></dd></div>
+        </dl>
+        <div style="height:220px;background:#101014;color:#A3A3AC;display:flex;align-items:center;justify-content:center;font-family:'Geist Mono',monospace;font-size:11px">anonymised demo data</div>
+        <section><h2 style="margin:0 0 4px;font-family:'Geist Mono',monospace;font-weight:500;font-size:12px">02 Challenge</h2><p style="margin:0">A single-tenant app that needed to serve multiple businesses, with isolated data.</p></section>
+        <p style="margin:0;font-weight:700;font-size:28px;line-height:1.1;letter-spacing:-.03em">Planning, UI/UX, front-end and back-end. Solo.</p>
+        <section style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0 0 6px;font-family:'Geist Mono',monospace;font-weight:500;font-size:12px">04 Solution</h2>
+          <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4"><div style="background:{{ s.dbg }};color:{{ s.dfg }};padding:12px;display:flex;flex-direction:column;gap:2px"><span style="font-family:'Geist Mono',monospace;font-size:11px">{{ s.n }} ↓</span><span style="font-weight:700;font-size:18px">{{ s.t }}</span><span style="font-size:14px;line-height:1.45">{{ s.d }}</span></div></sc-for>
+        </section>
+        <section><h2 style="margin:0 0 4px;font-family:'Geist Mono',monospace;font-weight:500;font-size:12px">06 Results</h2><p style="margin:0">[VERIFY: outcomes]</p></section>
+        <nav aria-label="More case studies" style="display:flex;flex-direction:column;border-top:2px solid #101014"><a href="#" style="text-decoration:none;padding:12px 0;border-bottom:1px solid #C9C9C2"><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#55555E">← Previous</span><br><span style="font-weight:800;font-size:24px">Sterlington Law</span></a><a href="#" style="text-decoration:none;padding:12px 0"><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#55555E">Next →</span><br><span style="font-weight:800;font-size:24px">Aerosoft Studio</span></a></nav>
+      </article>
+    </div>
+  </div>
+
+  <div id="contact" style="display:flex;flex-direction:column;gap:20px">
+    <div style="font-family:'Geist Mono',monospace;font-size:13px;color:#4A4843">04 — CONTACT · terrain at rest, one lit column beneath the email</div>
+    <div style="display:flex;gap:48px;align-items:flex-start;width:max-content">
+      <div data-screen-label="TERRAIN Contact desktop" style="flex:none;width:1440px;height:900px;position:relative;overflow:hidden;background:#101014;color:#EDEDE8;box-shadow:0 30px 60px rgba(0,0,0,.25)">
+        <div style="position:absolute;left:0;right:0;bottom:0;height:110px;display:flex;gap:3px;align-items:flex-end;padding:0 0 0 0">
+          <sc-for list="{{ restRow }}" as="c" hint-placeholder-count="60"><div style="flex:1;height:{{ c.h }}px;background:{{ c.bg }};border-top:1px solid #4A4A55"></div></sc-for>
+        </div>
+        <nav style="position:absolute;left:48px;right:48px;top:32px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-family:'Geist Mono',monospace;font-size:13px;align-items:center">
+          <span style="grid-column:1 / 4;font-weight:500">S.M. HUSSAIN</span>
+          <span style="grid-column:4 / 7;color:#A3A3AC">04 — Contact</span>
+          <button onClick="{{ toggleMotion }}" aria-pressed="{{ motionOn }}" style="grid-column:11 / 13;justify-self:end;font-family:'Geist Mono',monospace;font-size:12px;background:transparent;border:1px solid #A3A3AC;padding:8px 12px;color:#EDEDE8;cursor:pointer;min-height:36px" style-focus="outline:2px solid #B8FF60;outline-offset:3px">{{ motionLabel }}</button>
+        </nav>
+        <div style="position:absolute;left:48px;right:48px;top:120px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px">
+          <div style="grid-column:1 / 8;display:flex;flex-direction:column;gap:32px">
+            <h2 style="margin:0;font-weight:800;font-size:136px;line-height:.86;letter-spacing:-.055em">Let's build it properly.</h2>
+            <p style="margin:0;font-size:17px;line-height:1.6;color:#D4D4CE;max-width:520px">Hiring for a remote role, or need a site built or fixed? Reply within [VERIFY: 1–2 working days].</p>
+            <a href="mailto:" style="align-self:flex-start;font-weight:700;font-size:36px;letter-spacing:-.02em;text-underline-offset:8px;text-decoration-color:#B8FF60" style-focus="outline:2px solid #B8FF60;outline-offset:4px">[PLACEHOLDER: personal email]</a>
+            <div style="display:flex;gap:28px;font-family:'Geist Mono',monospace;font-size:14px">
+              <a href="https://www.linkedin.com/in/smh12/" style-focus="outline:2px solid #B8FF60;outline-offset:3px">linkedin.com/in/smh12 ↗</a>
+              <a href="https://github.com/SMH73346" style-focus="outline:2px solid #B8FF60;outline-offset:3px">github.com/SMH73346 ↗</a>
+            </div>
+          </div>
+          <form onSubmit="{{ submit }}" style="grid-column:9 / 13;display:flex;flex-direction:column;gap:18px;padding-top:12px">
+            <label style="display:flex;flex-direction:column;gap:6px;font-family:'Geist Mono',monospace;font-size:12px;color:#A3A3AC">Name<input required="true" name="name" autoComplete="name" style="font-family:'Inter Tight',sans-serif;font-size:17px;height:48px;border:1px solid #6B6B75;background:#16161B;color:#EDEDE8;padding:0 12px" style-focus="outline:2px solid #B8FF60;outline-offset:0;border-color:#B8FF60"></label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-family:'Geist Mono',monospace;font-size:12px;color:#A3A3AC">Email<input required="true" type="email" name="email" autoComplete="email" style="font-family:'Inter Tight',sans-serif;font-size:17px;height:48px;border:1px solid #6B6B75;background:#16161B;color:#EDEDE8;padding:0 12px" style-focus="outline:2px solid #B8FF60;outline-offset:0;border-color:#B8FF60"></label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-family:'Geist Mono',monospace;font-size:12px;color:#A3A3AC">Message<textarea required="true" name="message" rows="6" style="font-family:'Inter Tight',sans-serif;font-size:17px;border:1px solid #6B6B75;background:#16161B;color:#EDEDE8;padding:10px 12px;resize:vertical" style-focus="outline:2px solid #B8FF60;outline-offset:0;border-color:#B8FF60"></textarea></label>
+            <button type="submit" style="background:#B8FF60;color:#101014;border:0;font-family:'Inter Tight',sans-serif;font-weight:700;font-size:16px;height:52px;cursor:pointer" style-focus="outline:2px solid #EDEDE8;outline-offset:3px">Send message</button>
+            <p role="status" style="margin:0;font-family:'Geist Mono',monospace;font-size:12px;color:#B8FF60">{{ sentMsg }}</p>
+          </form>
+        </div>
+      </div>
+      <div data-screen-label="TERRAIN Contact mobile" style="flex:none;width:375px;background:#101014;color:#EDEDE8;box-shadow:0 30px 60px rgba(0,0,0,.25);padding:16px 16px 0;display:flex;flex-direction:column;gap:20px">
+        <nav style="display:flex;justify-content:space-between;align-items:center;font-family:'Geist Mono',monospace;font-size:12px"><span>04 — Contact</span><button onClick="{{ toggleMotion }}" aria-pressed="{{ motionOn }}" aria-label="Toggle motion" style="font-family:'Geist Mono',monospace;font-size:11px;background:transparent;border:1px solid #A3A3AC;padding:0 10px;height:44px;color:#EDEDE8">{{ motionShort }}</button></nav>
+        <h2 style="margin:0;font-weight:800;font-size:62px;line-height:.86;letter-spacing:-.055em">Let's build it properly.</h2>
+        <a href="mailto:" style="font-weight:700;font-size:21px;text-decoration-color:#B8FF60;min-height:44px;display:flex;align-items:center">[PLACEHOLDER: personal email]</a>
+        <div style="display:flex;flex-direction:column;font-family:'Geist Mono',monospace;font-size:13px"><a href="https://www.linkedin.com/in/smh12/" style="min-height:44px;display:flex;align-items:center">linkedin.com/in/smh12 ↗</a><a href="https://github.com/SMH73346" style="min-height:44px;display:flex;align-items:center">github.com/SMH73346 ↗</a></div>
+        <form onSubmit="{{ submit }}" style="display:flex;flex-direction:column;gap:14px">
+          <label style="display:flex;flex-direction:column;gap:4px;font-family:'Geist Mono',monospace;font-size:11px;color:#A3A3AC">Name<input required="true" name="name" autoComplete="name" style="font-size:16px;height:48px;border:1px solid #6B6B75;background:#16161B;color:#EDEDE8;padding:0 10px"></label>
+          <label style="display:flex;flex-direction:column;gap:4px;font-family:'Geist Mono',monospace;font-size:11px;color:#A3A3AC">Email<input required="true" type="email" name="email" autoComplete="email" style="font-size:16px;height:48px;border:1px solid #6B6B75;background:#16161B;color:#EDEDE8;padding:0 10px"></label>
+          <label style="display:flex;flex-direction:column;gap:4px;font-family:'Geist Mono',monospace;font-size:11px;color:#A3A3AC">Message<textarea required="true" name="message" rows="4" style="font-size:16px;border:1px solid #6B6B75;background:#16161B;color:#EDEDE8;padding:8px 10px"></textarea></label>
+          <button type="submit" style="background:#B8FF60;color:#101014;border:0;font-weight:700;font-size:16px;height:48px">Send message</button>
+          <p role="status" style="margin:0;font-family:'Geist Mono',monospace;font-size:11px;color:#B8FF60">{{ sentMsg }}</p>
+        </form>
+        <div style="height:70px;display:flex;gap:3px;align-items:flex-end;margin:0 -16px">
+          <sc-for list="{{ restRowMob }}" as="c" hint-placeholder-count="16"><div style="flex:1;height:{{ c.h }}px;background:{{ c.bg }};border-top:1px solid #4A4A55"></div></sc-for>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:20px;width:max-content">
+      <sc-for list="{{ boards.contact }}" as="k" hint-placeholder-count="4">
+        <div style="flex:none;width:440px;display:flex;flex-direction:column;gap:10px">
+          <div style="height:220px;background:#101014;position:relative;display:flex;align-items:flex-end;gap:4px;padding:0 16px 16px">
+            <span style="position:absolute;left:12px;top:10px;font-family:'Geist Mono',monospace;font-size:11px;color:#A3A3AC">{{ k.n }} · {{ k.t }}</span>
+            <sc-for list="{{ k.bars }}" as="b" hint-placeholder-count="24"><div style="flex:1;height:{{ b.v }}px;background:{{ b.c }}"></div></sc-for>
+          </div>
+          <div style="font-size:14px;line-height:1.45;text-wrap:pretty">{{ k.cap }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { motion: true, filter: 'all', mfilter: 'all', hover: 1 };
+  field(W, top, rows, base, grow, cx, cy) {
+    const out = [];
+    for (let r = 0; r < rows; r++) {
+      const w = base + r * grow, gap = Math.max(2, w * .18), y = top + r * (w * .9) + r * r * 1.2;
+      for (let x = -w / 2; x < W; x += w + gap) {
+        const d = Math.hypot(x - cx, (y - cy) * 2.2), rip = Math.sin(d / 46) * Math.exp(-d / 520);
+        const h = w * .5 + Math.max(0, rip) * w * 1.6 + 2, s = 30 + r * 4;
+        out.push({ x: Math.round(x), y: Math.round(y - h), w: Math.round(w), h: Math.round(h + w * .6), bg: `rgb(${s},${s},${s + 6})`, cap: rip > .62 ? '3px solid #B8FF60' : '1px solid #4A4A55' });
+      }
+    }
+    return out;
+  }
+  componentDidMount() { this.fd = this.field(1440, 650, 9, 12, 6, 900, 710); this.fm = this.field(375, 660, 6, 14, 6, 240, 720); this.forceUpdate(); }
+  renderVals() {
+    const D = { fe: ['Front-End', '#B8FF60'], wp: ['WordPress', '#7FE7FF'], sh: ['Shopify', '#FFB86B'], ot: ['Other', '#A3A3AC'], demo: ['Demo', '#101014'] };
+    const m = this.state.motion, f = this.state.filter, h = this.state.hover;
+    const chips = (cur, key) => ['all', 'fe', 'wp', 'sh', 'ot', 'demo'].map(k => ({
+      label: k === 'all' ? 'All' : D[k][0], dc: k === 'all' ? '#EDEDE8' : D[k][1],
+      bg: cur === k ? '#EDEDE8' : 'transparent', fg: cur === k ? '#101014' : '#EDEDE8', bd: cur === k ? '#EDEDE8' : '#6B6B75', pressed: cur === k ? 'true' : 'false',
+      pick: () => this.setState({ [key]: k, hover: -1 })
+    }));
+    const match = (cur, k) => cur === 'all' || cur === k;
+    const rows = [
+      ['Zarrar Cooling Services', 'fe', 'React + Supabase', 'Full-stack, solo — multi-tenant conversion', 'Case study →', 1],
+      ['Aerosoft Studio', 'sh', 'Shopify', 'Theme, products, order-fulfilment workflow', 'Case study →', 1],
+      ['Sterlington Law', 'wp', 'WordPress', 'Redesign — ACF theme, SEO, Search Console', 'Case study →', 1],
+      ['InCloud Data', 'ot', 'ASP.NET', 'Restored a downed site from backup and relaunched it', '[VERIFY: URL] ↗'],
+      ['CoDev', 'wp', 'WordPress', 'Rebuilt as a custom theme (since updated by others)', '[VERIFY: URL] ↗'],
+      ['EE Glazing', 'wp', 'WordPress / Elementor', 'Design & build', '[VERIFY: URL] ↗'],
+      ['Ghost Digital', 'wp', 'WordPress', 'Agency site', '[VERIFY: URL] ↗'],
+      ['My Hair Shop', 'wp', 'WooCommerce', 'Store [VERIFY: scope]', '[VERIFY: URL] ↗'],
+      ['GDDLTD', 'fe', 'React', 'Development', '[VERIFY: URL] ↗'],
+      ['Toiyabe', 'fe', 'React', 'Page redesigns, new pages, admin UI fixes', '[VERIFY: URL] ↗'],
+      ['HiFi Consultants', 'sh', 'Shopify', 'Catalogue & pricing', '[VERIFY: URL] ↗'],
+      ['Axie Consulting', 'ot', '[VERIFY: platform]', 'Company site', '[VERIFY: URL] ↗'],
+      ['Senate of Pakistan & SCO', 'fe', 'React', 'Pages and components, as part of a team', '[VERIFY: URL] ↗'],
+      ['Headless WordPress + React', 'demo', 'Technical Demo — Local Development', 'Headless WP API → React front-end', 'Local only']
+    ];
+    const mk = cur => rows.map((r, i) => ({ n: String(i + 1).padStart(2, '0'), name: r[0], k: r[1], dc: D[r[1]][1], disc: D[r[1]][0], cat: r[2], role: r[3], link: r[4], feat: !!r[5], bd: r[1] === 'demo' ? '1px dashed #A3A3AC' : '0' })).filter(r => match(cur, r.k));
+    const list = mk(f).map((r, i) => ({ ...r, on: i === h, numC: i === h ? '#B8FF60' : '#A3A3AC', bg: i === h ? '#1A1A20' : 'transparent', enter: () => this.setState({ hover: i }) }));
+    const hv = list[h];
+    const plinth = Array.from({ length: 20 }, (_, i) => ({ v: hv ? 30 + Math.round(70 * Math.exp(-Math.pow((i - 9.5) / 4, 2))) : 8, c: hv && Math.abs(i - 9.5) < 3 ? '#EDEDE8' : '#2C2C34' }));
+    // career chart: one column per month Jan 2021 → Oct 2026
+    const mi = (y, mo) => (y - 2021) * 12 + (mo - 1);
+    const main = [
+      { a: mi(2023, 3), b: mi(2025, 4), c: '#EDEDE8', l: 'Axie Consulting' },
+      { a: mi(2025, 6), b: mi(2025, 8), c: '#FFB86B', l: 'Aerosoft Studio' },
+      { a: mi(2025, 8), b: mi(2026, 10), c: '#B8FF60', l: 'Ghost Digital and Data' }
+    ];
+    const free = [{ a: mi(2024, 3), b: mi(2024, 4), c: '#A3A3AC' }, { a: mi(2025, 7), b: mi(2026, 10), c: '#A3A3AC' }];
+    const months = Array.from({ length: mi(2026, 10) + 1 }, (_, i) => {
+      const hits = main.filter(s => i >= s.a && i <= s.b), fr = free.find(s => i >= s.a && i <= s.b);
+      const bg = hits.length === 0 ? '#2C2C34' : hits.length === 1 ? hits[0].c : `linear-gradient(90deg,${hits[0].c} 50%,${hits[1].c} 50%)`;
+      return { h: hits.length ? 180 : 10, bg, fh: fr ? 14 : 0, fc: fr ? fr.c : 'transparent', yr: i % 12 === 0 ? String(2021 + i / 12) : '' };
+    });
+    return {
+      motionOn: m ? 'true' : 'false', motionLabel: m ? 'Motion: On' : 'Motion: Off', motionShort: m ? 'MOTION ON' : 'MOTION OFF',
+      toggleMotion: () => this.setState(s => ({ motion: !s.motion })),
+      fieldDesk: this.fd || [], fieldMob: this.fm || [],
+      chips: chips(f, 'filter'), mchips: chips(this.state.mfilter, 'mfilter'),
+      list, mlist: mk(this.state.mfilter), hasHover: !!hv, hvName: hv ? hv.name : '—', hvDisc: hv ? hv.disc : '', hvDc: hv ? hv.dc : '#6B6B75', hvNo: hv ? hv.n : '', plinth,
+      clearHover: () => this.setState({ hover: -1 }),
+      months,
+      timeline: [
+        { n: '01', d: 'Mar 2023 – Apr 2025', role: 'Junior Front-End → Front-End & WordPress Developer', org: 'Axie Consulting', track: 'Main', ks: ['fe', 'wp'] },
+        { n: '02', d: 'Mar – Apr 2024', role: 'Freelance — React', org: 'Toiyabe', track: 'Parallel', ks: ['fe'] },
+        { n: '03', d: 'Jun – Aug 2025', role: 'Shopify Developer (contract)', org: 'Aerosoft Studio', track: 'Main', ks: ['sh'] },
+        { n: '04', d: 'Jul 2025 – present', role: 'Freelance — full-stack, solo', org: 'Zarrar Cooling Services', track: 'Parallel', ks: ['fe'] },
+        { n: '05', d: 'Aug 2025 – present', role: 'Web Developer', org: 'Ghost Digital and Data', track: 'Main', ks: ['wp', 'fe'] }
+      ].map(t => ({ ...t, marks: t.ks.map(k => ({ c: D[k][1], l: D[k][0] })), tc: t.track === 'Main' ? '#EDEDE8' : '#A3A3AC', mcols: '14px minmax(0,1fr)', barW: t.track === 'Main' ? '14px' : '5px', barC: t.org.startsWith('Ghost') ? '#B8FF60' : t.org.startsWith('Aero') ? '#FFB86B' : t.track === 'Main' ? '#EDEDE8' : '#A3A3AC' })),
+      skills: [
+        { k: 'Front-End', c: '#B8FF60', items: ['HTML', 'CSS', 'JavaScript', 'React'] },
+        { k: 'WordPress', c: '#7FE7FF', items: ['Custom themes', 'ACF', 'Elementor', 'WooCommerce', 'Headless WP'] },
+        { k: 'Shopify', c: '#FFB86B', items: ['Theme customisation', 'Product setup', 'Order fulfilment', 'Payment gateways'] },
+        { k: 'Back-end', c: '#A3A3AC', items: ['Supabase', 'Postgres RLS', 'Data migrations', 'ASP.NET restore'] },
+        { k: 'Site care', c: '#A3A3AC', items: ['Image optimisation', 'SEO', 'Search Console', 'Maintenance'] }
+      ],
+      steps: [
+        { t: 'Test database', d: 'Production data copied to a separate test DB to rehearse the migration.' },
+        { t: 'Add tenant_id', d: 'Per-table migrations add a tenant ID to every table.' },
+        { t: 'Backfill', d: 'Existing rows assigned to tenant 1 — the original business.' },
+        { t: 'Row-level security', d: 'Supabase RLS policies scope every query to the user’s tenant.' }
+      ].map((s, i) => ({ ...s, n: '0' + (i + 1), c: i === 3 ? '#B8FF60' : '#EDEDE8', h: 40 + i * 40, dbg: i === 3 ? '#B8FF60' : '#101014', dfg: i === 3 ? '#101014' : '#EDEDE8' })),
+      restRow: Array.from({ length: 60 }, (_, i) => ({ h: i === 8 ? 108 : 14 + (i * 7 % 5) * 2, bg: i === 8 ? '#B8FF60' : '#24242B' })),
+      restRowMob: Array.from({ length: 16 }, (_, i) => ({ h: i === 3 ? 68 : 10 + (i * 7 % 5) * 2, bg: i === 3 ? '#B8FF60' : '#24242B' })),
+      sentMsg: this.state.sent ? '> queued — thanks. [VERIFY: form endpoint]' : '',
+      submit: e => { e.preventDefault(); this.setState({ sent: true }); },
+      boards: {
+        story: [
+          { n: 'K1', t: 'Field → ridge', cap: 'Hero field settles; one row of columns slides forward onto the grid baseline.', b: [10,12,14,18,22,26,22,18,14,12,10,10,12,14,10,10,12,10,10,10,10,10,10,10] },
+          { n: 'K2', t: 'Career chart', cap: 'Columns rise to the career segments; thinner parallel track rises for freelance.', b: [6,6,6,6,6,6,6,6,6,120,120,120,120,120,120,0,120,120,120,120,120,120,120,120] },
+          { n: 'K3', t: 'Skills matrix', cap: 'Bars flatten into a 5×n matrix of equal tiles, grouped by discipline.', b: [40,40,40,40,0,40,40,40,40,40,0,40,40,40,40,0,40,40,40,40,0,40,40,40] },
+          { n: 'K4', t: 'Mobile', cap: 'Mobile: sparser field; tap or scroll sends the ripple; chart rotates to vertical.', b: [10,0,14,0,30,0,60,0,90,0,60,0,30,0,14,0,10,0,10,0,10,0,10,0] }
+        ].map(k => ({ ...k, bars: k.b.map((v, i) => ({ v, c: v >= 120 && i > 15 ? '#B8FF60' : v > 20 ? '#EDEDE8' : '#3A3A44' })) })),
+        proj: [
+          { n: 'K1', t: 'List', cap: 'Numbered list on the grid; field flat beneath.', b: Array(24).fill(8) },
+          { n: 'K2', t: 'Plinth', cap: 'Hover raises a plinth of columns under the preview.', b: [8,8,8,8,8,8,8,20,50,90,110,110,110,110,90,50,20,8,8,8,8,8,8,8] },
+          { n: 'K3', t: 'Monolith', cap: 'Click: camera dollies toward the plinth; columns merge into one tall monolith.', b: [8,8,8,8,8,8,8,8,8,8,180,180,180,180,8,8,8,8,8,8,8,8,8,8] },
+          { n: 'K4', t: 'Case hero', cap: 'Monolith face fills the viewport, showing the screenshot = case-study hero. Field stops.', b: Array(24).fill(190) }
+        ].map(k => ({ ...k, bars: k.b.map(v => ({ v, c: v >= 180 ? '#EDEDE8' : v >= 90 ? '#B8FF60' : '#3A3A44' })) })),
+        contact: [
+          { n: 'K1', t: 'Settle', cap: 'Ripple decays; terrain comes to rest.', b: [10,14,10,18,10,12,10,14,10,10,12,10,14,10,10,12,10,10,10,10,10,10,10,10] },
+          { n: 'K2', t: 'Headline', cap: 'Headline lines slide up from the baseline, staggered 80ms.', b: Array(24).fill(10) },
+          { n: 'K3', t: 'Lit column', cap: 'One column rises beneath the email address and lights lime.', b: [10,10,10,10,10,10,90,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10] },
+          { n: 'K4', t: 'Rest', cap: 'Motion off: final state shown statically; no ripple.', b: [10,10,10,10,10,10,170,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10] }
+        ].map(k => ({ ...k, bars: k.b.map(v => ({ v, c: v >= 90 ? '#B8FF60' : '#3A3A44' })) }))
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

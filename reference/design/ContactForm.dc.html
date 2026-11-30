@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<sc-if value="{{ notSuccess }}" hint-placeholder-val="{{ true }}">
+  <form onSubmit="{{ submit }}" noValidate="{{ true }}" style="display:flex;flex-direction:column;gap:20px;font-family:Inter,system-ui,sans-serif;color:#141414">
+    <label style="display:flex;flex-direction:column;gap:6px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em">NAME
+      <span style="position:relative;display:block">
+        <input id="{{ fName.iid }}" name="name" autoComplete="name" aria-required="true" aria-invalid="{{ fName.invalid }}" aria-describedby="{{ fName.eid }}" value="{{ vName }}" onChange="{{ chName }}" onFocus="{{ focName }}" onBlur="{{ blur }}" style="display:block;width:100%;font-family:Inter,sans-serif;font-size:16px;height:48px;border:0;border-bottom:1px solid #141414;background:transparent;padding:0 2px;color:#141414;outline:none;border-radius:0">
+        <span aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:{{ fName.lh }};background:{{ fName.lc }};transform:{{ fName.sx }};transform-origin:left center;transition:{{ lineTn }}"></span>
+      </span>
+      <sc-if value="{{ fName.err }}" hint-placeholder-val="{{ false }}"><span id="{{ fName.eid }}" style="align-self:flex-start;font-family:Inter,sans-serif;font-size:13px;letter-spacing:0;line-height:1.4;background:#FFB86B;color:#141414;padding:3px 8px">{{ fName.msg }}</span></sc-if>
+    </label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em">EMAIL
+      <span style="position:relative;display:block">
+        <input id="{{ fEmail.iid }}" type="email" name="email" autoComplete="email" aria-required="true" aria-invalid="{{ fEmail.invalid }}" aria-describedby="{{ fEmail.eid }}" value="{{ vEmail }}" onChange="{{ chEmail }}" onFocus="{{ focEmail }}" onBlur="{{ blur }}" style="display:block;width:100%;font-family:Inter,sans-serif;font-size:16px;height:48px;border:0;border-bottom:1px solid #141414;background:transparent;padding:0 2px;color:#141414;outline:none;border-radius:0">
+        <span aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:{{ fEmail.lh }};background:{{ fEmail.lc }};transform:{{ fEmail.sx }};transform-origin:left center;transition:{{ lineTn }}"></span>
+      </span>
+      <sc-if value="{{ fEmail.err }}" hint-placeholder-val="{{ false }}"><span id="{{ fEmail.eid }}" style="align-self:flex-start;font-family:Inter,sans-serif;font-size:13px;letter-spacing:0;line-height:1.4;background:#FFB86B;color:#141414;padding:3px 8px">{{ fEmail.msg }}</span></sc-if>
+    </label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em">MESSAGE
+      <span style="position:relative;display:block">
+        <textarea id="{{ fMsg.iid }}" name="message" rows="4" aria-required="true" aria-invalid="{{ fMsg.invalid }}" aria-describedby="{{ fMsg.eid }}" value="{{ vMsg }}" onChange="{{ chMsg }}" onFocus="{{ focMsg }}" onBlur="{{ blur }}" style="display:block;width:100%;font-family:Inter,sans-serif;font-size:16px;line-height:1.5;border:1px solid #141414;background:transparent;padding:10px;color:#141414;resize:vertical;outline:none;border-radius:0"></textarea>
+        <span aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:{{ fMsg.lh }};background:{{ fMsg.lc }};transform:{{ fMsg.sx }};transform-origin:left center;transition:{{ lineTn }}"></span>
+      </span>
+      <sc-if value="{{ fMsg.err }}" hint-placeholder-val="{{ false }}"><span id="{{ fMsg.eid }}" style="align-self:flex-start;font-family:Inter,sans-serif;font-size:13px;letter-spacing:0;line-height:1.4;background:#FFB86B;color:#141414;padding:3px 8px">{{ fMsg.msg }}</span></sc-if>
+    </label>
+    <sc-if value="{{ failed }}" hint-placeholder-val="{{ false }}">
+      <div role="alert" style="display:flex;flex-direction:column;gap:10px;border:1px solid #141414;padding:14px 16px">
+        <span style="align-self:flex-start;font-size:14px;font-weight:500;background:#FFB86B;color:#141414;padding:3px 8px">Couldn't send — your message is still here.</span>
+        <span style="font-size:14px;line-height:1.5">Try again, or reach me directly:</span>
+        <div style="display:flex;flex-direction:column;gap:2px;font-family:'JetBrains Mono',monospace;font-size:13px">
+          <a href="mailto:" style="min-height:32px;display:flex;align-items:center" style-focus="outline:2px solid #141414;outline-offset:2px">[PLACEHOLDER: personal email]</a>
+          <a href="https://www.linkedin.com/in/smh12/" style="min-height:32px;display:flex;align-items:center" style-focus="outline:2px solid #141414;outline-offset:2px">linkedin.com/in/smh12 ↗</a>
+          <a href="https://github.com/SMH73346" style="min-height:32px;display:flex;align-items:center" style-focus="outline:2px solid #141414;outline-offset:2px">github.com/SMH73346 ↗</a>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ notSending }}" hint-placeholder-val="{{ true }}">
+      <button type="submit" style="align-self:flex-start;flex:none;white-space:nowrap;min-height:52px;background:transparent;color:#141414;border:1px solid #141414;box-shadow:2px 2px 0 #141414;font-family:Inter,sans-serif;font-weight:500;font-size:16px;padding:0 28px;cursor:pointer;border-radius:0;transition:background-color 150ms ease, color 150ms ease, transform 70ms ease, box-shadow 70ms ease" style-hover="background:#141414;color:#F2EFE6" style-active="transform:translate(1px,1px);box-shadow:1px 1px 0 #141414;background:#141414;color:#F2EFE6" style-focus="outline:2px solid #141414;outline-offset:4px">{{ btnLabel }}</button>
+    </sc-if>
+    <sc-if value="{{ sending }}" hint-placeholder-val="{{ false }}">
+      <button type="button" disabled="{{ true }}" aria-disabled="true" style="align-self:flex-start;flex:none;white-space:nowrap;min-height:52px;background:transparent;color:#4A4843;border:1px solid #6E6B64;font-family:Inter,sans-serif;font-weight:500;font-size:16px;padding:0 28px;cursor:progress;border-radius:0">Sending…</button>
+    </sc-if>
+    <p role="status" style="margin:0;font-family:'JetBrains Mono',monospace;font-size:12px;color:#4A4843">{{ liveMsg }}</p>
+  </form>
+</sc-if>
+<sc-if value="{{ success }}" hint-placeholder-val="{{ false }}">
+  <div role="status" style="position:relative;margin-top:28px;border:1px solid #141414;background:#FBFAF5;padding:52px 32px 32px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;font-family:Inter,system-ui,sans-serif;color:#141414;transform:{{ panelTf }};opacity:{{ panelOp }};transition:{{ panelTn }}">
+    <div aria-hidden="true" style="position:absolute;left:32px;top:-24px;width:48px;height:48px;border-radius:50%;background:#B8FF60;border:1px solid #141414;display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-style:italic;font-size:22px;transform:{{ sealTf }};opacity:{{ panelOp }};transition:{{ sealTn }}">S</div>
+    <span style="font-family:'Instrument Serif',serif;font-size:48px;line-height:1">Message <span style="font-style:italic">sent</span>.</span>
+    <p style="margin:0;font-size:16px;line-height:1.55">Thanks — I'll reply within [PLACEHOLDER: 1–2 working days].</p>
+    <button type="button" onClick="{{ reset }}" style="margin-top:8px;min-height:44px;padding:0;background:transparent;border:0;font-family:'JetBrains Mono',monospace;font-size:13px;color:#141414;text-decoration:underline;text-underline-offset:4px;cursor:pointer" style-focus="outline:2px solid #141414;outline-offset:3px">Send another message</button>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:520,&quot;height&quot;:520},&quot;preset&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;idle&quot;,&quot;focus&quot;,&quot;error&quot;,&quot;sending&quot;,&quot;success&quot;,&quot;failure&quot;],&quot;default&quot;:&quot;idle&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;failNext&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;reduced&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  uid = 'cf' + Math.random().toString(36).slice(2, 7);
+  state = { v: { name: '', email: '', message: '' }, err: {}, focus: null, status: 'idle', stamped: true };
+  componentDidMount() {
+    const filled = { name: 'Jordan Lee', email: 'jordan@studio.co', message: 'Hi Syed — we have a Shopify theme rebuild starting next month and would like to talk.' };
+    const p = this.props.preset;
+    if (p === 'focus') this.setState({ focus: 'email', v: { ...filled, email: 'jordan@stu', message: '' } });
+    if (p === 'error') this.setState({ v: { name: '', email: 'jordan@', message: 'Hi' }, err: this.validate({ name: '', email: 'jordan@', message: 'Hi' }) });
+    if (p === 'sending') this.setState({ v: filled, status: 'sending' });
+    if (p === 'success') this.setState({ v: filled, status: 'success' });
+    if (p === 'failure') this.setState({ v: filled, status: 'failure' });
+  }
+  componentWillUnmount() { clearTimeout(this.t1); clearTimeout(this.t2); }
+  validate(v) {
+    const e = {};
+    if (!v.name.trim()) e.name = 'Enter your name.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) e.email = 'Enter a full email address, like name@domain.com.';
+    if (v.message.trim().length < 10) e.message = 'Add a line or two about the role or project.';
+    return e;
+  }
+  renderVals() {
+    const s = this.state, R = !!this.props.reduced;
+    const f = k => {
+      const e = s.err[k], on = s.focus === k;
+      return { sx: e || on ? 'scaleX(1)' : 'scaleX(0)', lc: e ? '#FFB86B' : '#141414', lh: e ? '3px' : '2px', err: !!e, msg: e || '', invalid: e ? 'true' : 'false', eid: `${this.uid}-${k}-err`, iid: `${this.uid}-${k}` };
+    };
+    const ch = k => ev => {
+      const v = { ...this.state.v, [k]: ev.target.value };
+      const err = { ...this.state.err };
+      if (err[k] && !this.validate(v)[k]) delete err[k];
+      this.setState({ v, err });
+    };
+    const stamped = s.stamped;
+    return {
+      notSuccess: s.status !== 'success', success: s.status === 'success',
+      sending: s.status === 'sending', notSending: s.status !== 'sending', failed: s.status === 'failure',
+      btnLabel: s.status === 'failure' ? 'Try again' : 'Send message',
+      liveMsg: s.status === 'sending' ? 'Sending your message…' : '',
+      vName: s.v.name, vEmail: s.v.email, vMsg: s.v.message,
+      fName: f('name'), fEmail: f('email'), fMsg: f('message'),
+      chName: ch('name'), chEmail: ch('email'), chMsg: ch('message'),
+      focName: () => this.setState({ focus: 'name' }), focEmail: () => this.setState({ focus: 'email' }), focMsg: () => this.setState({ focus: 'message' }),
+      blur: () => this.setState({ focus: null }),
+      lineTn: R ? 'none' : 'transform 320ms cubic-bezier(.2,.8,.2,1), background-color 200ms ease',
+      panelTf: stamped ? 'none' : 'scale(1.04) rotate(-1.5deg)', panelOp: stamped ? 1 : 0,
+      sealTf: stamped ? 'scale(1) rotate(0deg)' : 'scale(1.7) rotate(-20deg)',
+      panelTn: R ? 'none' : 'transform 250ms cubic-bezier(.34,1.6,.64,1), opacity 90ms linear',
+      sealTn: R ? 'none' : 'transform 250ms cubic-bezier(.34,1.6,.64,1) 60ms, opacity 90ms linear 60ms',
+      submit: e => {
+        e.preventDefault();
+        if (this.state.status === 'sending') return;
+        const err = this.validate(this.state.v);
+        if (Object.keys(err).length) {
+          this.setState({ err, status: 'idle' });
+          const first = ['name', 'email', 'message'].find(k => err[k]);
+          const el = document.getElementById(`${this.uid}-${first}`); if (el) el.focus();
+          return;
+        }
+        this.setState({ err: {}, status: 'sending' });
+        this.t1 = setTimeout(() => {
+          if (this.props.failNext) { this.setState({ status: 'failure' }); return; }
+          this.setState({ status: 'success', stamped: R });
+          this.t2 = setTimeout(() => this.setState({ stamped: true }), 30);
+        }, 1400);
+      },
+      reset: () => this.setState({ v: { name: '', email: '', message: '' }, err: {}, status: 'idle', focus: null })
+    };
+  }
+}
+</script>
+</body>
+</html>

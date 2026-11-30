@@ -1,0 +1,176 @@
+---
+# Source: blog/posts/002-wordpress-maintenance-checklist/ (article + publish/), 2026-11-07. Edit there and copy again.
+title: My WordPress maintenance checklist, and what changes on *IIS*
+standfirst: "The routine I've set up for a law firm's WordPress site on Windows and IIS: what I check daily, weekly and monthly, how I audit plugins, and which Linux-based steps work differently."
+summary: "A daily-to-yearly routine for a WordPress site on IIS: why patch speed and PHP2Shell changed it, the monthly plugin audit, and the IIS versions of chmod, .htaccess, logs and cron."
+topics: [wordpress]
+date: 2026-11-07
+draft: false
+cover: /images/notes/wordpress-maintenance-checklist/002-featured-1200x630.png
+coverAlt: "Cover for the note: the title above five boxes in a row, Daily (alerts, security fixes), Weekly (updates on staging), Monthly (plugin audit, PHP and database versions), Quarterly (restore drill) and Yearly (upgrade plan, licences), with Windows Server, IIS 10, PHP 8.4 and MySQL 8.4 underneath."
+---
+
+export const faq = [{"q": "Does a fully updated WordPress site still need server updates?", "a": "Yes. PHP2Shell in October 2026 was a flaw in PHP itself, so only a PHP update fixed it. Updating WordPress and plugins didn't help, which is why the PHP version is part of my monthly check."}, {"q": "Is WordPress maintenance on IIS different from Linux?", "a": "The tasks are the same, but the tools change: NTFS permissions instead of chmod, web.config instead of .htaccess, IIS logs instead of Apache or Nginx logs, and Task Scheduler instead of cron. On IIS you may also be the one who updates PHP."}, {"q": "How often should a WordPress site be maintained?", "a": "Check security alerts every day and apply security fixes the same day, because the most-exploited plugin flaws see attacks within hours. Routine updates can go weekly after a staging test, and audits, user reviews and backup restores monthly."}]
+
+
+<Callout label="Short answer">
+
+Check security alerts every day and apply security fixes the same day, do routine updates weekly on staging, and audit plugins, users and the PHP and database versions monthly. On IIS the tasks stay the same but the tools change: NTFS permissions instead of `chmod`, `web.config` instead of `.htaccess`, IIS logs, Task Scheduler instead of cron, and PHP updates I install myself.
+
+</Callout>
+
+I maintain a law firm's WordPress site that runs on Windows Server and IIS. This post is the routine I've set up for it and follow from now on: what I check, how often, and which steps from the usual Linux-based guides work differently on IIS. The full 49-task checklist is at the end as a PDF.
+
+## Why I check more often now
+
+Four things changed in 2026, and together they moved security work from my weekly list to my daily one.
+
+**Patches race attackers.** Patchstack counted 11,334 new vulnerabilities in the WordPress ecosystem in 2025, 91% of them in plugins. 46% had no fix from the developer when they were made public. For the most heavily exploited ones, the weighted median time to the first exploit attempt was five hours ([Patchstack](https://www.patchstack.com/whitepaper/state-of-wordpress-security-in-2026/)). Patchstack sells protection, so I read this as one vendor's data, but a weekly update round is clearly too slow for security fixes.
+
+**The hole can be PHP, not WordPress.** On 21 October 2026, PHP fixed two remote code execution flaws known as PHP2Shell (CVE-2026-109618 and CVE-2026-109619) in 8.5.12, 8.4.27, 8.3.36 and 8.2.35 ([NCSC-NL](https://github.com/NCSC-NL/php2shell/wiki)). CISA added both to its Known Exploited Vulnerabilities catalog on 26 October ([CISA](https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4309083)). No WordPress or plugin update could fix that.
+
+**Versions expire on fixed dates.** PHP 8.2 gets security fixes until 31 December 2026 ([PHP](https://www.php.net/supported-versions.php)). MySQL 8.0 reached end of life in April 2026 ([Oracle](https://blogs.oracle.com/mysql/endoflife-of-heatwave-mysql-80-version)). For new WordPress 7.1 installs, the Hosting Team recommends PHP 8.4 or 8.5 and MySQL 8.4, and says "a version that is end-of-life upstream is never recommended" ([Hosting Handbook](https://make.wordpress.org/hosting/handbook/compatibility/version/7-1/)).
+
+**Certificates expire faster.** Public TLS certificates issued since 15 March 2026 can last at most 200 days. The limit drops to 100 days on 15 March 2027 and to 47 days on 15 March 2029 ([CA/Browser Forum Baseline Requirements, 6.3.2](https://github.com/cabforum/servercert/blob/main/docs/BR.md)).
+
+There's one change in the other direction. Since June 2026, WordPress.org holds new plugin releases before auto-updates deliver them, up to 24 hours at first ([WordPress News](https://wordpress.org/news/2026/06/pts/)). By September the hold was six hours, it covered dashboard updates too, and an automated review blocked releases it rated high-risk ([Make Plugins](https://make.wordpress.org/plugins/2026/09/09/automated-security-review-for-plugin-releases/)). That only covers plugins hosted on WordPress.org. My premium plugins update through their vendors, so it doesn't protect them.
+
+So security alerts are part of my daily check, and PHP, the database and the certificate are part of maintenance, not something I leave to the server.
+
+## The site, and what's already in place
+
+The site has a custom theme built with Elementor, Elementor Pro and ACF PRO, and about 30 active plugins. Its Site Health report on 6 November 2026 showed:
+
+- WordPress 7.1.4, PHP 8.4.27 and MySQL 8.4, which matches the Hosting Team's recommendation. 8.4.27 is the PHP release that fixes PHP2Shell.
+- PHP running through FastCGI on IIS (server API `cgi-fcgi`).
+- Backups with UpdraftPlus, stored off-site. I also use WPvivid sometimes, as an alternative.
+- An activity log of logins and changes, kept by the Stream plugin.
+- Auto-updates switched on plugin by plugin, not for everything at once.
+
+I patch PHP and IIS on this server myself, I have a staging copy, and WP-CLI is installed on the server. Everything else in this post is the routine from now on, not a record of past results.
+
+## What I check and how often
+
+<Table caption="What I check and how often">
+
+| How often | What I check |
+| --- | --- |
+| Daily | Uptime alerts |
+| Daily | The last backup finished and reached off-site storage |
+| Daily | Vulnerability alerts for every installed plugin, theme and core version |
+| Daily | Security releases, applied the same day after a fresh backup |
+| Daily | The activity log: failed logins and new admin users |
+| Weekly | Other plugin and theme updates, on staging first, after reading the changelogs |
+| Weekly | Contact forms reach the inbox, not spam |
+| Weekly | IIS logs for 5xx errors and probes such as floods of `xmlrpc.php` or `wp-login.php` requests |
+| Weekly | Certificate expiry date |
+| Weekly | Search Console security and indexing issues |
+| Monthly | The plugin audit (below) |
+| Monthly | Users, roles, two-factor login and application passwords |
+| Monthly | PHP and database versions and patch levels |
+| Monthly | File permissions, and any PHP files in `uploads` |
+| Monthly | A backup restored to staging |
+| Quarterly | A full restore drill and a review of the backup setup |
+| Yearly | The PHP and database upgrade plan, and premium licence renewals |
+
+</Table>
+
+Daily is for alerts and security fixes, which take minutes. The slower work (routine updates, audits and restores) goes into the weekly and monthly slots, when there's time to try it on staging.
+
+## The monthly plugin audit
+
+About 30 plugins means about 30 other people's codebases running with full access to the site. Once a month I go through the list and decide for each one: keep, update, replace or delete. I start with WP-CLI:
+
+```bash title="Plugin inventory"
+wp plugin list --fields=name,status,version,update,auto_update,wporg_status,wporg_last_updated
+```
+
+`wporg_status` shows `closed` when WordPress.org has closed a plugin, and stays empty for plugins that aren't hosted there, such as premium ones ([WP-CLI](https://developer.wordpress.org/cli/commands/plugin/list/)). Then I flag:
+
+- **Closed plugins, or no release in about a year.** A quiet year doesn't prove a plugin is abandoned, but it's my cue to look closer.
+- **Inactive plugins.** I delete them instead of leaving them deactivated.
+- **Premium plugins**, here Elementor Pro and ACF PRO. WordPress.org's hold and review don't cover them, so I check that each licence is active and that updates still arrive from the vendor. In 2025, 29% of the valid vulnerability reports Patchstack received were for premium or freemium components, and 76% of the flaws it found in premium components were exploitable in real attacks.
+- **Two plugins doing the same job.**
+
+## What changes on IIS
+
+The maintenance checklists I read before writing this didn't mention the server at all. WordPress's own [Hardening guide](https://developer.wordpress.org/advanced-administration/security/hardening/) uses Linux commands (`chmod`, `.htaccess`), and the Hosting Team's compatibility page lists Apache, nginx and LiteSpeed servers, not IIS. Here's what each step becomes on IIS:
+
+<Table caption="Linux-based steps and their IIS equivalents">
+
+| In most guides | On IIS |
+| --- | --- |
+| Read `/var/log/nginx/` or `/var/log/apache2/` | IIS writes W3C logs, by default to `%SystemDrive%\inetpub\logs\LogFiles`, one file a day. |
+| `chmod 755` and `644`, `400` or `440` for wp-config.php | NTFS permissions for the site's application pool identity, `IIS AppPool\<PoolName>`, set with `icacls` or the Security tab. |
+| Rewrite rules in `.htaccess` | `web.config`. WordPress writes its permalink rules there if the file is writable, so it's worth deciding whether the application pool may change it. |
+| `.htaccess` that stops PHP running in `uploads` | A `web.config` in `uploads` that blocks `.php` with request filtering (below). |
+| A server cron job for WP-Cron | Windows Task Scheduler calling `wp-cron.php`, with `DISABLE_WP_CRON` set to `true`. |
+| The package manager updates PHP | PHP for IIS is the Non-Thread Safe Windows build. I update it myself. |
+| An ACME client renews the certificate | I renew and bind the certificate in IIS Manager, which is why the weekly expiry check matters. |
+| `df -h` | `Get-PSDrive C` in PowerShell. |
+
+</Table>
+
+Sources for the table: Microsoft Learn on [IIS log files](https://learn.microsoft.com/en-us/iis/configuration/system.applicationhost/sites/sitedefaults/logfile) and [application pool identities](https://learn.microsoft.com/iis/manage/configuring-security/application-pool-identities), WordPress's reference for [`iis7_save_url_rewrite_rules()`](https://developer.wordpress.org/reference/functions/iis7_save_url_rewrite_rules/) and its guide to [running WP-Cron from the system scheduler](https://developer.wordpress.org/plugins/cron/hooking-wp-cron-into-the-system-task-scheduler/), and [PHP for Windows](https://windows.php.net/download/), which recommends the Non-Thread Safe build for FastCGI on IIS.
+
+This is the `web.config` I use in `wp-content/uploads`. I tested it on staging. IIS answers a blocked request with a 404 and logs it as 404.7 ([Microsoft](https://learn.microsoft.com/iis/configuration/system.webserver/security/requestfiltering/fileextensions)).
+
+```xml title="wp-content/uploads/web.config"
+<configuration>
+  <system.webServer>
+    <security>
+      <requestFiltering>
+        <fileExtensions>
+          <add fileExtension=".php" allowed="false" />
+        </fileExtensions>
+      </requestFiltering>
+    </security>
+  </system.webServer>
+</configuration>
+```
+
+PHP2Shell is why the PHP row matters most to me. The advisories cover every PHP installation that serves web requests, including `php-cgi`, which is what FastCGI runs on IIS. On this server, keeping PHP patched is my job, so the monthly version check is where I catch it.
+
+## What's next
+
+WordPress 7.2 is planned for 8 December 2026, with the first release candidate due on 17 November ([Make WordPress Core](https://make.wordpress.org/core/7-2/)). I'll test it on staging during the release-candidate phase before the live site gets it.
+
+## Download the full checklist
+
+The full checklist has 49 tasks across daily, weekly, monthly, quarterly and yearly cycles, with priorities, reasons, a list of problems that should stop everything else, and log templates: [Download the checklist (PDF, 0.7 MB)](/downloads/wordpress-maintenance-checklist-2026-11.pdf).
+
+The checklist was built from AI-assisted research, which I reviewed and adapted for this site. Its facts were last checked on 7 November 2026. Its commands assume Linux; the IIS table above covers the differences. Versions and dates change, so check php.net and the Hosting Handbook before you rely on them.
+
+## FAQ
+
+**Does a fully updated WordPress site still need server updates?**
+Yes. PHP2Shell in October 2026 was a flaw in PHP itself, so only a PHP update fixed it. Updating WordPress and plugins didn't help, which is why the PHP version is part of my monthly check.
+
+**Is WordPress maintenance on IIS different from Linux?**
+The tasks are the same, but the tools change: NTFS permissions instead of chmod, web.config instead of .htaccess, IIS logs instead of Apache or Nginx logs, and Task Scheduler instead of cron. On IIS you may also be the one who updates PHP.
+
+**How often should a WordPress site be maintained?**
+Check security alerts every day and apply security fixes the same day, because the most-exploited plugin flaws see attacks within hours. Routine updates can go weekly after a staging test, and audits, user reviews and backup restores monthly.
+
+**AI note:** The checklist was built from AI-assisted research, which I reviewed and adapted for this site. This post was also drafted with AI help from my notes and answers; I reviewed and approved it.
+
+## Sources
+
+- Patchstack, [State of WordPress Security in 2026](https://www.patchstack.com/whitepaper/state-of-wordpress-security-in-2026/) (data updated 25 Feb 2026; checked 4 Nov 2026)
+- NCSC-NL, [php2shell](https://github.com/NCSC-NL/php2shell/wiki) (checked 7 Nov 2026)
+- CISA, [CISA Adds Two Known Exploited Vulnerabilities to Catalog](https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4309083) (26 Oct 2026)
+- PHP, [Supported Versions](https://www.php.net/supported-versions.php) (checked 7 Nov 2026)
+- Oracle MySQL Blog, [End-of-life of HeatWave MySQL 8.0 version](https://blogs.oracle.com/mysql/endoflife-of-heatwave-mysql-80-version)
+- WordPress Hosting Handbook, [WordPress 7.1 Server Compatibility](https://make.wordpress.org/hosting/handbook/compatibility/version/7-1/) (updated 4 Nov 2026; checked 7 Nov 2026)
+- CA/Browser Forum, [Baseline Requirements for TLS Server Certificates, v2.3.1, section 6.3.2](https://github.com/cabforum/servercert/blob/main/docs/BR.md) (4 Oct 2026)
+- WordPress News, [Protect The Shire](https://wordpress.org/news/2026/06/pts/) (5 Jun 2026)
+- Make WordPress Plugins, [Automated security review for plugin releases](https://make.wordpress.org/plugins/2026/09/09/automated-security-review-for-plugin-releases/) (9 Sep 2026)
+- Make WordPress Core, [WordPress 7.2](https://make.wordpress.org/core/7-2/) (checked 7 Nov 2026)
+- WP-CLI, [wp plugin list](https://developer.wordpress.org/cli/commands/plugin/list/)
+- WordPress, [Hardening WordPress](https://developer.wordpress.org/advanced-administration/security/hardening/) (updated 14 Oct 2026)
+- WordPress Code Reference, [iis7_save_url_rewrite_rules()](https://developer.wordpress.org/reference/functions/iis7_save_url_rewrite_rules/)
+- WordPress Plugin Handbook, [Hooking WP-Cron Into the System Task Scheduler](https://developer.wordpress.org/plugins/cron/hooking-wp-cron-into-the-system-task-scheduler/)
+- Microsoft Learn, [Default Log File Settings for Web Sites](https://learn.microsoft.com/en-us/iis/configuration/system.applicationhost/sites/sitedefaults/logfile)
+- Microsoft Learn, [Application Pool Identities](https://learn.microsoft.com/iis/manage/configuring-security/application-pool-identities)
+- Microsoft Learn, [File Name Extensions (request filtering)](https://learn.microsoft.com/iis/configuration/system.webserver/security/requestfiltering/fileextensions)
+- PHP for Windows, [Downloads](https://windows.php.net/download/)
