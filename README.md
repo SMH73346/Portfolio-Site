@@ -70,7 +70,8 @@ reference/       design files and the first prototype (not built)
 Client work is shown with the client's permission. Results are shown only with the client's
 recorded approval.
 
-The repo's history starts at publication: earlier work happened in a private repository.
+The repo's history starts at publication: the work happens in a private repository, and this one
+receives a checked snapshot of it (`npm run publish:public`, `tools/repo/publish.mjs`) from time to time.
 
 This project was built with AI assistance (Claude Code). The owner set the design, content and
 decisions, recorded in `docs/project-memory/DECISIONS.md`.

@@ -8,6 +8,7 @@
   "scripts": {
     "build": "react-router build",
     "build:qa": "react-router build --mode qa",
+    "publish:public": "node tools/repo/publish.mjs",
     "dev": "react-router dev",
     "test": "vitest run",
     "typecheck": "react-router typegen && tsc",

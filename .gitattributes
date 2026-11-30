@@ -1,3 +1,6 @@
 * text=auto eol=lf
 *.ico binary
 *.woff2 binary
+
+# Not published to the public repo (tools/repo/publish.mjs, D54): updates happen here.
+/.github/dependabot.yml export-ignore
