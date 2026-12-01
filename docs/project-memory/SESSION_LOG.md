@@ -533,3 +533,8 @@ Newest at the bottom. One entry per meaningful session: what was done, what was 
 
 ### 2026-11-30 — T-067: code samples
 - Owner published the first public snapshot (`c7b70d2`). Plan approved. Footer "Site source ↗" link to the public repo (`footer.source` in `site.ts`); static, headers, a11y pass. Image-Processing found already public with the client named in its history; in the owner's clone (`chore/public-clean`): designs' example project now "Speaker Cables", design PDF removed, README "How it was made" note drafted. Next: README approval, then the same fresh-repo route as Portfolio-Site.
+- README note approved; the owner swapped Image-Processing to the clean copy (history private as `Image-Processing-history`) and pinned both repos. A Co-Authored-By trailer had made Claude a listed contributor: amended out, the owner force-pushed; no public commit there carries the line now (owner rule). Updates ship as releases (v1.0.0, from the Product Image Studio session).
+- 2026-12-01: owner merged `feat/site-source-link` (`d8a65fa`) and published it (`aa9fd6a`, checked: no trailer, the five T-067 files). T-067 done. Next: Phase 5 end-of-phase QA.
+
+### 2026-12-01 — Phase 5 end-of-phase QA
+- Typecheck, 13 / 13 unit tests, `npm run check` 262 / 262, `check:browsers` 70 / 70, production build, `check:prod` and `check:release` pass (axe "needs review" items only, as before). Left: PSI on the live site (owner).
