@@ -96,6 +96,11 @@ export function SiteFooter() {
           <Link to="/privacy/" className={linkClass}>
             <span className="ld ld-bare">Privacy</span>
           </Link>
+          <span aria-hidden="true">·</span>
+          <a href={footer.source.href} target="_blank" rel="noreferrer" className={linkClass}>
+            <span className="ld ld-bare">{footer.source.label}</span>&nbsp;<span aria-hidden="true" className="ln-ne">↗</span>
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
         </p>
         <a href="#main" className={cn(linkClass, "self-start text-ink lg:self-auto")}>
           <span className="ld ld-bare">{footer.backToTop}</span>&nbsp;<span aria-hidden="true">↑</span>

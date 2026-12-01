@@ -60,6 +60,8 @@ export const footer = {
     { label: "GitHub", href: githubHref },
   ] satisfies ExternalLink[],
   backToTop: "Back to top",
+  // The public repo (T-067, D54): snapshots of this site's code.
+  source: { label: "Site source", href: `${githubHref}/Portfolio-Site` } satisfies ExternalLink,
 } as const
 
 /** Discipline markers, in the design's order. Colour = swatch fill (ink text). */
