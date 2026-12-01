@@ -435,6 +435,19 @@
     grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.5fr) minmax(0, 3fr) 7rem 8.75rem; /* type: 7rem fits "via Ghost Digital" on one line at 12px (T-054) */
     grid-template-areas: "name meta role type link";
   }
+  /* /work (T-035, layout A): a framed thumbnail starts every row. Phone: it
+     sits left of name, chips and role; lg: a first 6rem column. */
+  [data-thumbs] & {
+    grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+    grid-template-areas: "thumb name link" "thumb meta meta" "thumb role role";
+    @media (width >= 64rem) {
+      grid-template-columns: 6rem minmax(0, 2.2fr) minmax(0, 1.5fr) minmax(0, 3fr) 7rem 8.75rem;
+      grid-template-areas: "thumb name meta role type link";
+    }
+  }
+}
+@utility area-thumb {
+  grid-area: thumb;
 }
 @utility area-name {
   grid-area: name;

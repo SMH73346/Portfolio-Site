@@ -278,7 +278,7 @@ export default function WorkArchive() {
         </div>
 
         {shown.length > 0 ? (
-          <WorkRows rows={shown} leaving={leaving} arriving={arriving} arrivePhase={phase} rowRef={rowRef} className="mt-2" />
+          <WorkRows rows={shown} leaving={leaving} arriving={arriving} arrivePhase={phase} rowRef={rowRef} className="mt-2" thumbs />
         ) : (
           <div className="mt-2 flex flex-col items-start gap-3 border border-input bg-paper-raised px-5 py-7 lg:gap-4 lg:px-12 lg:py-14">
             <p className="font-mono text-label text-caption uppercase">No matches</p>

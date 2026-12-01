@@ -1,9 +1,10 @@
 import * as React from "react"
 import { Link } from "react-router"
 
+import { Picture, hasImage } from "~/components/folio/Picture"
 import { Shot } from "~/components/folio/Shot"
 import { Badge } from "~/components/ui/badge"
-import { projects, workIndex, type IndexDiscipline, type IndexEntry, type Permission, type WorkType } from "~/content/projects"
+import { projects, thumbKey, workIndex, type IndexDiscipline, type IndexEntry, type Permission, type WorkType } from "~/content/projects"
 import { disciplines } from "~/content/site"
 import { cn } from "~/lib/utils"
 
@@ -138,6 +139,22 @@ function TypeText({ row, className, inverted }: { row: IndexEntry; className?: s
   )
 }
 
+/** The row's /work thumbnail (T-035): its framed cover, or an empty striped
+ *  frame. Decorative (the name is beside it, so `alt=""`); positioned so it
+ *  stays above the hover band, and under the row's stretched link. */
+function Thumb({ row }: { row: IndexEntry }) {
+  const key = thumbKey(row)
+  return (
+    <div aria-hidden="true" className="area-thumb relative self-start border border-rule lg:self-center">
+      {hasImage(key) ? (
+        <Picture image={key} alt="" sizes="(width >= 64rem) 6rem, 5.5rem" className="block aspect-4/3 w-full" />
+      ) : (
+        <div className="placeholder-stripes aspect-4/3" />
+      )}
+    </div>
+  )
+}
+
 /** The row's five areas. `inverted`: the band's paper-on-ink copy (no links, no sr text). */
 function RowCells({ row: r, inverted }: { row: IndexEntry; inverted?: boolean }) {
   const l = linkLabel(r)
@@ -184,6 +201,7 @@ export function WorkRows({
   arriving,
   arrivePhase,
   rowRef,
+  thumbs = false,
 }: {
   rows: readonly IndexEntry[]
   className?: string
@@ -193,14 +211,17 @@ export function WorkRows({
   arriving?: ReadonlyMap<string, number>
   arrivePhase?: "pre" | "in"
   rowRef?: (name: string, el: HTMLLIElement | null) => void
+  /** /work: a thumbnail starts each row (T-035); the home index stays text only. */
+  thumbs?: boolean
 }) {
   return (
-    <div className={className}>
+    <div className={className} data-thumbs={thumbs || undefined}>
       {header && (
         <div
           aria-hidden="true"
           className="grid grid-index-row gap-x-5 border-b border-ink px-3 pb-2.5 font-mono text-micro text-caption uppercase max-lg:hidden"
         >
+          {thumbs && <span className="area-thumb" />}
           <span className="area-name">Project</span>
           <span className="area-meta">Discipline</span>
           <span className="area-role">Role / scope</span>
@@ -225,10 +246,12 @@ export function WorkRows({
               {linked && (
                 <div aria-hidden="true" inert className="wr-band">
                   <div className={cn("wr-inv", rowGrid)}>
+                    {thumbs && <span className="area-thumb" />}
                     <RowCells row={r} inverted />
                   </div>
                 </div>
               )}
+              {thumbs && <Thumb row={r} />}
               <RowCells row={r} />
             </li>
           )

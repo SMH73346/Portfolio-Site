@@ -135,6 +135,20 @@ export type IndexEntry = {
   /** Shown instead of "No public link" when there's a reason (e.g. a team build). */
   linkNote?: string
   permission: Permission
+  /**
+   * Capture for the row's /work thumbnail (T-035), a path under
+   * private/project-assets/ (built by `npm run images` as `thumbKey(row)`).
+   * A full-page capture: the frame's window shows its top ~1,400 px, and a
+   * shorter hero capture would leave the window's ink showing below it.
+   * Case-study and case-note rows use their cover instead; a row with neither
+   * shows an empty striped frame.
+   */
+  thumb?: string
+}
+
+/** The /work thumbnail's image key (T-035): `work/thumb/<the name, kebab-case>`. */
+export function thumbKey(row: { name: string }) {
+  return `work/thumb/${row.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`
 }
 
 /**
@@ -223,6 +237,7 @@ export const workIndex = [
     skills: ["Shopify"],
     platform: "Shopify · custom code",
     url: "https://hificonsultants.co.uk",
+    thumb: "hifi-consultants/hi-end-desktop.png",
     permission: "granted",
   },
   {
@@ -236,6 +251,7 @@ export const workIndex = [
     skills: ["WordPress"],
     platform: "WordPress · WooCommerce",
     url: "https://myhairshop.nl",
+    thumb: "my-hair-shop/myhairshop-desktop.png",
     permission: "granted",
   },
   {
@@ -248,6 +264,7 @@ export const workIndex = [
     skills: ["WordPress", "Elementor", "UI/UX design"],
     platform: "WordPress · Elementor",
     url: "https://eeglazing.co.uk",
+    thumb: "ee-glazing/eeglazing-desktop.png",
     permission: "granted",
   },
   {
@@ -259,6 +276,7 @@ export const workIndex = [
     skills: ["WordPress", "PHP"],
     platform: "WordPress · custom theme",
     url: "https://codev.com",
+    thumb: "codev/codev-desktop.png",
     permission: "granted",
   },
   {
@@ -272,6 +290,7 @@ export const workIndex = [
     role: "Recreated the client's downed site from screenshots and images of the old pages, in 2–3 days",
     platform: "ASP.NET Core",
     url: "https://incloud-data.com",
+    thumb: "incloud-data/incloud-desktop.png",
     permission: "granted",
   },
   {
@@ -283,6 +302,7 @@ export const workIndex = [
     skills: ["WordPress"],
     platform: "WordPress · theme customisation",
     url: "https://axieit.consulting",
+    thumb: "axie-consulting/axie-desktop.png",
     permission: "granted",
   },
   // Two separate sites, both team builds at Axie for outside clients (owner, 2026-10-21 / 10-28).
@@ -308,6 +328,7 @@ export const workIndex = [
     skills: ["React"],
     platform: "React",
     url: "https://sco.gov.pk/",
+    thumb: "senate-of-pakistan-sco/SCO-desktop.png",
     permission: "granted",
   },
   {

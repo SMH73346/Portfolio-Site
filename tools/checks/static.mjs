@@ -158,6 +158,27 @@ ok(
   `${rows}/${names.length} rows${missing.length ? "; missing " + missing.join(", ") : ""}`,
 )
 
+// 3b. /work thumbnails (T-035): every row with a capture (its own `thumb`, or
+// the cover of its case study / case note) has a built thumbnail in the page;
+// the others show the empty striped frame; the home index stays text only.
+{
+  const kebab = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+  const problems = []
+  let shown = 0
+  for (const r of workIndex) {
+    const key = `work/thumb/${kebab(r.name)}`
+    const source = r.thumb || r.caseStudy || r.shortNote
+    if (source && !images[key]) problems.push(`${r.name}: no image ${key}`)
+    else if (images[key] && !work.includes(`/images/${key}/`)) problems.push(`${r.name}: thumbnail not in /work`)
+    else if (images[key]) shown++
+  }
+  const frames = (work.match(/class="area-thumb relative/g) ?? []).length
+  if (frames !== workIndex.length) problems.push(`${frames} thumbnail frames for ${workIndex.length} rows`)
+  const home = fs.readFileSync(path.join(client, "index.html"), "utf8")
+  if (home.includes("/images/work/thumb/")) problems.push("thumbnails on the home index")
+  ok("work/index.html: a thumbnail frame per row (T-035), images where a capture exists, none on home", problems.length === 0, problems.join("; ") || `${shown} images, ${workIndex.length - shown} empty frames`)
+}
+
 // 4. Prerendered case studies (T-015): one h1, every section, the facts,
 // previous / next to the other two, a screenshot slot (or image) for the
 // cover and each figure, the gaps as visible [VERIFY: …], and nothing from

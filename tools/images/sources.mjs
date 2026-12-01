@@ -19,6 +19,7 @@ import { fileURLToPath } from "node:url"
 
 import { certificateGroups } from "../../app/content/certificates.ts"
 import { caseStudies } from "../../app/content/caseStudies.ts"
+import { thumbKey, workIndex } from "../../app/content/projects.ts"
 import { shortNotes } from "../../app/content/shortNotes.ts"
 import { about, site } from "../../app/content/site.ts"
 
@@ -69,10 +70,9 @@ const certificates = certificateGroups.flatMap((g) =>
 // `header` is 16:5 (the case-study header from lg), the window centred.
 // Each slot has the same ratio as its image, so nothing is cropped (CLS 0).
 // Figures are cropped top-anchored to 16:10 (their slot).
-// Not listed yet (no image slot on the site; a design task first, owner 2026-10-25):
-// - the other projects' captures in project-assets/<name>/
-// - project-assets/product-image-studio/*.png: also need the folder paths and
-//   Windows user name blurred before they're published (owner 2026-10-25).
+// Not listed yet: project-assets/product-image-studio/*.png (they need the
+// folder paths and Windows user name blurred first, owner 2026-10-25; C-010),
+// and Senate of Pakistan (no capture). Their /work thumbnails stay empty frames.
 // `blur`: boxes in the original's pixels, blurred before anything else, for
 // every image made from that file. ZCS-admin.png: the names in the Recent
 // Activity Feed (already blurred in the capture, one still faintly legible).
@@ -164,6 +164,20 @@ const notes = shortNotes.flatMap((n) => {
   ]
 })
 
+// /work thumbnails (T-035, layout A, owner 2026-12-01): every index row gets
+// a small cover in the same browser frame. Case studies and case notes reuse
+// their cover's capture (and its blur boxes); the other rows name a capture in
+// `thumb` (projects.ts). Shown at 96 px (lg) / 88 px (phone), so 120 / 192 /
+// 288 cover 1× to 3× screens.
+const thumbs = workIndex.flatMap((r) => {
+  const cs = "caseStudy" in r && r.caseStudy ? { slug: r.caseStudy, src: caseStudies[r.caseStudy].cover.src } : null
+  const sn = "shortNote" in r && r.shortNote ? shortNotes.find((n) => n.slug === r.shortNote) : null
+  const file = cs ? `${cs.slug}/${cs.src}` : sn ? `${sn.slug}/${sn.cover.src}` : "thumb" in r ? r.thumb : null
+  if (!file) return []
+  const name = cs ? cs.src : sn ? sn.cover.src : file.split("/").pop()
+  return [{ key: thumbKey(r), src: `project-assets/${file}`, alt: `${r.name}: the site's home page`, blur: blur[name], frame: cardFrame, widths: [120, 192, 288] }]
+})
+
 // Headshot (T-066): the owner's photo, saved as private/headshot/headshot.jpg
 // (or .jpeg / .png / .webp). Published square at 256 / 512 / 800 (the short
 // About, /about and the Person JSON-LD), only when its short side is at least
@@ -174,7 +188,7 @@ const headshotSrc =
   "headshot/headshot.jpg"
 const headshot = { key: about.headshot, src: headshotSrc, alt: site.name, square: true, minSide: 800, widths: [256, 512, 800] }
 
-export const sources = [...certificates, ...work, ...notes, headshot]
+export const sources = [...certificates, ...work, ...notes, ...thumbs, headshot]
 // T-076: 480 and 768 close the gaps that made covers jump a size (a 386 px
 // card took the 640; a 2× phone needing 658 took the 1024); 640 and 1600
 // stay for 2× screens and the certificates' full-size link. Certificates also

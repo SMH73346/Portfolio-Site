@@ -387,6 +387,149 @@ export const images = {
     ],
     "base": "/images/work/sterlington-law/header/"
   },
+  "work/thumb/aerosoft-studio": {
+    "alt": "Aerosoft Studio: the site's home page",
+    "width": 288,
+    "height": 216,
+    "widths": [
+      120,
+      192,
+      288
+    ],
+    "base": "/images/work/thumb/aerosoft-studio/"
+  },
+  "work/thumb/axie-consulting": {
+    "alt": "Axie Consulting: the site's home page",
+    "width": 288,
+    "height": 216,
+    "widths": [
+      120,
+      192,
+      288
+    ],
+    "base": "/images/work/thumb/axie-consulting/"
+  },
+  "work/thumb/codev": {
+    "alt": "CoDev: the site's home page",
+    "width": 288,
+    "height": 216,
+    "widths": [
+      120,
+      192,
+      288
+    ],
+    "base": "/images/work/thumb/codev/"
+  },
+  "work/thumb/ee-glazing": {
+    "alt": "EE Glazing: the site's home page",
+    "width": 288,
+    "height": 216,
+    "widths": [
+      120,
+      192,
+      288
+    ],
+    "base": "/images/work/thumb/ee-glazing/"
+  },
+  "work/thumb/gddltd": {
+    "alt": "GDDLTD: the site's home page",
+    "width": 288,
+    "height": 216,
+    "widths": [
+      120,
+      192,
+      288
+    ],
+    "base": "/images/work/thumb/gddltd/"
+  },
+  "work/thumb/ghost-digital": {
+    "alt": "Ghost Digital: the site's home page",
+    "width": 288,
+    "height": 216,
+    "widths": [
+      120,
+      192,
+      288
+    ],
+    "base": "/images/work/thumb/ghost-digital/"
+  },
+  "work/thumb/hifi-consultants": {
+    "alt": "HiFi Consultants: the site's home page",
+    "width": 288,
+    "height": 216,
+    "widths": [
+      120,
+      192,
+      288
+    ],
+    "base": "/images/work/thumb/hifi-consultants/"
+  },
+  "work/thumb/incloud-data": {
+    "alt": "InCloud Data: the site's home page",
+    "width": 288,
+    "height": 216,
+    "widths": [
+      120,
+      192,
+      288
+    ],
+    "base": "/images/work/thumb/incloud-data/"
+  },
+  "work/thumb/my-hair-shop": {
+    "alt": "My Hair Shop: the site's home page",
+    "width": 288,
+    "height": 216,
+    "widths": [
+      120,
+      192,
+      288
+    ],
+    "base": "/images/work/thumb/my-hair-shop/"
+  },
+  "work/thumb/sco": {
+    "alt": "SCO: the site's home page",
+    "width": 288,
+    "height": 216,
+    "widths": [
+      120,
+      192,
+      288
+    ],
+    "base": "/images/work/thumb/sco/"
+  },
+  "work/thumb/sterlington-law": {
+    "alt": "Sterlington Law: the site's home page",
+    "width": 288,
+    "height": 216,
+    "widths": [
+      120,
+      192,
+      288
+    ],
+    "base": "/images/work/thumb/sterlington-law/"
+  },
+  "work/thumb/toiyabe": {
+    "alt": "Toiyabe: the site's home page",
+    "width": 288,
+    "height": 216,
+    "widths": [
+      120,
+      192,
+      288
+    ],
+    "base": "/images/work/thumb/toiyabe/"
+  },
+  "work/thumb/zarrar-cooling-services": {
+    "alt": "Zarrar Cooling Services: the site's home page",
+    "width": 288,
+    "height": 216,
+    "widths": [
+      120,
+      192,
+      288
+    ],
+    "base": "/images/work/thumb/zarrar-cooling-services/"
+  },
   "work/toiyabe/cover": {
     "alt": "Toiyabe home page",
     "width": 1600,
