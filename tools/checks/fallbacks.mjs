@@ -1,7 +1,8 @@
 // Fallback / accessibility checks for the home page and its skills-globe hero
 // (D43, D44): no WebGL anywhere, reduced motion, the Motion toggle, keyboard
 // (skip link, focus ring, 24 px targets, the globe's tags and arrow keys),
-// JS disabled, 375 px overflow. Run with `npm run check` (see README.md here).
+// JS disabled, 375 px overflow, and the 404 title after in-app navigation
+// (T-034). Run with `npm run check` (see README.md here).
 import puppeteer from "puppeteer-core"
 const CHROME = process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe"
 const base = process.argv[2] || "https://localhost:4443"
@@ -188,6 +189,27 @@ const webglRequested = (reqs) => reqs.some((u) => /three|react-three|Scene-|Foli
     worst.push(await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth))
   }
   ok("375px: no horizontal overflow", worst.every((w) => w === 0), worst.join(","))
+  await b.close()
+}
+
+// 7. 404 after in-app navigation (T-034): an unknown path, case study or note
+//    reached without a page load gets the 404 title and noindex, like 404.html.
+{
+  const b = await launch()
+  const p = await b.newPage()
+  await p.setViewport({ width: 1440, height: 900 })
+  await p.goto(`${base}/`, { waitUntil: "load" })
+  await sleep(1500)
+  const want = await p.evaluate(async () => (await (await fetch("/404.html")).text()).match(/<title>([^<]*)<\/title>/)?.[1])
+  for (const to of ["/no-such-page/", "/work/no-such-case/", "/notes/no-such-note/"]) {
+    await p.evaluate((to) => window.__reactRouterDataRouter.navigate(to), to)
+    await p.waitForFunction(() => document.querySelector("h1")?.textContent.includes("torn out"), { timeout: 5000 }).catch(() => {})
+    await sleep(300)
+    const got = await p.evaluate(() => ({ title: document.title, robots: document.querySelector('meta[name="robots"]')?.content ?? null }))
+    ok(`404 by in-app navigation to ${to}: 404 title and noindex`, !!want && got.title === want && got.robots === "noindex", JSON.stringify(got))
+    await p.evaluate(() => window.__reactRouterDataRouter.navigate("/"))
+    await sleep(800)
+  }
   await b.close()
 }
 

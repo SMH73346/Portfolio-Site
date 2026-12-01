@@ -538,3 +538,6 @@ Newest at the bottom. One entry per meaningful session: what was done, what was 
 
 ### 2026-12-01 — Phase 5 end-of-phase QA
 - Typecheck, 13 / 13 unit tests, `npm run check` 262 / 262, `check:browsers` 70 / 70, production build, `check:prod` and `check:release` pass (axe "needs review" items only, as before). Left: PSI on the live site (owner).
+
+### 2026-12-01 — T-034: 404 title after in-app navigation
+- Reproduced on the production build: in-app navigation to `/work/<unknown>/` or `/notes/<unknown>/` left `document.title` empty and dropped noindex (the catch-all and full loads were fine). Their loaders throw a 404 into the root error boundary, which had no `meta`. Fix: `notFoundMeta()` in `seo.ts`, used by the catch-all and a new root `meta` (other errors: "Something went wrong", noindex). `fallbacks.mjs` gains three in-app navigation checks. Tests 13 / 13, `npm run check` 265 / 265, production build and `check:prod` pass.

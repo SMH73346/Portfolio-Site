@@ -64,7 +64,8 @@ no browser) fails if any of them is still in it.
   underline drawn), the globe turning and the Motion toggle stopping it,
   keyboard (skip link, focus ring, 24 px targets, the globe's tags and arrow
   keys, no trap), JS disabled (headline, the phone globe, plain links), 375 px
-  overflow. The WebGL start-up and handoff suites went with the 3D (D44).
+  overflow; the 404 title and noindex after in-app navigation to an unknown
+  path, case study or note (T-034). The WebGL start-up and handoff suites went with the 3D (D44).
 - `globe.mjs`: the hero globe's overlap on what it actually paints (T-051).
   The QA hook `window.__globeFrame(yaw, pitch)` paints one settled
   orientation through the component's own `paint()`, and the tags' boxes are

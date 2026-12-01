@@ -23,6 +23,7 @@ import { SiteNav } from "~/components/layout/SiteNav"
 import { SkipLink } from "~/components/layout/SkipLink"
 import { trackedHost, umamiScript, umamiWebsiteId, useLinkTracking } from "~/lib/analytics"
 import { MotionProvider } from "~/lib/motion"
+import { notFoundMeta } from "~/lib/seo"
 
 // Preload the headline face so the <h1> (the LCP element) paints in its
 // final font without waiting for the CSS to discover it. Inter (latin) too:
@@ -89,6 +90,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   return <Outlet />
+}
+
+// Only used when the root error boundary renders (every route sets its own
+// tags): a route that throws, e.g. an unknown slug under /work/ or /notes/
+// reached by in-app navigation, would otherwise leave the title empty (T-034).
+export function meta({ error }: Route.MetaArgs) {
+  if (!error) return []
+  if (isRouteErrorResponse(error) && error.status === 404) return notFoundMeta()
+  return [{ title: `Something went wrong — ${site.name}` }, { name: "robots", content: "noindex" }]
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {

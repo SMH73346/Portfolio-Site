@@ -24,6 +24,17 @@ function headshotUrl(): string | undefined {
   return r ? absoluteUrl(`${r.base}${r.widths[r.widths.length - 1]}.webp`) : undefined
 }
 
+/** Head tags for the 404 page: not indexed, no canonical (T-016), left out of
+ * sitemap.xml. Used by the catch-all route and by the root error boundary,
+ * which shows the 404 for an unknown slug under /work/ or /notes/ (T-034). */
+export function notFoundMeta(): MetaDescriptor[] {
+  return [
+    { title: `Page not found — ${site.name}` },
+    { name: "description", content: `This page isn't on ${site.name}'s portfolio. Head back to the front page, or pick a section: Story, Work or Contact.` },
+    { name: "robots", content: "noindex" },
+  ]
+}
+
 export function seo({
   title,
   description,
