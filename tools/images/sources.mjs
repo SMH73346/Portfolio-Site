@@ -70,13 +70,16 @@ const certificates = certificateGroups.flatMap((g) =>
 // `header` is 16:5 (the case-study header from lg), the window centred.
 // Each slot has the same ratio as its image, so nothing is cropped (CLS 0).
 // Figures are cropped top-anchored to 16:10 (their slot).
-// Not listed yet: project-assets/product-image-studio/*.png (they need the
-// folder paths and Windows user name blurred first, owner 2026-10-25; C-010),
-// and Senate of Pakistan (no capture). Their /work thumbnails stay empty frames.
+// Product Image Studio (C-010): only 4.png (the Review tab) is published, as
+// its /work thumbnail (owner's OK, 2026-12-02). It shows no folder paths or
+// user name (1.png and 7.png do: not listed); its "PROJECT …" badge names the
+// client, so it's blurred.
 // `blur`: boxes in the original's pixels, blurred before anything else, for
 // every image made from that file. ZCS-admin.png: the names in the Recent
 // Activity Feed (already blurred in the capture, one still faintly legible).
 const blur = {
+  // product-image-studio/4.png: the header's project badge (the client's name).
+  "4.png": [{ left: 322, top: 30, width: 228, height: 52 }],
   "ZCS-admin.png": [{ left: 400, top: 1350, width: 500, height: 470 }],
   // ZCS-desktop.png (T-078, owner 2026-11-27): personal details on the public
   // site, for every image or video made from it: the header's Call button;

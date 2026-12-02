@@ -486,6 +486,17 @@ export const images = {
     ],
     "base": "/images/work/thumb/my-hair-shop/"
   },
+  "work/thumb/product-image-studio": {
+    "alt": "Product Image Studio: the site's home page",
+    "width": 288,
+    "height": 216,
+    "widths": [
+      120,
+      192,
+      288
+    ],
+    "base": "/images/work/thumb/product-image-studio/"
+  },
   "work/thumb/sco": {
     "alt": "SCO: the site's home page",
     "width": 288,
@@ -496,6 +507,17 @@ export const images = {
       288
     ],
     "base": "/images/work/thumb/sco/"
+  },
+  "work/thumb/senate-of-pakistan": {
+    "alt": "Senate of Pakistan: the site's home page",
+    "width": 288,
+    "height": 216,
+    "widths": [
+      120,
+      192,
+      288
+    ],
+    "base": "/images/work/thumb/senate-of-pakistan/"
   },
   "work/thumb/sterlington-law": {
     "alt": "Sterlington Law: the site's home page",

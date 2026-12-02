@@ -544,3 +544,12 @@ Newest at the bottom. One entry per meaningful session: what was done, what was 
 
 ### 2026-12-01 — T-035: /work thumbnails
 - Two layouts mocked on the real /work build (A: a thumbnail in every row; B: a "More work" sheet of cards); owner chose A. Thumbnails in the T-062 cover frame (`work/thumb/<name>`, 120 / 192 / 288), from each row's full-page capture (`thumb` in `projects.ts`) or its case study / case note cover. First build used the hero crops: too short for the frame, so the window's ink showed under them; switched to the full-page captures. Senate of Pakistan and Product Image Studio: empty striped frame (no "[ " text, so `check:release` stays clean). Measured: 13 images load, served 1.02–1.28× their displayed width, CLS 0 (8 cold loads at 1440), no overflow at 320; the thumbnail stays above the hover band and a click on it follows the row link. New static check (3b).
+
+### 2026-12-01 — TASKS tidy
+- Three stale statuses checked against the code and history and closed: T-014 Completed (its remaining work was T-021…T-026, all done), T-018 Superseded (by T-023 / T-030; PCAP has no link, freeCodeCamp dropped, owner 2026-10-25), T-047 Completed (merged `86f543e`, 2026-11-22). No code changed.
+
+### 2026-12-02 — T-035 follow-up: last two thumbnails
+- Owner supplied a Senate of Pakistan capture (saved as `senate-of-pakistan-sco/senate-desktop.webp`, 1087 px wide) and OK'd showing Product Image Studio. Chose `4.png` (Review tab, before / after): no folder paths or user name in it; its "PROJECT …" badge names the client, so it is blurred (checked on a crop with the box drawn, and on the built 288). All 15 /work rows now have a thumbnail.
+
+### 2026-12-02 — O22 and O23 decided
+- Owner: no pricing on the site (D55); "O23 yes 3D": one real 3D moment comes back (D56), partly superseding D44, under the D4 / D21 / D23 rules. CLAUDE.md's 3D section rewritten to match; T-080 added (mocks first). T-063 and T-066 parked by the owner; T-065 has permission from Zarrar, Axie Consulting and Aerosoft, waiting for the quotes' wording.

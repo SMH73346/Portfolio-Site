@@ -316,6 +316,8 @@ export const workIndex = [
     skills: ["React"],
     platform: "React",
     url: "https://www.senate.gov.pk/",
+    // Owner's full-page capture, 2026-12-02 (1087 px wide: enough for the thumbnail).
+    thumb: "senate-of-pakistan-sco/senate-desktop.webp",
     permission: "granted",
   },
   {
@@ -341,6 +343,9 @@ export const workIndex = [
     skills: ["Python"],
     platform: "Python · Gradio",
     url: "https://github.com/SMH73346/Image-Processing",
+    // The Review tab (before / after). Shown with the owner's OK, 2026-12-02; the
+    // project badge that names the client is blurred (sources.mjs, C-010).
+    thumb: "product-image-studio/4.png",
     linkLabel: "GitHub repo",
     permission: "granted",
   },

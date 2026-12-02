@@ -4,7 +4,7 @@ Design source of truth: `reference/design/FOLIO.dc.html` ("FOLIO — Riso Editor
 
 **Read first:** `docs/project-memory/HANDOFF.md`, `TASKS.md` and `DECISIONS.md`. After work, update them and add a `SESSION_LOG.md` entry.
 
-Stack: React Router v8 framework mode (static prerender, `ssr: false`), Vite, TypeScript strict, Tailwind v4, shadcn/ui (Radix). No WebGL (D44), no GSAP (removed 2026-11-22, C-012).
+Stack: React Router v8 framework mode (static prerender, `ssr: false`), Vite, TypeScript strict, Tailwind v4, shadcn/ui (Radix). One WebGL moment at most (D56; none until T-080 lands), no GSAP (removed 2026-11-22, C-012).
 
 ## Stage gates
 
@@ -41,13 +41,14 @@ Stack: React Router v8 framework mode (static prerender, `ssr: false`), Vite, Ty
 - Respect `useMotion().reduced`. With reduced motion, show the end state with no movement.
 - No scroll-jacking: native scroll always. No smooth-scroll library (O5: Lenis dropped 2026-10-23).
 
-## No 3D (D44)
+## 3D: one moment (D56; before that, none: D44)
 
-- The site has had no WebGL since 2026-11-22: the paper sheet, `app/three/` and the three / R3F / drei packages were removed (recoverable from the `hero-v1` tag, where this file's old 3D rules also live). Don't add WebGL back without a new decision.
+- The site had no WebGL from 2026-11-22 (D44): the paper sheet, `app/three/` and the three / R3F / drei packages were removed (recoverable from the `hero-v1` tag, where this file's old 3D rules also live). D56 (2026-12-02) allows **exactly one** WebGL moment, placed by T-080; nothing else adds WebGL.
+- That moment follows D4 / D21 / D23: React Three Fiber, 3D code ≤ 250 kB gzip, lazy-loaded after idle and never on the LCP path, paused offscreen and with the tab hidden, nothing rendering once it's over. With no WebGL, reduced motion or JS off, the page shows its HTML version, complete. All real content stays HTML.
 - The home hero is HTML: the skills globe (`app/sections/HeroV2.tsx`, maths in `app/lib/globe.ts`, data in `app/content/heroSkills.ts`). One rAF loop writes transforms only — tags and rings move by `transform` in container-query units of the globe box, never `left`/`top` (CLS 0). The loop starts at idle after hydration and pauses offscreen, with the tab hidden and with motion off. No GSAP (D28).
 - The prerender carries one static globe per layout and CSS shows one; the CSS thresholds (`v2-two` 900px, `v2-lap` 1280px in `app/app.css`) must match `modeFromWidth()` in `HeroV2.tsx`.
 - Depth fades a tag's fill, border and shadow only; its text stays ≥ 4.5:1 (ink, or `--color-globe-tag-dim` when dimmed). The middle band's fill is solid (`--color-globe-mid-*`, paper-mixed, T-051), so a label behind never shows through; tags fly in in the back style and fade to full once landed. Overlaps are resolved by the measured-box yield rule; `window.__globeCheck()` (QA builds) must report 0px. The prerendered static globe can't measure, so it reads the stored yield list `app/content/heroStaticYield.json`: re-run `npm run globe:yield` (then build) when tags, sizes or fonts change; `tools/checks/globe.mjs` fails when it's out of date.
-- The site must be fully usable with no WebGL, with reduced motion and with JS disabled.
+- The site must be fully usable with no WebGL, with reduced motion and with JS disabled (the 3D moment included, D56).
 
 ## Accessibility
 
