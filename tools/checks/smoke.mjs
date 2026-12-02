@@ -111,7 +111,8 @@ export async function smoke(label, open, { shots } = {}) {
   // 4. Contact form sent empty: errors shown, nothing sent.
   {
     const { page } = await open("/", { width: 1440, height: 900 })
-    await page.evaluate(() => document.querySelector("form")?.scrollIntoView({ block: "center" }))
+    // instant: a smooth scroll still running when the click lands made this flaky
+    await page.evaluate(() => document.querySelector("form")?.scrollIntoView({ block: "center", behavior: "instant" }))
     await sleep(800)
     await page.click('form button[type="submit"]')
     await sleep(500)

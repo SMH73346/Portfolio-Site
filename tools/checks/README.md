@@ -65,7 +65,16 @@ no browser) fails if any of them is still in it.
   keyboard (skip link, focus ring, 24 px targets, the globe's tags and arrow
   keys, no trap), JS disabled (headline, the phone globe, plain links), 375 px
   overflow; the 404 title and noindex after in-app navigation to an unknown
-  path, case study or note (T-034). The WebGL start-up and handoff suites went with the 3D (D44).
+  path, case study or note (T-034). The old WebGL start-up and handoff suites went with the 3D sheet (D44); the covers' 3D has `three.mjs`.
+- `three.mjs`: the one 3D moment (D56, T-080): the lazy chunk ≤ 250 kB gzip
+  and the only one with a renderer; nothing fetched on load without input;
+  the first scroll fetches it and the home covers settle as they scroll in,
+  hidden as HTML only meanwhile, then no frames; no layout shift from it;
+  /work covers already on screen stay flat, a hover leans one and hands it
+  back, a click goes through the canvas; nothing fetched (no canvas) with
+  reduced motion, Motion off, Save-Data or no WebGL; settles at 390. The
+  chunk is cache-warmed after the "nothing on load" check, since the local
+  server brotli-compresses it on the fly (~1.5 s) and a real host doesn't.
 - `globe.mjs`: the hero globe's overlap on what it actually paints (T-051).
   The QA hook `window.__globeFrame(yaw, pitch)` paints one settled
   orientation through the component's own `paint()`, and the tags' boxes are

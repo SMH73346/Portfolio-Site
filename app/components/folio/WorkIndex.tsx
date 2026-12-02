@@ -3,6 +3,7 @@ import { Link } from "react-router"
 
 import { Picture, hasImage } from "~/components/folio/Picture"
 import { Shot } from "~/components/folio/Shot"
+import { useCover3d } from "~/components/folio/useCover3d"
 import { Badge } from "~/components/ui/badge"
 import { projects, thumbKey, workIndex, type IndexDiscipline, type IndexEntry, type Permission, type WorkType } from "~/content/projects"
 import { disciplines } from "~/content/site"
@@ -47,8 +48,11 @@ function skillsOf(row: IndexEntry | undefined): string {
  *  card is the tap target and lifts as a whole on hover / focus (D34). */
 export function FeaturedCases({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
   const H = headingLevel === 2 ? "h2" : "h3"
+  const list = React.useRef<HTMLUListElement>(null)
+  // D56 / T-080: the site's one 3D moment (the covers settle and lean, lazily).
+  useCover3d(list)
   return (
-    <ul aria-label="Case studies" className="grid gap-12 lg:grid-cols-3 lg:gap-8">
+    <ul ref={list} aria-label="Case studies" className="grid gap-12 lg:grid-cols-3 lg:gap-8">
       {projects.map((p) => {
         const d = disciplineOf[p.disciplines[0]]!
         return (
@@ -65,7 +69,9 @@ export function FeaturedCases({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
                     </Badge>
                   </div>
                   {/* The framed 4:3 cover (T-062; the slot has the image's ratio, so nothing is cropped), else the placeholder. */}
-                  <Shot image={`work/${p.slug}/cover`} sizes="(width >= 64rem) 28vw, calc(100vw - 3.75rem)" className="aspect-4/3" />
+                  <div data-cover-slot>
+                    <Shot image={`work/${p.slug}/cover`} sizes="(width >= 64rem) 28vw, calc(100vw - 3.75rem)" className="aspect-4/3" />
+                  </div>
                 </div>
                 <div className="flex flex-1 flex-col gap-3 border-t border-rule px-4 pt-4 pb-2 lg:px-5 lg:pt-5">
                   <p className="font-mono text-label text-caption">{p.category}</p>

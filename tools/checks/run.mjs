@@ -1,5 +1,5 @@
 // Serves build/client like a static host (HTTP/2 + brotli, 404.html → 404)
-// and runs the static, headers, fallback, globe, certificates, notes, motion and accessibility checks against it. Exit code 1 on any FAIL.
+// and runs the static, headers, fallback, globe, 3D (three.mjs), certificates, notes, motion and accessibility checks against it. Exit code 1 on any FAIL.
 // Usage: npm run build:qa && npm run check (the checks need the QA hooks)
 import { spawn } from "node:child_process"
 import path from "node:path"
@@ -19,7 +19,7 @@ await new Promise((resolve, reject) => {
 let failed = 0
 // `node run.mjs browsers.mjs` runs just the named suites (npm run check:browsers / check:webkit).
 const named = process.argv.slice(2)
-const suites = named.length ? named : ["static.mjs", "headers.mjs", "fallbacks.mjs", "globe.mjs", "certificates.mjs", "notes.mjs", "motion.mjs", "a11y.mjs"]
+const suites = named.length ? named : ["static.mjs", "headers.mjs", "fallbacks.mjs", "globe.mjs", "three.mjs", "certificates.mjs", "notes.mjs", "motion.mjs", "a11y.mjs"]
 for (const suite of suites) {
   console.log(`\n== ${suite}`)
   const out = await new Promise((resolve) => {

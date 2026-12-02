@@ -1471,3 +1471,17 @@ html[data-motion="reduced"] [data-skills] {
   from { opacity: 0; transform: scaleY(-0.2); }
   to { opacity: 1; transform: none; }
 }
+
+/* The one 3D moment (D56, T-080; app/three/cover3d.ts): while WebGL draws a
+   case-study cover, its HTML image is hidden; the fixed canvas above the page
+   never takes input (links, focus and text selection stay HTML). */
+[data-cover-3d] img {
+  opacity: 0;
+}
+@utility cover-3d-canvas {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 40;
+}

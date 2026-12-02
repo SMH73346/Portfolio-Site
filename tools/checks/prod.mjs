@@ -1,5 +1,5 @@
 // Production build check: `npm run check:prod` after `npm run build`.
-// The QA hooks (the globe's `window.__globeCheck` and `__globeFrame`; before D44 also the 3D
+// The QA hooks (the globe's `window.__globeCheck` and `__globeFrame`, the 3D covers' `__cover3d`; before D44 also the 3D
 // `?debug` overlay and `window.__folio`) are compiled out of the production
 // build (`__QA__`, vite.config.ts); this fails if any of them is still in
 // build/client. `npm run check` needs them, so it runs on `npm run build:qa`.
@@ -15,7 +15,7 @@ if (!fs.existsSync(path.join(client, "index.html"))) {
 }
 
 // Strings that survive minification: property names, globals, chunk names.
-const markers = ["__globeCheck", "__globeFrame", "__globeStaticYield", "canvasMounts", "__folio", "longtask", "canvas mounted", "DebugOverlay", "debugStats"]
+const markers = ["__globeCheck", "__globeFrame", "__globeStaticYield", "__cover3d", "canvasMounts", "__folio", "longtask", "canvas mounted", "DebugOverlay", "debugStats"]
 
 const files = []
 ;(function walk(dir) {

@@ -5,7 +5,8 @@ The portfolio of Syed Muhammad Hussain, a front-end, WordPress and Shopify devel
 
 The design is "FOLIO — Riso Editorial": paper, ink and three print colours (lime, cyan, amber,
 one per discipline). The home page opens on a skills globe: HTML tags on a sphere, turned by a
-single `requestAnimationFrame` loop, with no WebGL. Every page is prerendered to static HTML, and
+single `requestAnimationFrame` loop. One WebGL moment (D56): the case-study covers settle and
+lean in three.js as they scroll in, loaded lazily and never needed. Every page is prerendered to static HTML, and
 the site is fully usable with JavaScript off, with reduced motion and on a 320 px screen.
 
 ## Stack
@@ -167,7 +168,7 @@ Lime, cyan and amber as text on paper all fail and are not allowed: use the `swa
 ## Notes
 
 - **Fonts** are self-hosted via Fontsource and imported in `root.tsx`. Browsers download only the subsets a page needs (latin).
-- **No WebGL** since 2026-11-22 (D44): the hero is HTML and one rAF loop that writes transforms only, starting at idle after hydration and pausing offscreen, with the tab hidden and with motion off.
+- **One WebGL moment** (D56, T-080; none from 2026-11-22 to 12-02, D44): the hero stays HTML (one rAF loop that writes transforms only, starting at idle after hydration and pausing offscreen, with the tab hidden and with motion off). The three case-study covers on the home page and /work settle in WebGL as they scroll in and lean toward the pointer on desktop (`app/three/cover3d.ts`, plain three.js, one lazy chunk of ~127 kB gzip). It is fetched after `load` at the visitor's first interaction, only near the covers, and never with reduced motion, Motion off, Save-Data or no WebGL; the covers are HTML images throughout, hidden only while their WebGL copy moves. `tools/checks/three.mjs` holds those rules.
 - **Local preview vs a real host:** `npm run preview` (sirv) serves files **uncompressed** over HTTP/1.1. Lighthouse numbers from it are far worse than on Vercel/Cloudflare (brotli, HTTP/2). Measure with compression + HTTP/2, or on a preview deployment.
 - **Motion:** `MotionProvider` defaults to `prefers-reduced-motion`. The toggle overrides it and is stored in `localStorage` (`folio:motion`). It sets `html[data-motion]`.
 - **Class merging:** `cn` (shadcn's `cn` package) is configured in `app/lib/utils.ts` with Folio's custom theme keys. Without that it would treat `text-display` and `text-ink` as conflicting and drop one.

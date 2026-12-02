@@ -4,7 +4,7 @@ Design source of truth: `reference/design/FOLIO.dc.html` ("FOLIO — Riso Editor
 
 **Read first:** `docs/project-memory/HANDOFF.md`, `TASKS.md` and `DECISIONS.md`. After work, update them and add a `SESSION_LOG.md` entry.
 
-Stack: React Router v8 framework mode (static prerender, `ssr: false`), Vite, TypeScript strict, Tailwind v4, shadcn/ui (Radix). One WebGL moment at most (D56; none until T-080 lands), no GSAP (removed 2026-11-22, C-012).
+Stack: React Router v8 framework mode (static prerender, `ssr: false`), Vite, TypeScript strict, Tailwind v4, shadcn/ui (Radix). One WebGL moment (D56: the case-study covers, plain three.js), no GSAP (removed 2026-11-22, C-012).
 
 ## Stage gates
 
@@ -43,8 +43,8 @@ Stack: React Router v8 framework mode (static prerender, `ssr: false`), Vite, Ty
 
 ## 3D: one moment (D56; before that, none: D44)
 
-- The site had no WebGL from 2026-11-22 (D44): the paper sheet, `app/three/` and the three / R3F / drei packages were removed (recoverable from the `hero-v1` tag, where this file's old 3D rules also live). D56 (2026-12-02) allows **exactly one** WebGL moment, placed by T-080; nothing else adds WebGL.
-- That moment follows D4 / D21 / D23: React Three Fiber, 3D code ≤ 250 kB gzip, lazy-loaded after idle and never on the LCP path, paused offscreen and with the tab hidden, nothing rendering once it's over. With no WebGL, reduced motion or JS off, the page shows its HTML version, complete. All real content stays HTML.
+- The site had no WebGL from 2026-11-22 (D44): the paper sheet, `app/three/` and the three / R3F / drei packages were removed (recoverable from the `hero-v1` tag, where this file's old 3D rules also live). D56 (2026-12-02) allows **exactly one** WebGL moment: the case-study covers on the home page and /work (`app/three/cover3d.ts`, loaded by `useCover3d` in `app/components/folio/`). Nothing else adds WebGL.
+- That moment follows D4 / D21 / D23 (plain three.js, not R3F: one imperative effect): 3D code ≤ 250 kB gzip, lazy-loaded after idle and never on the LCP path, paused offscreen and with the tab hidden, nothing rendering once it's over. With no WebGL, reduced motion or JS off, the page shows its HTML version, complete. All real content stays HTML.
 - The home hero is HTML: the skills globe (`app/sections/HeroV2.tsx`, maths in `app/lib/globe.ts`, data in `app/content/heroSkills.ts`). One rAF loop writes transforms only — tags and rings move by `transform` in container-query units of the globe box, never `left`/`top` (CLS 0). The loop starts at idle after hydration and pauses offscreen, with the tab hidden and with motion off. No GSAP (D28).
 - The prerender carries one static globe per layout and CSS shows one; the CSS thresholds (`v2-two` 900px, `v2-lap` 1280px in `app/app.css`) must match `modeFromWidth()` in `HeroV2.tsx`.
 - Depth fades a tag's fill, border and shadow only; its text stays ≥ 4.5:1 (ink, or `--color-globe-tag-dim` when dimmed). The middle band's fill is solid (`--color-globe-mid-*`, paper-mixed, T-051), so a label behind never shows through; tags fly in in the back style and fade to full once landed. Overlaps are resolved by the measured-box yield rule; `window.__globeCheck()` (QA builds) must report 0px. The prerendered static globe can't measure, so it reads the stored yield list `app/content/heroStaticYield.json`: re-run `npm run globe:yield` (then build) when tags, sizes or fonts change; `tools/checks/globe.mjs` fails when it's out of date.
@@ -64,4 +64,4 @@ Stack: React Router v8 framework mode (static prerender, `ssr: false`), Vite, Ty
 
 ## Commands
 
-`npm run dev` · `npm run typecheck` · `npm run build` · `npm run preview` (serves `build/client` on :4173) · `npm run build:qa` (production build plus the QA hooks, e.g. `window.__globeCheck`) · `npm run check` (static, headers, fallback, globe, certificate, notes, motion and accessibility checks on the QA build; see `tools/checks/README.md`) · `npm run check:prod` (after `npm run build`: no QA hooks in the production build) · `npm run check:release` (launch gate: fails while any [VERIFY] / placeholder is in the build) · `npm run publish:public -- "message"` (snapshot to the public repo, D54; the owner pushes) · `npm run images` · `npm run icons` · `npm run og` (share image) · `npm run globe:yield` (after `build:qa`: the static globe's yield list)
+`npm run dev` · `npm run typecheck` · `npm run build` · `npm run preview` (serves `build/client` on :4173) · `npm run build:qa` (production build plus the QA hooks, e.g. `window.__globeCheck`) · `npm run check` (static, headers, fallback, globe, 3D covers, certificate, notes, motion and accessibility checks on the QA build; see `tools/checks/README.md`) · `npm run check:prod` (after `npm run build`: no QA hooks in the production build) · `npm run check:release` (launch gate: fails while any [VERIFY] / placeholder is in the build) · `npm run publish:public -- "message"` (snapshot to the public repo, D54; the owner pushes) · `npm run images` · `npm run icons` · `npm run og` (share image) · `npm run globe:yield` (after `build:qa`: the static globe's yield list)
